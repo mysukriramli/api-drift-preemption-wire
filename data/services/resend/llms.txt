@@ -1,11 +1,11 @@
 # Resend Email API API Drift Ground-Truth
-> Last synchronized: 2026-11-30T08:42:19.410723+00:00 UTC
+> Last synchronized: 2026-12-01T02:34:30.429013+00:00 UTC
 > Action Directive: `SAFE_TO_UPGRADE` | Drift Score: 0.0/100
 
 ## Active SDK State
 - Package: `resend` (pypi)
 - Version: `2.56.2`
-- Release Age: 3.5 days
+- Release Age: 4.2 days
 
 ## Detected Breaking Changes
 - Zero breaking changes detected. Specification is backward-compatible with current SDK.
