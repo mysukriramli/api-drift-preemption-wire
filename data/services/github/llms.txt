@@ -1,11 +1,11 @@
 # GitHub REST API API Drift Ground-Truth
-> Last synchronized: 2026-12-04T08:02:14.048638+00:00 UTC
+> Last synchronized: 2026-12-04T20:59:37.067238+00:00 UTC
 > Action Directive: `SAFE_TO_UPGRADE` | Drift Score: 0.0/100
 
 ## Active SDK State
 - Package: `PyGithub` (pypi)
-- Version: `2.10.0`
-- Release Age: 105.9 days
+- Version: `2.11.0`
+- Release Age: 0.1 days
 
 ## Detected Breaking Changes
 - Zero breaking changes detected. Specification is backward-compatible with current SDK.

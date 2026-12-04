@@ -1,11 +1,11 @@
 # PostHog API API Drift Ground-Truth
-> Last synchronized: 2026-12-04T08:02:14.048638+00:00 UTC
+> Last synchronized: 2026-12-04T20:59:37.067238+00:00 UTC
 > Action Directive: `SAFE_TO_UPGRADE` | Drift Score: 0.0/100
 
 ## Active SDK State
 - Package: `posthog` (pypi)
-- Version: `8.11.1`
-- Release Age: 0.7 days
+- Version: `8.13.0`
+- Release Age: 0.0 days
 
 ## Detected Breaking Changes
 - Zero breaking changes detected. Specification is backward-compatible with current SDK.
