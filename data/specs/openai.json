@@ -8369,7 +8369,7 @@
           {
             "name": "group_by",
             "in": "query",
-            "description": "Group the costs by the specified fields. Supported fields include `project_id`, `user_id`, `line_item`, `api_key_id`, and `api_source`. Support for combining `user_id` with `project_id` grouping or the `project_ids` filter depends on the organization and requested time range. Unsupported combinations return HTTP 400. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null.",
+            "description": "Group the costs by the specified fields. Supported fields include `project_id`, `user_id`, `line_item`, `api_key_id`, `api_source`, and `completion_window`. Support for combining `user_id` with `project_id` grouping or the `project_ids` filter depends on the organization and requested time range. Unsupported combinations return HTTP 400. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null. When grouped by `completion_window`, results use `2h`, `8h`, or `unlabeled` when no known or applicable window is available. Without window grouping, `completion_window` is null. Unlabeled does not imply Standard traffic. The field may be omitted when completion-window reporting is unavailable. Batch's 24h window and legacy Flex scheduling are not included. Existing line item names and exact-name filters are unchanged. Keep the same grouping and filters when following `next_page`.",
             "required": false,
             "schema": {
               "type": "array",
@@ -8380,7 +8380,8 @@
                   "user_id",
                   "line_item",
                   "api_key_id",
-                  "api_source"
+                  "api_source",
+                  "completion_window"
                 ]
               }
             }
@@ -15581,7 +15582,7 @@
           {
             "name": "group_by",
             "in": "query",
-            "description": "Group the usage data by the specified fields. Support fields include `project_id`, `user_id`, `api_key_id`, `model`, `batch`, `service_tier`, `api_source` or any combination of them. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null.",
+            "description": "Group the usage data by the specified fields. Support fields include `project_id`, `user_id`, `api_key_id`, `model`, `batch`, `service_tier`, `api_source`, `completion_window` or any combination of them. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null. When grouped by `completion_window`, results use `2h`, `8h`, or `unlabeled` when no known or applicable window is available. Without window grouping, `completion_window` is null. Unlabeled does not imply Standard traffic. The field may be omitted when completion-window reporting is unavailable. Completion window is separate from `service_tier`; Batch's 24h window and legacy Flex scheduling are not included. Keep the same grouping and filters when following `next_page`.",
             "required": false,
             "schema": {
               "type": "array",
@@ -15594,7 +15595,8 @@
                   "model",
                   "batch",
                   "service_tier",
-                  "api_source"
+                  "api_source",
+                  "completion_window"
                 ]
               }
             }
@@ -19608,11 +19610,8 @@
                   "properties": {
                     "object": {
                       "type": "string",
-                      "enum": [
-                        "response.deleted"
-                      ],
-                      "default": "response.deleted",
-                      "x-stainless-const": true
+                      "const": "response.deleted",
+                      "default": "response.deleted"
                     },
                     "deleted": {
                       "type": "boolean"
@@ -24570,7 +24569,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ExternalStorageResponse"
+                  "$ref": "#/components/schemas/ExternalStorageCreateResource"
                 }
               }
             }
@@ -24646,6 +24645,13 @@
                 "curl": "curl -X POST https://api.openai.com/v1/organization/external_storage \\\n  -H \"Authorization: Bearer $OPENAI_ADMIN_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"project_id\": \"proj_oci123\",\n    \"provider\": {\n      \"type\": \"oci\",\n      \"tenancy_ocid\": \"ocid1.tenancy.oc1..example\",\n      \"region\": \"us-ashburn-1\",\n      \"bucket\": \"customer-oci-retention\"\n    }\n  }'\n"
               },
               "response": "{\n  \"object\": \"organization.external_storage\",\n  \"id\": \"extstorage_oci123\",\n  \"project_id\": \"proj_oci123\",\n  \"provider\": {\n    \"type\": \"oci\",\n    \"tenancy_ocid\": \"ocid1.tenancy.oc1..example\",\n    \"region\": \"us-ashburn-1\",\n    \"bucket\": \"customer-oci-retention\"\n  },\n  \"geography\": \"US\",\n  \"status\": \"pending\",\n  \"created_at\": 1711471300\n}\n"
+            },
+            {
+              "title": "Custom HTTPS endpoint",
+              "request": {
+                "curl": "curl -X POST https://api.openai.com/v1/organization/external_storage \\\n  -H \"Authorization: Bearer $OPENAI_ADMIN_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"project_id\": \"proj_abc123\",\n    \"provider\": {\n      \"type\": \"custom_endpoint\",\n      \"endpoint_url\": \"https://storage.example.com\",\n      \"geography\": \"US\"\n    }\n  }'\n"
+              },
+              "response": "{\n  \"object\": \"organization.external_storage\",\n  \"id\": \"extstorage_example\",\n  \"project_id\": \"proj_abc123\",\n  \"provider\": {\n    \"type\": \"custom_endpoint\",\n    \"endpoint_url\": \"https://storage.example.com\",\n    \"signing_secret\": \"whsec_ZXhhbXBsZS1vbmx5LW5vdC1hLXNpZ25pbmcta2V5ISE=\",\n    \"signing_secret_hint\": \"whsec_...ISE=\"\n  },\n  \"geography\": \"US\",\n  \"status\": \"pending\",\n  \"created_at\": 1711471533\n}\n"
             }
           ]
         },
@@ -36892,11 +36898,8 @@
                   "properties": {
                     "object": {
                       "type": "string",
-                      "enum": [
-                        "response.deleted"
-                      ],
-                      "default": "response.deleted",
-                      "x-stainless-const": true
+                      "const": "response.deleted",
+                      "default": "response.deleted"
                     },
                     "deleted": {
                       "type": "boolean"
@@ -39049,8 +39052,37 @@
                 "description": "The configuration for the external storage.",
                 "properties": {
                   "provider": {
-                    "$ref": "#/components/schemas/provider",
-                    "description": "The external storage provider configuration."
+                    "description": "The external storage provider configuration.",
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/AwsExternalStorageProviderResponse"
+                      },
+                      {
+                        "$ref": "#/components/schemas/AzureExternalStorageProviderResponse"
+                      },
+                      {
+                        "$ref": "#/components/schemas/GcpExternalStorageProviderResponse"
+                      },
+                      {
+                        "$ref": "#/components/schemas/OciExternalStorageProviderResponse"
+                      },
+                      {
+                        "type": "object",
+                        "description": "Registration of a custom endpoint. The audit event records only the provider type.",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "custom_endpoint"
+                          }
+                        },
+                        "required": [
+                          "type"
+                        ]
+                      }
+                    ],
+                    "discriminator": {
+                      "propertyName": "type"
+                    }
                   },
                   "geography": {
                     "type": "string",
@@ -46814,6 +46846,9 @@
             "properties": {
               "access_programs": {
                 "$ref": "#/components/schemas/AccessProgramsParam"
+              },
+              "storage_routing": {
+                "$ref": "#/components/schemas/storage_routing"
               },
               "image": {
                 "$ref": "#/components/schemas/ImageOptionsParam"
@@ -77073,6 +77108,9 @@
         "type": "object",
         "description": "The aggregated completions usage details of the specific time bucket.",
         "properties": {
+          "completion_window": {
+            "$ref": "#/components/schemas/completion_window"
+          },
           "api_source": {
             "description": "When grouped by `api_source`, `agents_api` identifies attributed Agents API activity and `unlabeled` includes all records without published source attribution, including historical and unknown origins. Unlabeled does not imply direct API usage. Without source grouping, this field is null.",
             "anyOf": [
@@ -77242,7 +77280,7 @@
         ],
         "x-oaiMeta": {
           "name": "Completions usage object",
-          "example": "{\n    \"object\": \"organization.usage.completions.result\",\n    \"input_tokens\": 5000,\n    \"input_cached_tokens\": 1800,\n    \"input_cache_write_tokens\": 200,\n    \"input_cache_write_30m_tokens\": 150,\n    \"input_cache_write_12h_tokens\": 50,\n    \"input_uncached_tokens\": 3000,\n    \"output_tokens\": 1000,\n    \"input_text_tokens\": 2500,\n    \"output_text_tokens\": 800,\n    \"input_cached_text_tokens\": 1500,\n    \"input_audio_tokens\": 300,\n    \"input_cached_audio_tokens\": 100,\n    \"output_audio_tokens\": 100,\n    \"input_image_tokens\": 200,\n    \"input_cached_image_tokens\": 200,\n    \"output_image_tokens\": 100,\n    \"num_model_requests\": 5,\n    \"project_id\": \"proj_abc\",\n    \"user_id\": \"user-abc\",\n    \"api_key_id\": \"key_abc\",\n    \"model\": \"gpt-6.2-astra\",\n    \"batch\": false,\n    \"service_tier\": \"default\"\n}\n"
+          "example": "{\n    \"object\": \"organization.usage.completions.result\",\n    \"input_tokens\": 5000,\n    \"input_cached_tokens\": 1800,\n    \"input_cache_write_tokens\": 200,\n    \"input_cache_write_30m_tokens\": 150,\n    \"input_cache_write_12h_tokens\": 50,\n    \"input_uncached_tokens\": 3000,\n    \"output_tokens\": 1000,\n    \"input_text_tokens\": 2500,\n    \"output_text_tokens\": 800,\n    \"input_cached_text_tokens\": 1500,\n    \"input_audio_tokens\": 300,\n    \"input_cached_audio_tokens\": 100,\n    \"output_audio_tokens\": 100,\n    \"input_image_tokens\": 200,\n    \"input_cached_image_tokens\": 200,\n    \"output_image_tokens\": 100,\n    \"num_model_requests\": 5,\n    \"project_id\": \"proj_abc\",\n    \"user_id\": \"user-abc\",\n    \"api_key_id\": \"key_abc\",\n    \"model\": \"gpt-6.2-astra\",\n    \"batch\": false,\n    \"service_tier\": \"default\",\n    \"completion_window\": null\n}\n"
         }
       },
       "UsageEmbeddingsResult": {
@@ -89810,24 +89848,13 @@
           "bucket"
         ]
       },
-      "provider": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/AwsExternalStorageProviderResponse"
-          },
-          {
-            "$ref": "#/components/schemas/AzureExternalStorageProviderResponse"
-          },
-          {
-            "$ref": "#/components/schemas/GcpExternalStorageProviderResponse"
-          },
-          {
-            "$ref": "#/components/schemas/OciExternalStorageProviderResponse"
-          }
-        ],
-        "discriminator": {
-          "propertyName": "type"
-        }
+      "ReportedCompletionWindow": {
+        "type": "string",
+        "enum": [
+          "2h",
+          "8h",
+          "unlabeled"
+        ]
       },
       "OrganizationCostAmountModel": {
         "properties": {
@@ -89865,12 +89892,24 @@
         ]
       },
       "PublicOrganizationCostResultModel": {
+        "type": "object",
         "properties": {
+          "completion_window": {
+            "anyOf": [
+              {
+                "description": "The background completion window for this result. When group_by includes completion_window, the value is 2h, 8h, or unlabeled if the window is unknown or does not apply. Otherwise, the value is null.",
+                "$ref": "#/components/schemas/ReportedCompletionWindow"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "api_source": {
             "anyOf": [
               {
-                "type": "string",
-                "description": "API source (agents_api or unlabeled) when grouped by api_source; otherwise null. Unlabeled includes records without published source attribution."
+                "description": "API source (agents_api or unlabeled) when grouped by api_source; otherwise null. Unlabeled includes records without published source attribution.",
+                "type": "string"
               },
               {
                 "type": "null"
@@ -89878,12 +89917,12 @@
             ]
           },
           "object": {
+            "default": "organization.costs.result",
+            "x-stainless-const": true,
             "type": "string",
             "enum": [
               "organization.costs.result"
-            ],
-            "default": "organization.costs.result",
-            "x-stainless-const": true
+            ]
           },
           "amount": {
             "$ref": "#/components/schemas/OrganizationCostAmountModel"
@@ -89901,8 +89940,8 @@
           "model": {
             "anyOf": [
               {
-                "type": "string",
-                "description": "The model associated with the billed product, including purchased capacity. This may differ from the model ID used in a request, including fine-tuned model IDs. Null when line_item is null or a model association is unavailable or not applicable."
+                "description": "The model associated with the billed product, including purchased capacity. This may differ from the model ID used in a request, including fine-tuned model IDs. Null when line_item is null or a model association is unavailable or not applicable.",
+                "type": "string"
               },
               {
                 "type": "null"
@@ -89912,8 +89951,8 @@
           "token_type": {
             "anyOf": [
               {
-                "type": "string",
-                "description": "The billed token category: `input`, `output`, `input_cached`, `input_cache_write_30m`, `input_cache_write_12h`, or `total`. For inference charges, `input` excludes separately billed cache reads and writes. For Scale Tier purchases, these categories describe purchased capacity. Null when line_item is null or when the category is unknown or inapplicable. Additional values may be introduced in the future."
+                "description": "The billed token category: `input`, `output`, `input_cached`, `input_cache_write_30m`, `input_cache_write_12h`, or `total`. For inference charges, `input` excludes separately billed cache reads and writes. For Scale Tier purchases, these categories describe purchased capacity. Null when line_item is null or when the category is unknown or inapplicable. Additional values may be introduced in the future.",
+                "type": "string"
               },
               {
                 "type": "null"
@@ -89971,7 +90010,6 @@
             ]
           }
         },
-        "type": "object",
         "required": [
           "object",
           "amount",
@@ -90289,6 +90327,17 @@
           }
         ]
       },
+      "completion_window": {
+        "anyOf": [
+          {
+            "description": "The background completion window for this result. When group_by includes completion_window, the value is 2h, 8h, or unlabeled if the window is unknown or does not apply. Otherwise, the value is null.",
+            "$ref": "#/components/schemas/ReportedCompletionWindow"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
       "SpecificProgrammaticToolCallingParam": {
         "properties": {
           "type": {
@@ -90363,6 +90412,38 @@
         "type": "object",
         "required": [],
         "description": "Domain-specific access programs to use for this request."
+      },
+      "StorageRoutingParam": {
+        "properties": {
+          "routing_key": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 128,
+                "minLength": 1,
+                "description": "Customer-provided routing key for PSP storage."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [],
+        "description": "Routing for customer-hosted PSP storage."
+      },
+      "storage_routing": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/StorageRoutingParam",
+            "description": "Routing for customer-hosted PSP storage."
+          },
+          {
+            "type": "null"
+          }
+        ]
       },
       "ImageContextCompression": {
         "type": "string",
@@ -92987,6 +93068,30 @@
           "desc"
         ]
       },
+      "CustomEndpointProviderResponse": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "custom_endpoint"
+            ],
+            "default": "custom_endpoint",
+            "x-stainless-const": true
+          },
+          "endpoint_url": {
+            "type": "string"
+          },
+          "signing_secret_hint": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "endpoint_url",
+          "signing_secret_hint"
+        ]
+      },
       "ExternalStorageStatus": {
         "type": "string",
         "enum": [
@@ -93025,6 +93130,9 @@
               },
               {
                 "$ref": "#/components/schemas/OciExternalStorageProviderResponse"
+              },
+              {
+                "$ref": "#/components/schemas/CustomEndpointProviderResponse"
               }
             ],
             "discriminator": {
@@ -93222,6 +93330,32 @@
           "bucket"
         ]
       },
+      "CustomEndpointProviderParams": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "custom_endpoint"
+            ],
+            "default": "custom_endpoint",
+            "x-stainless-const": true
+          },
+          "endpoint_url": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "The base URL for your storage endpoint. Use an absolute `https://` URL of up to 2,048 characters without credentials, a query string, or a fragment."
+          },
+          "geography": {
+            "type": "string",
+            "description": "Required for a global project. Defaults to the assigned geography for a regional project and must match it when supplied."
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "endpoint_url"
+        ]
+      },
       "CreateExternalStorageBody": {
         "properties": {
           "project_id": {
@@ -93241,6 +93375,9 @@
               },
               {
                 "$ref": "#/components/schemas/OciExternalStorageProviderParams"
+              },
+              {
+                "$ref": "#/components/schemas/CustomEndpointProviderParams"
               }
             ],
             "discriminator": {
@@ -93252,6 +93389,96 @@
         "required": [
           "project_id",
           "provider"
+        ]
+      },
+      "CreatedCustomEndpointProviderResponse": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "custom_endpoint"
+            ],
+            "default": "custom_endpoint",
+            "x-stainless-const": true
+          },
+          "endpoint_url": {
+            "type": "string"
+          },
+          "signing_secret_hint": {
+            "type": "string"
+          },
+          "signing_secret": {
+            "type": "string",
+            "description": "Signing secret returned only on creation.",
+            "x-openai-client-repr": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "endpoint_url",
+          "signing_secret_hint",
+          "signing_secret"
+        ]
+      },
+      "ExternalStorageCreateResource": {
+        "properties": {
+          "object": {
+            "type": "string",
+            "enum": [
+              "organization.external_storage"
+            ],
+            "default": "organization.external_storage",
+            "x-stainless-const": true
+          },
+          "id": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "string"
+          },
+          "provider": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AwsExternalStorageProviderResponse"
+              },
+              {
+                "$ref": "#/components/schemas/AzureExternalStorageProviderResponse"
+              },
+              {
+                "$ref": "#/components/schemas/GcpExternalStorageProviderResponse"
+              },
+              {
+                "$ref": "#/components/schemas/OciExternalStorageProviderResponse"
+              },
+              {
+                "$ref": "#/components/schemas/CreatedCustomEndpointProviderResponse"
+              }
+            ],
+            "discriminator": {
+              "propertyName": "type"
+            }
+          },
+          "geography": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ExternalStorageStatus"
+          },
+          "created_at": {
+            "type": "integer",
+            "format": "unixtime"
+          }
+        },
+        "type": "object",
+        "required": [
+          "object",
+          "id",
+          "project_id",
+          "provider",
+          "geography",
+          "status",
+          "created_at"
         ]
       },
       "ExternalStorageDeletedResource": {
@@ -136259,6 +136486,9 @@
               "access_programs": {
                 "$ref": "#/components/schemas/BetaAccessProgramsParam"
               },
+              "storage_routing": {
+                "$ref": "#/components/schemas/Betastorage_routing"
+              },
               "image": {
                 "$ref": "#/components/schemas/BetaImageOptionsParam"
               },
@@ -136625,6 +136855,38 @@
         "required": [],
         "title": "Prompt cache options",
         "description": "Options for prompt caching. Supported for `gpt-5.6` and later models. By default, OpenAI automatically chooses one implicit cache breakpoint. You can add explicit breakpoints to content blocks with `prompt_cache_breakpoint`. Each request can write up to four breakpoints. For cache matching, OpenAI considers up to the latest 80 breakpoints in the conversation, without a content-block lookback limit. Set `mode` to `explicit` to disable the implicit breakpoint. The `ttl` defaults to `30m`. Supported lifetimes depend on the API. See the [prompt caching guide](https://developers.openai.com/api/docs/guides/prompt-caching) for current details."
+      },
+      "Betastorage_routing": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/BetaStorageRoutingParam",
+            "description": "Routing for customer-hosted PSP storage."
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "BetaStorageRoutingParam": {
+        "properties": {
+          "routing_key": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 128,
+                "minLength": 1,
+                "description": "Customer-provided routing key for PSP storage."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [],
+        "description": "Routing for customer-hosted PSP storage."
       },
       "BetaAccessProgramsParam": {
         "properties": {
