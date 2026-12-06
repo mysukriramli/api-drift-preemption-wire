@@ -2,7 +2,7 @@
   "metadata": {
     "service_id": "posthog",
     "service_name": "PostHog API",
-    "generated_at_utc": "2026-12-05T20:41:36.432476+00:00",
+    "generated_at_utc": "2026-12-06T07:48:38.523156+00:00",
     "schema_version": "1.0.0"
   },
   "drift_status": {
@@ -15,7 +15,7 @@
     "sdk_ecosystem": "pypi",
     "sdk_package": "posthog",
     "sdk_latest_version": "8.13.0",
-    "sdk_release_age_days": 1.0,
+    "sdk_release_age_days": 1.5,
     "drift_score": 0.0,
     "directive": "SAFE_TO_UPGRADE",
     "confidence": 0.9,

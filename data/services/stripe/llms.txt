@@ -1,11 +1,11 @@
 # Stripe API API Drift Ground-Truth
-> Last synchronized: 2026-12-05T20:41:36.432476+00:00 UTC
+> Last synchronized: 2026-12-06T07:48:38.523156+00:00 UTC
 > Action Directive: `SAFE_TO_UPGRADE` | Drift Score: 0.0/100
 
 ## Active SDK State
 - Package: `stripe` (pypi)
 - Version: `17.1.0`
-- Release Age: 16.7 days
+- Release Age: 17.2 days
 
 ## Detected Breaking Changes
 - Zero breaking changes detected. Specification is backward-compatible with current SDK.
