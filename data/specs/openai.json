@@ -81291,6 +81291,12 @@
             ],
             "default": "medium",
             "description": "High level guidance for the amount of context window space to use for the search. One of `low`, `medium`, or `high`. `medium` is the default."
+          },
+          "search_content_types": {
+            "$ref": "#/components/schemas/search_content_types"
+          },
+          "image_settings": {
+            "$ref": "#/components/schemas/WebSearchImageSettingsParam"
           }
         },
         "required": [
@@ -81332,6 +81338,9 @@
             "discriminator": {
               "propertyName": "type"
             }
+          },
+          "results": {
+            "$ref": "#/components/schemas/results"
           }
         },
         "required": [
@@ -83061,12 +83070,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "moderation_result"
-            ],
+            "const": "moderation_result",
             "description": "The object type, which was always `moderation_result` for successful moderation results.",
-            "default": "moderation_result",
-            "x-stainless-const": true
+            "default": "moderation_result"
           },
           "model": {
             "type": "string",
@@ -83149,12 +83155,9 @@
         "properties": {
           "mode": {
             "type": "string",
-            "enum": [
-              "explicit"
-            ],
+            "const": "explicit",
             "description": "The breakpoint mode. Always `explicit`.",
-            "default": "explicit",
-            "x-stainless-const": true
+            "default": "explicit"
           },
           "ttl": {
             "type": "string",
@@ -83248,12 +83251,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "skill_reference"
-            ],
+            "const": "skill_reference",
             "description": "References a skill created with the /v1/skills endpoint.",
-            "default": "skill_reference",
-            "x-stainless-const": true
+            "default": "skill_reference"
           },
           "skill_id": {
             "type": "string",
@@ -83276,21 +83276,15 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "base64"
-            ],
+            "const": "base64",
             "description": "The type of the inline skill source. Must be `base64`.",
-            "default": "base64",
-            "x-stainless-const": true
+            "default": "base64"
           },
           "media_type": {
             "type": "string",
-            "enum": [
-              "application/zip"
-            ],
+            "const": "application/zip",
             "description": "The media type of the inline skill payload. Must be `application/zip`.",
-            "default": "application/zip",
-            "x-stainless-const": true
+            "default": "application/zip"
           },
           "data": {
             "type": "string",
@@ -83311,12 +83305,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "inline"
-            ],
+            "const": "inline",
             "description": "Defines an inline skill for this request.",
-            "default": "inline",
-            "x-stainless-const": true
+            "default": "inline"
           },
           "name": {
             "type": "string",
@@ -83343,12 +83334,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "disabled"
-            ],
+            "const": "disabled",
             "description": "Disable outbound network access. Always `disabled`.",
-            "default": "disabled",
-            "x-stainless-const": true
+            "default": "disabled"
           }
         },
         "type": "object",
@@ -83386,12 +83374,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "allowlist"
-            ],
+            "const": "allowlist",
             "description": "Allow outbound network access only to specified domains. Always `allowlist`.",
-            "default": "allowlist",
-            "x-stainless-const": true
+            "default": "allowlist"
           },
           "allowed_domains": {
             "items": {
@@ -83455,12 +83440,9 @@
         "properties": {
           "mode": {
             "type": "string",
-            "enum": [
-              "explicit"
-            ],
+            "const": "explicit",
             "description": "The breakpoint mode. Always `explicit`.",
-            "default": "explicit",
-            "x-stainless-const": true
+            "default": "explicit"
           },
           "ttl": {
             "type": "string",
@@ -83482,12 +83464,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "input_text"
-            ],
+            "const": "input_text",
             "description": "The type of the input item. Always `input_text`.",
-            "default": "input_text",
-            "x-stainless-const": true
+            "default": "input_text"
           },
           "text": {
             "type": "string",
@@ -83509,12 +83488,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "file_citation"
-            ],
+            "const": "file_citation",
             "description": "The type of the file citation. Always `file_citation`.",
-            "default": "file_citation",
-            "x-stainless-const": true
+            "default": "file_citation"
           },
           "file_id": {
             "type": "string",
@@ -83543,12 +83519,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "url_citation"
-            ],
+            "const": "url_citation",
             "description": "The type of the URL citation. Always `url_citation`.",
-            "default": "url_citation",
-            "x-stainless-const": true
+            "default": "url_citation"
           },
           "url": {
             "type": "string",
@@ -83583,12 +83556,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "container_file_citation"
-            ],
+            "const": "container_file_citation",
             "description": "The type of the container file citation. Always `container_file_citation`.",
-            "default": "container_file_citation",
-            "x-stainless-const": true
+            "default": "container_file_citation"
           },
           "container_id": {
             "type": "string",
@@ -83702,12 +83672,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "output_text"
-            ],
+            "const": "output_text",
             "description": "The type of the output text. Always `output_text`.",
-            "default": "output_text",
-            "x-stainless-const": true
+            "default": "output_text"
           },
           "text": {
             "type": "string",
@@ -83741,11 +83708,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "text"
-            ],
-            "default": "text",
-            "x-stainless-const": true
+            "const": "text",
+            "default": "text"
           },
           "text": {
             "type": "string"
@@ -83763,12 +83727,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "summary_text"
-            ],
+            "const": "summary_text",
             "description": "The type of the object. Always `summary_text`.",
-            "default": "summary_text",
-            "x-stainless-const": true
+            "default": "summary_text"
           },
           "text": {
             "type": "string",
@@ -83787,12 +83748,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "reasoning_text"
-            ],
+            "const": "reasoning_text",
             "description": "The type of the reasoning text. Always `reasoning_text`.",
-            "default": "reasoning_text",
-            "x-stainless-const": true
+            "default": "reasoning_text"
           },
           "text": {
             "type": "string",
@@ -83811,12 +83769,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "refusal"
-            ],
+            "const": "refusal",
             "description": "The type of the refusal. Always `refusal`.",
-            "default": "refusal",
-            "x-stainless-const": true
+            "default": "refusal"
           },
           "refusal": {
             "type": "string",
@@ -83844,12 +83799,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "input_image"
-            ],
+            "const": "input_image",
             "description": "The type of the input item. Always `input_image`.",
-            "default": "input_image",
-            "x-stainless-const": true
+            "default": "input_image"
           },
           "image_url": {
             "anyOf": [
@@ -83894,12 +83846,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "computer_screenshot"
-            ],
+            "const": "computer_screenshot",
             "description": "Specifies the event type. For a computer screenshot, this property is always set to `computer_screenshot`.",
-            "default": "computer_screenshot",
-            "x-stainless-const": true
+            "default": "computer_screenshot"
           },
           "image_url": {
             "anyOf": [
@@ -83954,12 +83903,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "input_file"
-            ],
+            "const": "input_file",
             "description": "The type of the input item. Always `input_file`.",
-            "default": "input_file",
-            "x-stainless-const": true
+            "default": "input_file"
           },
           "file_id": {
             "anyOf": [
@@ -84011,12 +83957,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "message"
-            ],
+            "const": "message",
             "description": "The type of the message. Always set to `message`.",
-            "default": "message",
-            "x-stainless-const": true
+            "default": "message"
           },
           "id": {
             "type": "string",
@@ -84096,11 +84039,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "direct"
-            ],
-            "default": "direct",
-            "x-stainless-const": true
+            "const": "direct",
+            "default": "direct"
           }
         },
         "type": "object",
@@ -84112,11 +84052,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "program"
-            ],
-            "default": "program",
-            "x-stainless-const": true
+            "const": "program",
+            "default": "program"
           },
           "caller_id": {
             "type": "string",
@@ -84155,12 +84092,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "direct"
-            ],
+            "const": "direct",
             "description": "The caller type. Always `direct`.",
-            "default": "direct",
-            "x-stainless-const": true
+            "default": "direct"
           }
         },
         "type": "object",
@@ -84172,12 +84106,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "program"
-            ],
+            "const": "program",
             "description": "The caller type. Always `program`.",
-            "default": "program",
-            "x-stainless-const": true
+            "default": "program"
           },
           "caller_id": {
             "type": "string",
@@ -84222,6 +84153,122 @@
           "completed",
           "failed",
           "incomplete"
+        ]
+      },
+      "WebSearchImageResult": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "image_result",
+            "description": "The result type. Always `image_result`.",
+            "default": "image_result"
+          },
+          "image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "The canonical image URL for the result."
+          },
+          "thumbnail_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uri",
+                "description": "An optional thumbnail URL for the image result."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_website_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "The source website that published the image."
+          },
+          "caption": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "An optional caption describing the image result."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "image_width": {
+            "type": "integer",
+            "description": "Indexed original image width in pixels, when available. May differ from the current asset."
+          },
+          "image_height": {
+            "type": "integer",
+            "description": "Indexed original image height in pixels, when available. May differ from the current asset."
+          },
+          "thumbnail_width": {
+            "type": "integer",
+            "description": "Indexed thumbnail width in pixels, when available. May differ from the current asset."
+          },
+          "thumbnail_height": {
+            "type": "integer",
+            "description": "Indexed thumbnail height in pixels, when available. May differ from the current asset."
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "image_url",
+          "thumbnail_url",
+          "source_website_url",
+          "caption"
+        ]
+      },
+      "WebSearchResult": {
+        "oneOf": [
+          {
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "text_result",
+                "default": "text_result"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "description": "The URL of the webpage result."
+              },
+              "title": {
+                "type": "string",
+                "description": "The title of the webpage result."
+              },
+              "snippet": {
+                "type": "string",
+                "description": "The snippet of the webpage result."
+              }
+            },
+            "type": "object",
+            "required": [
+              "type"
+            ]
+          },
+          {
+            "$ref": "#/components/schemas/WebSearchImageResult"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type"
+        }
+      },
+      "results": {
+        "anyOf": [
+          {
+            "items": {
+              "$ref": "#/components/schemas/WebSearchResult"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
         ]
       },
       "ImageGenToolCallModerationDetails": {
@@ -84503,12 +84550,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "click"
-            ],
+            "const": "click",
             "description": "Specifies the event type. For a click action, this property is always `click`.",
-            "default": "click",
-            "x-stainless-const": true
+            "default": "click"
           },
           "button": {
             "$ref": "#/components/schemas/ClickButtonType",
@@ -84551,12 +84595,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "double_click"
-            ],
+            "const": "double_click",
             "description": "Specifies the event type. For a double click action, this property is always set to `double_click`.",
-            "default": "double_click",
-            "x-stainless-const": true
+            "default": "double_click"
           },
           "x": {
             "type": "integer",
@@ -84614,12 +84655,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "drag"
-            ],
+            "const": "drag",
             "description": "Specifies the event type. For a drag action, this property is always set to `drag`.",
-            "default": "drag",
-            "x-stainless-const": true
+            "default": "drag"
           },
           "path": {
             "items": {
@@ -84655,12 +84693,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "keypress"
-            ],
+            "const": "keypress",
             "description": "Specifies the event type. For a keypress action, this property is always set to `keypress`.",
-            "default": "keypress",
-            "x-stainless-const": true
+            "default": "keypress"
           },
           "keys": {
             "items": {
@@ -84683,12 +84718,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "move"
-            ],
+            "const": "move",
             "description": "Specifies the event type. For a move action, this property is always set to `move`.",
-            "default": "move",
-            "x-stainless-const": true
+            "default": "move"
           },
           "x": {
             "type": "integer",
@@ -84726,12 +84758,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "screenshot"
-            ],
+            "const": "screenshot",
             "description": "Specifies the event type. For a screenshot action, this property is always set to `screenshot`.",
-            "default": "screenshot",
-            "x-stainless-const": true
+            "default": "screenshot"
           }
         },
         "type": "object",
@@ -84745,12 +84774,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "scroll"
-            ],
+            "const": "scroll",
             "description": "Specifies the event type. For a scroll action, this property is always set to `scroll`.",
-            "default": "scroll",
-            "x-stainless-const": true
+            "default": "scroll"
           },
           "x": {
             "type": "integer",
@@ -84798,12 +84824,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "type"
-            ],
+            "const": "type",
             "description": "Specifies the event type. For a type action, this property is always set to `type`.",
-            "default": "type",
-            "x-stainless-const": true
+            "default": "type"
           },
           "text": {
             "type": "string",
@@ -84822,12 +84845,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "wait"
-            ],
+            "const": "wait",
             "description": "Specifies the event type. For a wait action, this property is always set to `wait`.",
-            "default": "wait",
-            "x-stainless-const": true
+            "default": "wait"
           }
         },
         "type": "object",
@@ -84891,12 +84911,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "tool_search_call"
-            ],
+            "const": "tool_search_call",
             "description": "The type of the item. Always `tool_search_call`.",
-            "default": "tool_search_call",
-            "x-stainless-const": true
+            "default": "tool_search_call"
           },
           "id": {
             "type": "string",
@@ -84950,12 +84967,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "function"
-            ],
+            "const": "function",
             "description": "The type of the function tool. Always `function`.",
-            "default": "function",
-            "x-stainless-const": true
+            "default": "function"
           },
           "name": {
             "type": "string",
@@ -85098,12 +85112,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "file_search"
-            ],
+            "const": "file_search",
             "description": "The type of the file search tool. Always `file_search`.",
-            "default": "file_search",
-            "x-stainless-const": true
+            "default": "file_search"
           },
           "vector_store_ids": {
             "items": {
@@ -85144,12 +85155,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "computer"
-            ],
+            "const": "computer",
             "description": "The type of the computer tool. Always `computer`.",
-            "default": "computer",
-            "x-stainless-const": true
+            "default": "computer"
           }
         },
         "type": "object",
@@ -85173,12 +85181,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "computer_use_preview"
-            ],
+            "const": "computer_use_preview",
             "description": "The type of the computer use tool. Always `computer_use_preview`.",
-            "default": "computer_use_preview",
-            "x-stainless-const": true
+            "default": "computer_use_preview"
           },
           "environment": {
             "$ref": "#/components/schemas/ComputerEnvironment",
@@ -85203,6 +85208,51 @@
         "title": "Computer use preview",
         "description": "A tool that controls a virtual computer. Learn more about the [computer tool](https://developers.openai.com/api/docs/guides/tools-computer-use)."
       },
+      "SearchContentType": {
+        "type": "string",
+        "enum": [
+          "text",
+          "image"
+        ]
+      },
+      "search_content_types": {
+        "items": {
+          "$ref": "#/components/schemas/SearchContentType"
+        },
+        "type": "array",
+        "minItems": 1,
+        "description": "The content types to include in web search results."
+      },
+      "WebSearchImageSettingsParam": {
+        "properties": {
+          "max_results": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "description": "The maximum number of image results to return."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "caption": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "description": "Whether to include captions for image results."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [],
+        "description": "Image settings applied to web search."
+      },
       "ContainerMemoryLimit": {
         "type": "string",
         "enum": [
@@ -85216,12 +85266,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "auto"
-            ],
+            "const": "auto",
             "description": "Always `auto`.",
-            "default": "auto",
-            "x-stainless-const": true
+            "default": "auto"
           },
           "file_ids": {
             "items": {
@@ -85269,12 +85316,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "programmatic_tool_calling"
-            ],
+            "const": "programmatic_tool_calling",
             "description": "The type of the tool. Always `programmatic_tool_calling`.",
-            "default": "programmatic_tool_calling",
-            "x-stainless-const": true
+            "default": "programmatic_tool_calling"
           }
         },
         "type": "object",
@@ -85342,12 +85386,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "container_auto"
-            ],
+            "const": "container_auto",
             "description": "Automatically creates a container for this request",
-            "default": "container_auto",
-            "x-stainless-const": true
+            "default": "container_auto"
           },
           "file_ids": {
             "items": {
@@ -85433,12 +85474,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "local"
-            ],
+            "const": "local",
             "description": "Use a local computer environment.",
-            "default": "local",
-            "x-stainless-const": true
+            "default": "local"
           },
           "skills": {
             "items": {
@@ -85458,12 +85496,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "container_reference"
-            ],
+            "const": "container_reference",
             "description": "References a container created with the /v1/containers endpoint",
-            "default": "container_reference",
-            "x-stainless-const": true
+            "default": "container_reference"
           },
           "container_id": {
             "type": "string",
@@ -85481,12 +85516,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "shell"
-            ],
+            "const": "shell",
             "description": "The type of the shell tool. Always `shell`.",
-            "default": "shell",
-            "x-stainless-const": true
+            "default": "shell"
           },
           "environment": {
             "anyOf": [
@@ -85538,12 +85570,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "text"
-            ],
+            "const": "text",
             "description": "Unconstrained text format. Always `text`.",
-            "default": "text",
-            "x-stainless-const": true
+            "default": "text"
           }
         },
         "type": "object",
@@ -85564,12 +85593,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "grammar"
-            ],
+            "const": "grammar",
             "description": "Grammar format. Always `grammar`.",
-            "default": "grammar",
-            "x-stainless-const": true
+            "default": "grammar"
           },
           "syntax": {
             "$ref": "#/components/schemas/GrammarSyntax1",
@@ -85593,12 +85619,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "custom"
-            ],
+            "const": "custom",
             "description": "The type of the custom tool. Always `custom`.",
-            "default": "custom",
-            "x-stainless-const": true
+            "default": "custom"
           },
           "name": {
             "type": "string",
@@ -85700,11 +85723,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "function"
-            ],
-            "default": "function",
-            "x-stainless-const": true
+            "const": "function",
+            "default": "function"
           },
           "async": {
             "type": "boolean",
@@ -85754,12 +85774,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "namespace"
-            ],
+            "const": "namespace",
             "description": "The type of the tool. Always `namespace`.",
-            "default": "namespace",
-            "x-stainless-const": true
+            "default": "namespace"
           },
           "name": {
             "type": "string",
@@ -85804,12 +85821,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "tool_search"
-            ],
+            "const": "tool_search",
             "description": "The type of the tool. Always `tool_search`.",
-            "default": "tool_search",
-            "x-stainless-const": true
+            "default": "tool_search"
           },
           "execution": {
             "$ref": "#/components/schemas/ToolSearchExecutionType",
@@ -85849,12 +85863,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "approximate"
-            ],
+            "const": "approximate",
             "description": "The type of location approximation. Always `approximate`.",
-            "default": "approximate",
-            "x-stainless-const": true
+            "default": "approximate"
           },
           "country": {
             "anyOf": [
@@ -85914,24 +85925,16 @@
           "high"
         ]
       },
-      "SearchContentType": {
-        "type": "string",
-        "enum": [
-          "text",
-          "image"
-        ]
-      },
       "WebSearchPreviewTool": {
         "properties": {
           "type": {
             "type": "string",
+            "description": "The type of the web search tool. One of `web_search_preview` or `web_search_preview_2025_03_11`.",
+            "default": "web_search_preview",
             "enum": [
               "web_search_preview",
               "web_search_preview_2025_03_11"
-            ],
-            "description": "The type of the web search tool. One of `web_search_preview` or `web_search_preview_2025_03_11`.",
-            "default": "web_search_preview",
-            "x-stainless-const": true
+            ]
           },
           "user_location": {
             "anyOf": [
@@ -85952,7 +85955,9 @@
             "items": {
               "$ref": "#/components/schemas/SearchContentType"
             },
-            "type": "array"
+            "type": "array",
+            "readOnly": true,
+            "description": "Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`."
           }
         },
         "type": "object",
@@ -85966,12 +85971,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "apply_patch"
-            ],
+            "const": "apply_patch",
             "description": "The type of the tool. Always `apply_patch`.",
-            "default": "apply_patch",
-            "x-stainless-const": true
+            "default": "apply_patch"
           },
           "allowed_callers": {
             "anyOf": [
@@ -86000,12 +86002,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "tool_search_output"
-            ],
+            "const": "tool_search_output",
             "description": "The type of the item. Always `tool_search_output`.",
-            "default": "tool_search_output",
-            "x-stainless-const": true
+            "default": "tool_search_output"
           },
           "id": {
             "type": "string",
@@ -86056,12 +86055,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "additional_tools"
-            ],
+            "const": "additional_tools",
             "description": "The type of the item. Always `additional_tools`.",
-            "default": "additional_tools",
-            "x-stainless-const": true
+            "default": "additional_tools"
           },
           "id": {
             "type": "string",
@@ -86091,12 +86087,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "program"
-            ],
+            "const": "program",
             "description": "The type of the item. Always `program`.",
-            "default": "program",
-            "x-stainless-const": true
+            "default": "program"
           },
           "id": {
             "type": "string",
@@ -86135,12 +86128,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "program_output"
-            ],
+            "const": "program_output",
             "description": "The type of the item. Always `program_output`.",
-            "default": "program_output",
-            "x-stainless-const": true
+            "default": "program_output"
           },
           "id": {
             "type": "string",
@@ -86172,12 +86162,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "compaction"
-            ],
+            "const": "compaction",
             "description": "The type of the item. Always `compaction`.",
-            "default": "compaction",
-            "x-stainless-const": true
+            "default": "compaction"
           },
           "id": {
             "type": "string",
@@ -86205,12 +86192,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "logs"
-            ],
+            "const": "logs",
             "description": "The type of the output. Always `logs`.",
-            "default": "logs",
-            "x-stainless-const": true
+            "default": "logs"
           },
           "logs": {
             "type": "string",
@@ -86229,12 +86213,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "image"
-            ],
+            "const": "image",
             "description": "The type of the output. Always `image`.",
-            "default": "image",
-            "x-stainless-const": true
+            "default": "image"
           },
           "url": {
             "type": "string",
@@ -86303,12 +86284,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "local"
-            ],
+            "const": "local",
             "description": "The environment type. Always `local`.",
-            "default": "local",
-            "x-stainless-const": true
+            "default": "local"
           }
         },
         "type": "object",
@@ -86322,12 +86300,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "container_reference"
-            ],
+            "const": "container_reference",
             "description": "The environment type. Always `container_reference`.",
-            "default": "container_reference",
-            "x-stainless-const": true
+            "default": "container_reference"
           },
           "container_id": {
             "type": "string"
@@ -86345,12 +86320,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "shell_call"
-            ],
+            "const": "shell_call",
             "description": "The type of the item. Always `shell_call`.",
-            "default": "shell_call",
-            "x-stainless-const": true
+            "default": "shell_call"
           },
           "id": {
             "type": "string",
@@ -86428,12 +86400,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "timeout"
-            ],
+            "const": "timeout",
             "description": "The outcome type. Always `timeout`.",
-            "default": "timeout",
-            "x-stainless-const": true
+            "default": "timeout"
           }
         },
         "type": "object",
@@ -86447,12 +86416,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "exit"
-            ],
+            "const": "exit",
             "description": "The outcome type. Always `exit`.",
-            "default": "exit",
-            "x-stainless-const": true
+            "default": "exit"
           },
           "exit_code": {
             "type": "integer",
@@ -86510,12 +86476,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "shell_call_output"
-            ],
+            "const": "shell_call_output",
             "description": "The type of the shell call output. Always `shell_call_output`.",
-            "default": "shell_call_output",
-            "x-stainless-const": true
+            "default": "shell_call_output"
           },
           "id": {
             "type": "string",
@@ -86586,12 +86549,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "create_file"
-            ],
+            "const": "create_file",
             "description": "Create a new file with the provided diff.",
-            "default": "create_file",
-            "x-stainless-const": true
+            "default": "create_file"
           },
           "path": {
             "type": "string",
@@ -86615,12 +86575,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "delete_file"
-            ],
+            "const": "delete_file",
             "description": "Delete the specified file.",
-            "default": "delete_file",
-            "x-stainless-const": true
+            "default": "delete_file"
           },
           "path": {
             "type": "string",
@@ -86639,12 +86596,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "update_file"
-            ],
+            "const": "update_file",
             "description": "Update an existing file with the provided diff.",
-            "default": "update_file",
-            "x-stainless-const": true
+            "default": "update_file"
           },
           "path": {
             "type": "string",
@@ -86668,12 +86622,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "apply_patch_call"
-            ],
+            "const": "apply_patch_call",
             "description": "The type of the item. Always `apply_patch_call`.",
-            "default": "apply_patch_call",
-            "x-stainless-const": true
+            "default": "apply_patch_call"
           },
           "id": {
             "type": "string",
@@ -86743,12 +86694,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "apply_patch_call_output"
-            ],
+            "const": "apply_patch_call_output",
             "description": "The type of the item. Always `apply_patch_call_output`.",
-            "default": "apply_patch_call_output",
-            "x-stainless-const": true
+            "default": "apply_patch_call_output"
           },
           "id": {
             "type": "string",
@@ -86803,11 +86751,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "mcp_protocol_error"
-            ],
-            "default": "mcp_protocol_error",
-            "x-stainless-const": true
+            "const": "mcp_protocol_error",
+            "default": "mcp_protocol_error"
           },
           "code": {
             "type": "integer"
@@ -86827,11 +86772,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "mcp_tool_execution_error"
-            ],
-            "default": "mcp_tool_execution_error",
-            "x-stainless-const": true
+            "const": "mcp_tool_execution_error",
+            "default": "mcp_tool_execution_error"
           },
           "content": {}
         },
@@ -86845,11 +86787,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "http_error"
-            ],
-            "default": "http_error",
-            "x-stainless-const": true
+            "const": "http_error",
+            "default": "http_error"
           },
           "code": {
             "type": "integer"
@@ -86914,12 +86853,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "computer_call_output"
-            ],
+            "const": "computer_call_output",
             "description": "The type of the computer tool call output. Always `computer_call_output`.",
-            "default": "computer_call_output",
-            "x-stainless-const": true
+            "default": "computer_call_output"
           },
           "output": {
             "$ref": "#/components/schemas/ComputerScreenshotImage"
@@ -86963,12 +86899,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "input_text"
-            ],
+            "const": "input_text",
             "description": "The type of the input item. Always `input_text`.",
-            "default": "input_text",
-            "x-stainless-const": true
+            "default": "input_text"
           },
           "text": {
             "type": "string",
@@ -86998,12 +86931,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "input_image"
-            ],
+            "const": "input_image",
             "description": "The type of the input item. Always `input_image`.",
-            "default": "input_image",
-            "x-stainless-const": true
+            "default": "input_image"
           },
           "image_url": {
             "anyOf": [
@@ -87071,12 +87001,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "input_file"
-            ],
+            "const": "input_file",
             "description": "The type of the input item. Always `input_file`.",
-            "default": "input_file",
-            "x-stainless-const": true
+            "default": "input_file"
           },
           "file_id": {
             "anyOf": [
@@ -87176,12 +87103,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "function_call_output"
-            ],
+            "const": "function_call_output",
             "description": "The type of the function tool call output. Always `function_call_output`.",
-            "default": "function_call_output",
-            "x-stainless-const": true
+            "default": "function_call_output"
           },
           "output": {
             "oneOf": [
@@ -87276,12 +87200,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "file_citation"
-            ],
+            "const": "file_citation",
             "description": "The citation type. Always `file_citation`.",
-            "default": "file_citation",
-            "x-stainless-const": true
+            "default": "file_citation"
           },
           "index": {
             "type": "integer",
@@ -87310,12 +87231,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "url_citation"
-            ],
+            "const": "url_citation",
             "description": "The citation type. Always `url_citation`.",
-            "default": "url_citation",
-            "x-stainless-const": true
+            "default": "url_citation"
           },
           "start_index": {
             "type": "integer",
@@ -87350,12 +87268,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "container_file_citation"
-            ],
+            "const": "container_file_citation",
             "description": "The citation type. Always `container_file_citation`.",
-            "default": "container_file_citation",
-            "x-stainless-const": true
+            "default": "container_file_citation"
           },
           "start_index": {
             "type": "integer",
@@ -87421,12 +87336,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "tool_search_call"
-            ],
+            "const": "tool_search_call",
             "description": "The item type. Always `tool_search_call`.",
-            "default": "tool_search_call",
-            "x-stainless-const": true
+            "default": "tool_search_call"
           },
           "execution": {
             "$ref": "#/components/schemas/ToolSearchExecutionType",
@@ -87496,11 +87408,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "function"
-            ],
-            "default": "function",
-            "x-stainless-const": true
+            "const": "function",
+            "default": "function"
           },
           "async": {
             "type": "boolean",
@@ -87550,12 +87459,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "namespace"
-            ],
+            "const": "namespace",
             "description": "The type of the tool. Always `namespace`.",
-            "default": "namespace",
-            "x-stainless-const": true
+            "default": "namespace"
           },
           "name": {
             "type": "string",
@@ -87625,12 +87531,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "tool_search_output"
-            ],
+            "const": "tool_search_output",
             "description": "The item type. Always `tool_search_output`.",
-            "default": "tool_search_output",
-            "x-stainless-const": true
+            "default": "tool_search_output"
           },
           "execution": {
             "$ref": "#/components/schemas/ToolSearchExecutionType",
@@ -87677,21 +87580,15 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "additional_tools"
-            ],
+            "const": "additional_tools",
             "description": "The item type. Always `additional_tools`.",
-            "default": "additional_tools",
-            "x-stainless-const": true
+            "default": "additional_tools"
           },
           "role": {
             "type": "string",
-            "enum": [
-              "developer"
-            ],
+            "const": "developer",
             "description": "The role that provided the additional tools. Only `developer` is supported.",
-            "default": "developer",
-            "x-stainless-const": true
+            "default": "developer"
           },
           "tools": {
             "items": {
@@ -87724,12 +87621,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "compaction"
-            ],
+            "const": "compaction",
             "description": "The type of the item. Always `compaction`.",
-            "default": "compaction",
-            "x-stainless-const": true
+            "default": "compaction"
           },
           "encrypted_content": {
             "type": "string",
@@ -87827,12 +87721,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "shell_call"
-            ],
+            "const": "shell_call",
             "description": "The type of the item. Always `shell_call`.",
-            "default": "shell_call",
-            "x-stainless-const": true
+            "default": "shell_call"
           },
           "action": {
             "$ref": "#/components/schemas/FunctionShellActionParam",
@@ -87884,12 +87775,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "timeout"
-            ],
+            "const": "timeout",
             "description": "The outcome type. Always `timeout`.",
-            "default": "timeout",
-            "x-stainless-const": true
+            "default": "timeout"
           }
         },
         "type": "object",
@@ -87903,12 +87791,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "exit"
-            ],
+            "const": "exit",
             "description": "The outcome type. Always `exit`.",
-            "default": "exit",
-            "x-stainless-const": true
+            "default": "exit"
           },
           "exit_code": {
             "type": "integer",
@@ -87997,12 +87882,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "shell_call_output"
-            ],
+            "const": "shell_call_output",
             "description": "The type of the item. Always `shell_call_output`.",
-            "default": "shell_call_output",
-            "x-stainless-const": true
+            "default": "shell_call_output"
           },
           "output": {
             "items": {
@@ -88056,12 +87938,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "create_file"
-            ],
+            "const": "create_file",
             "description": "The operation type. Always `create_file`.",
-            "default": "create_file",
-            "x-stainless-const": true
+            "default": "create_file"
           },
           "path": {
             "type": "string",
@@ -88087,12 +87966,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "delete_file"
-            ],
+            "const": "delete_file",
             "description": "The operation type. Always `delete_file`.",
-            "default": "delete_file",
-            "x-stainless-const": true
+            "default": "delete_file"
           },
           "path": {
             "type": "string",
@@ -88112,12 +87988,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "update_file"
-            ],
+            "const": "update_file",
             "description": "The operation type. Always `update_file`.",
-            "default": "update_file",
-            "x-stainless-const": true
+            "default": "update_file"
           },
           "path": {
             "type": "string",
@@ -88161,12 +88034,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "apply_patch_call"
-            ],
+            "const": "apply_patch_call",
             "description": "The type of the item. Always `apply_patch_call`.",
-            "default": "apply_patch_call",
-            "x-stainless-const": true
+            "default": "apply_patch_call"
           },
           "id": {
             "anyOf": [
@@ -88229,12 +88099,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "apply_patch_call_output"
-            ],
+            "const": "apply_patch_call_output",
             "description": "The type of the item. Always `apply_patch_call_output`.",
-            "default": "apply_patch_call_output",
-            "x-stainless-const": true
+            "default": "apply_patch_call_output"
           },
           "id": {
             "anyOf": [
@@ -88307,12 +88174,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "compaction_trigger"
-            ],
+            "const": "compaction_trigger",
             "description": "The type of the item. Always `compaction_trigger`.",
-            "default": "compaction_trigger",
-            "x-stainless-const": true
+            "default": "compaction_trigger"
           }
         },
         "type": "object",
@@ -88328,12 +88192,9 @@
             "anyOf": [
               {
                 "type": "string",
-                "enum": [
-                  "item_reference"
-                ],
+                "const": "item_reference",
                 "description": "The type of item to reference. Always `item_reference`.",
-                "default": "item_reference",
-                "x-stainless-const": true
+                "default": "item_reference"
               },
               {
                 "type": "null"
@@ -88361,12 +88222,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "program"
-            ],
+            "const": "program",
             "description": "The item type. Always `program`.",
-            "default": "program",
-            "x-stainless-const": true
+            "default": "program"
           },
           "call_id": {
             "type": "string",
@@ -88410,12 +88268,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "program_output"
-            ],
+            "const": "program_output",
             "description": "The item type. Always `program_output`.",
-            "default": "program_output",
-            "x-stainless-const": true
+            "default": "program_output"
           },
           "call_id": {
             "type": "string",
@@ -88450,12 +88305,9 @@
           },
           "object": {
             "type": "string",
-            "enum": [
-              "conversation"
-            ],
+            "const": "conversation",
             "description": "The object type, which is always `conversation`.",
-            "default": "conversation",
-            "x-stainless-const": true
+            "default": "conversation"
           },
           "metadata": {
             "additionalProperties": {
@@ -92098,12 +91950,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "programmatic_tool_calling"
-            ],
+            "const": "programmatic_tool_calling",
             "description": "The tool to call. Always `programmatic_tool_calling`.",
-            "default": "programmatic_tool_calling",
-            "x-stainless-const": true
+            "default": "programmatic_tool_calling"
           }
         },
         "type": "object",
@@ -92115,12 +91964,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "apply_patch"
-            ],
+            "const": "apply_patch",
             "description": "The tool to call. Always `apply_patch`.",
-            "default": "apply_patch",
-            "x-stainless-const": true
+            "default": "apply_patch"
           }
         },
         "type": "object",
@@ -92134,12 +91980,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "shell"
-            ],
+            "const": "shell",
             "description": "The tool to call. Always `shell`.",
-            "default": "shell",
-            "x-stainless-const": true
+            "default": "shell"
           }
         },
         "type": "object",
@@ -92378,11 +92221,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "reasoning"
-            ],
-            "default": "reasoning",
-            "x-stainless-const": true
+            "const": "reasoning",
+            "default": "reasoning"
           },
           "id": {
             "type": "string",
@@ -92390,11 +92230,8 @@
           },
           "action": {
             "type": "string",
-            "enum": [
-              "removed"
-            ],
-            "default": "removed",
-            "x-stainless-const": true
+            "const": "removed",
+            "default": "removed"
           },
           "reason": {
             "$ref": "#/components/schemas/InputRemovalReason"
@@ -92562,11 +92399,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "cache_miss"
-            ],
-            "default": "cache_miss",
-            "x-stainless-const": true
+            "const": "cache_miss",
+            "default": "cache_miss"
           },
           "reason": {
             "$ref": "#/components/schemas/CacheMissReasonTypeEnum",
@@ -92592,11 +92426,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "cache_hit"
-            ],
-            "default": "cache_hit",
-            "x-stainless-const": true
+            "const": "cache_hit",
+            "default": "cache_hit"
           }
         },
         "type": "object",
@@ -92608,11 +92439,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "comparison_response_not_found"
-            ],
-            "default": "comparison_response_not_found",
-            "x-stainless-const": true
+            "const": "comparison_response_not_found",
+            "default": "comparison_response_not_found"
           }
         },
         "type": "object",
@@ -92624,11 +92452,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "unavailable"
-            ],
-            "default": "unavailable",
-            "x-stainless-const": true
+            "const": "unavailable",
+            "default": "unavailable"
           }
         },
         "type": "object",
@@ -92660,12 +92485,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "error"
-            ],
+            "const": "error",
             "description": "The object type, which was always `error` for moderation failures.",
-            "default": "error",
-            "x-stainless-const": true
+            "default": "error"
           },
           "code": {
             "type": "string",
@@ -92742,12 +92564,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "response.compaction.compacting"
-            ],
+            "const": "response.compaction.compacting",
             "description": "The type of the event, always `response.compaction.compacting`.",
-            "default": "response.compaction.compacting",
-            "x-stainless-const": true
+            "default": "response.compaction.compacting"
           },
           "sequence_number": {
             "type": "integer",
@@ -92776,12 +92595,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "response.shell_call_command.added"
-            ],
+            "const": "response.shell_call_command.added",
             "description": "The type of the event, always `response.shell_call_command.added`.",
-            "default": "response.shell_call_command.added",
-            "x-stainless-const": true
+            "default": "response.shell_call_command.added"
           },
           "sequence_number": {
             "type": "integer",
@@ -92815,12 +92631,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "response.shell_call_command.delta"
-            ],
+            "const": "response.shell_call_command.delta",
             "description": "The type of the event, always `response.shell_call_command.delta`.",
-            "default": "response.shell_call_command.delta",
-            "x-stainless-const": true
+            "default": "response.shell_call_command.delta"
           },
           "sequence_number": {
             "type": "integer",
@@ -92858,12 +92671,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "response.shell_call_command.done"
-            ],
+            "const": "response.shell_call_command.done",
             "description": "The type of the event, always `response.shell_call_command.done`.",
-            "default": "response.shell_call_command.done",
-            "x-stainless-const": true
+            "default": "response.shell_call_command.done"
           },
           "sequence_number": {
             "type": "integer",
@@ -92913,12 +92723,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "response.shell_call_output_content.delta"
-            ],
+            "const": "response.shell_call_output_content.delta",
             "description": "The type of the event, always `response.shell_call_output_content.delta`.",
-            "default": "response.shell_call_output_content.delta",
-            "x-stainless-const": true
+            "default": "response.shell_call_output_content.delta"
           },
           "sequence_number": {
             "type": "integer",
@@ -92957,12 +92764,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "response.shell_call_output_content.done"
-            ],
+            "const": "response.shell_call_output_content.done",
             "description": "The type of the event, always `response.shell_call_output_content.done`.",
-            "default": "response.shell_call_output_content.done",
-            "x-stainless-const": true
+            "default": "response.shell_call_output_content.done"
           },
           "sequence_number": {
             "type": "integer",
@@ -93060,11 +92864,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "conversation.deleted"
-            ],
-            "default": "conversation.deleted",
-            "x-stainless-const": true
+            "const": "conversation.deleted",
+            "default": "conversation.deleted"
           },
           "deleted": {
             "type": "boolean"
@@ -93105,11 +92906,8 @@
           },
           "object": {
             "type": "string",
-            "enum": [
-              "safety.case"
-            ],
-            "default": "safety.case",
-            "x-stainless-const": true
+            "const": "safety.case",
+            "default": "safety.case"
           },
           "created_at": {
             "type": "integer",
@@ -93158,11 +92956,8 @@
           },
           "object": {
             "type": "string",
-            "enum": [
-              "safety.alert"
-            ],
-            "default": "safety.alert",
-            "x-stainless-const": true
+            "const": "safety.alert",
+            "default": "safety.alert"
           },
           "created_at": {
             "type": "integer",
@@ -93339,11 +93134,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "list"
-            ],
-            "default": "list",
-            "x-stainless-const": true
+            "const": "list",
+            "default": "list"
           },
           "data": {
             "items": {
@@ -93392,11 +93184,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "aws"
-            ],
-            "default": "aws",
-            "x-stainless-const": true
+            "const": "aws",
+            "default": "aws"
           },
           "role_arn": {
             "type": "string",
@@ -93432,11 +93221,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "gcp"
-            ],
-            "default": "gcp",
-            "x-stainless-const": true
+            "const": "gcp",
+            "default": "gcp"
           },
           "workload_identity_project_number": {
             "type": "string",
@@ -93502,11 +93288,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "azure"
-            ],
-            "default": "azure",
-            "x-stainless-const": true
+            "const": "azure",
+            "default": "azure"
           },
           "tenant_id": {
             "type": "string",
@@ -93550,11 +93333,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "oci"
-            ],
-            "default": "oci",
-            "x-stainless-const": true
+            "const": "oci",
+            "default": "oci"
           },
           "region": {
             "type": "string",
@@ -97184,12 +96964,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "c2pa"
-            ],
+            "const": "c2pa",
             "description": "The provenance signal type. Always `c2pa`.",
-            "default": "c2pa",
-            "x-stainless-const": true
+            "default": "c2pa"
           },
           "outcome": {
             "$ref": "#/components/schemas/ProvenanceDetectionResultApi",
@@ -97247,12 +97024,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "synthid"
-            ],
+            "const": "synthid",
             "description": "The provenance signal type. Always `synthid`.",
-            "default": "synthid",
-            "x-stainless-const": true
+            "default": "synthid"
           },
           "outcome": {
             "$ref": "#/components/schemas/ProvenanceDetectionResultApi",
@@ -97421,12 +97195,9 @@
           },
           "object": {
             "type": "string",
-            "enum": [
-              "video"
-            ],
+            "const": "video",
             "description": "The object type, which is always `video`.",
-            "default": "video",
-            "x-stainless-const": true
+            "default": "video"
           },
           "model": {
             "$ref": "#/components/schemas/VideoModel",
@@ -97534,12 +97305,9 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "list"
-            ],
+            "const": "list",
             "description": "The type of object returned, must be `list`.",
-            "default": "list",
-            "x-stainless-const": true
+            "default": "list"
           },
           "data": {
             "items": {
@@ -97870,12 +97638,9 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "video.deleted"
-            ],
+            "const": "video.deleted",
             "description": "The object type that signals the deletion response.",
-            "default": "video.deleted",
-            "x-stainless-const": true
+            "default": "video.deleted"
           },
           "deleted": {
             "type": "boolean",
@@ -98101,11 +97866,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "response.input_tokens"
-            ],
-            "default": "response.input_tokens",
-            "x-stainless-const": true
+            "const": "response.input_tokens",
+            "default": "response.input_tokens"
           },
           "input_tokens": {
             "type": "integer"
@@ -98357,12 +98119,9 @@
           },
           "object": {
             "type": "string",
-            "enum": [
-              "response.compaction"
-            ],
+            "const": "response.compaction",
             "description": "The object type. Always `response.compaction`.",
-            "default": "response.compaction",
-            "x-stainless-const": true
+            "default": "response.compaction"
           },
           "safety_identifier": {
             "anyOf": [
@@ -98467,12 +98226,9 @@
           },
           "object": {
             "type": "string",
-            "enum": [
-              "skill"
-            ],
+            "const": "skill",
             "description": "The object type, which is `skill`.",
-            "default": "skill",
-            "x-stainless-const": true
+            "default": "skill"
           },
           "name": {
             "type": "string",
@@ -98511,12 +98267,9 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "list"
-            ],
+            "const": "list",
             "description": "The type of object returned, must be `list`.",
-            "default": "list",
-            "x-stainless-const": true
+            "default": "list"
           },
           "data": {
             "items": {
@@ -98607,11 +98360,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "skill.deleted"
-            ],
-            "default": "skill.deleted",
-            "x-stainless-const": true
+            "const": "skill.deleted",
+            "default": "skill.deleted"
           },
           "deleted": {
             "type": "boolean"
@@ -98631,12 +98381,9 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "skill.version"
-            ],
+            "const": "skill.version",
             "description": "The object type, which is `skill.version`.",
-            "default": "skill.version",
-            "x-stainless-const": true
+            "default": "skill.version"
           },
           "id": {
             "type": "string",
@@ -98679,12 +98426,9 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "list"
-            ],
+            "const": "list",
             "description": "The type of object returned, must be `list`.",
-            "default": "list",
-            "x-stainless-const": true
+            "default": "list"
           },
           "data": {
             "items": {
@@ -98765,11 +98509,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "skill.version.deleted"
-            ],
-            "default": "skill.version.deleted",
-            "x-stainless-const": true
+            "const": "skill.version.deleted",
+            "default": "skill.version.deleted"
           },
           "deleted": {
             "type": "boolean"
@@ -100347,11 +100088,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "input_text"
-            ],
-            "default": "input_text",
-            "x-stainless-const": true
+            "const": "input_text",
+            "default": "input_text"
           },
           "text": {
             "type": "string",
@@ -100366,11 +100104,8 @@
             "properties": {
               "mode": {
                 "type": "string",
-                "enum": [
-                  "explicit"
-                ],
+                "const": "explicit",
                 "default": "explicit",
-                "x-stainless-const": true,
                 "description": "The breakpoint mode. Always `explicit`."
               }
             },
@@ -100427,11 +100162,8 @@
             "properties": {
               "mode": {
                 "type": "string",
-                "enum": [
-                  "explicit"
-                ],
+                "const": "explicit",
                 "default": "explicit",
-                "x-stainless-const": true,
                 "description": "The breakpoint mode. Always `explicit`."
               }
             },
@@ -100444,11 +100176,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "input_image"
-            ],
-            "default": "input_image",
-            "x-stainless-const": true
+            "const": "input_image",
+            "default": "input_image"
           }
         },
         "required": [
@@ -100463,11 +100192,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "input_json"
-            ],
-            "default": "input_json",
-            "x-stainless-const": true
+            "const": "input_json",
+            "default": "input_json"
           },
           "data": {
             "oneOf": [
@@ -100567,22 +100293,16 @@
         "properties": {
           "role": {
             "type": "string",
-            "enum": [
-              "user"
-            ],
-            "default": "user",
-            "x-stainless-const": true
+            "const": "user",
+            "default": "user"
           },
           "content": {
             "$ref": "#/components/schemas/DecisionInputContent"
           },
           "type": {
             "type": "string",
-            "enum": [
-              "message"
-            ],
-            "default": "message",
-            "x-stainless-const": true
+            "const": "message",
+            "default": "message"
           }
         },
         "required": [
@@ -100619,22 +100339,16 @@
         "properties": {
           "role": {
             "type": "string",
-            "enum": [
-              "developer"
-            ],
-            "default": "developer",
-            "x-stainless-const": true
+            "const": "developer",
+            "default": "developer"
           },
           "content": {
             "$ref": "#/components/schemas/DecisionInputDeveloperContent"
           },
           "type": {
             "type": "string",
-            "enum": [
-              "message"
-            ],
-            "default": "message",
-            "x-stainless-const": true
+            "const": "message",
+            "default": "message"
           }
         },
         "required": [
@@ -100649,22 +100363,16 @@
         "properties": {
           "role": {
             "type": "string",
-            "enum": [
-              "system"
-            ],
-            "default": "system",
-            "x-stainless-const": true
+            "const": "system",
+            "default": "system"
           },
           "content": {
             "$ref": "#/components/schemas/DecisionInputDeveloperContent"
           },
           "type": {
             "type": "string",
-            "enum": [
-              "message"
-            ],
-            "default": "message",
-            "x-stainless-const": true
+            "const": "message",
+            "default": "message"
           }
         },
         "required": [
@@ -100679,11 +100387,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "output_text"
-            ],
-            "default": "output_text",
-            "x-stainless-const": true
+            "const": "output_text",
+            "default": "output_text"
           },
           "text": {
             "type": "string",
@@ -100702,11 +100407,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "refusal"
-            ],
-            "default": "refusal",
-            "x-stainless-const": true
+            "const": "refusal",
+            "default": "refusal"
           },
           "refusal": {
             "type": "string",
@@ -100772,11 +100474,8 @@
         "properties": {
           "role": {
             "type": "string",
-            "enum": [
-              "assistant"
-            ],
-            "default": "assistant",
-            "x-stainless-const": true
+            "const": "assistant",
+            "default": "assistant"
           },
           "content": {
             "$ref": "#/components/schemas/DecisionInputAssistantContent"
@@ -100794,11 +100493,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "message"
-            ],
-            "default": "message",
-            "x-stainless-const": true
+            "const": "message",
+            "default": "message"
           }
         },
         "required": [
@@ -100896,11 +100592,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "function_call"
-            ],
-            "default": "function_call",
-            "x-stainless-const": true
+            "const": "function_call",
+            "default": "function_call"
           }
         },
         "required": [
@@ -100982,11 +100675,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "function_call_output"
-            ],
-            "default": "function_call_output",
-            "x-stainless-const": true
+            "const": "function_call_output",
+            "default": "function_call_output"
           }
         },
         "required": [
@@ -101044,11 +100734,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "custom_tool_call"
-            ],
-            "default": "custom_tool_call",
-            "x-stainless-const": true
+            "const": "custom_tool_call",
+            "default": "custom_tool_call"
           }
         },
         "required": [
@@ -101090,11 +100777,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "custom_tool_call_output"
-            ],
-            "default": "custom_tool_call_output",
-            "x-stainless-const": true
+            "const": "custom_tool_call_output",
+            "default": "custom_tool_call_output"
           }
         },
         "required": [
@@ -101161,11 +100845,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "input_text"
-            ],
-            "default": "input_text",
-            "x-stainless-const": true
+            "const": "input_text",
+            "default": "input_text"
           },
           "text": {
             "type": "string",
@@ -101203,11 +100884,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "input_image"
-            ],
-            "default": "input_image",
-            "x-stainless-const": true
+            "const": "input_image",
+            "default": "input_image"
           }
         },
         "required": [
@@ -101249,11 +100927,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "predicate"
-            ],
+            "const": "predicate",
             "default": "predicate",
-            "x-stainless-const": true,
             "description": "The type of the object. Always `predicate`."
           },
           "name": {
@@ -101321,11 +100996,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "choice"
-            ],
+            "const": "choice",
             "default": "choice",
-            "x-stainless-const": true,
             "description": "The type of the object. Always `choice`."
           },
           "name": {
@@ -101392,11 +101064,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "score"
-            ],
+            "const": "score",
             "default": "score",
-            "x-stainless-const": true,
             "description": "The type of the object. Always `score`."
           },
           "name": {
@@ -101512,11 +101181,8 @@
             "properties": {
               "ttl": {
                 "type": "string",
-                "enum": [
-                  "30m"
-                ],
+                "const": "30m",
                 "default": "30m",
-                "x-stainless-const": true,
                 "description": "The minimum lifetime applied to every implicit and explicit cache breakpoint written by the request. Defaults to `30m`, which is currently the only supported value. The backend may retain cache entries for longer."
               },
               "mode": {
@@ -101549,11 +101215,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "predicate"
-            ],
+            "const": "predicate",
             "default": "predicate",
-            "x-stainless-const": true,
             "description": "The type of the object. Always `predicate`."
           },
           "name": {
@@ -101607,11 +101270,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "choice"
-            ],
+            "const": "choice",
             "default": "choice",
-            "x-stainless-const": true,
             "description": "The type of the object. Always `choice`."
           },
           "name": {
@@ -101672,11 +101332,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "score"
-            ],
+            "const": "score",
             "default": "score",
-            "x-stainless-const": true,
             "description": "The type of the object. Always `score`."
           },
           "name": {
@@ -101715,11 +101372,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "refusal"
-            ],
+            "const": "refusal",
             "default": "refusal",
-            "x-stainless-const": true,
             "description": "The type of the object. Always `refusal`."
           },
           "name": {
@@ -106813,6 +106467,29 @@
         "additionalProperties": false,
         "description": "Session-wide spending limit and best-effort consumption, including unlimited sessions."
       },
+      "SessionExpirationResource": {
+        "type": "object",
+        "properties": {
+          "anchor": {
+            "type": "string",
+            "const": "last_active_at",
+            "default": "last_active_at",
+            "description": "Session timestamp from which to measure inactivity."
+          },
+          "minutes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "maximum": 43200,
+            "description": "Minutes of inactivity before the session expires."
+          }
+        },
+        "required": [
+          "anchor",
+          "minutes"
+        ],
+        "additionalProperties": false
+      },
       "SessionStatusResource": {
         "type": "string",
         "enum": [
@@ -107599,6 +107276,17 @@
             "type": "integer",
             "format": "int64",
             "description": "The Unix timestamp, in seconds, when the session was last active."
+          },
+          "expires_after": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SessionExpirationResource"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Inactivity timeout, or null if the session does not expire."
           },
           "status": {
             "$ref": "#/components/schemas/SessionStatusResource",
@@ -111843,6 +111531,29 @@
         "additionalProperties": false,
         "description": "A page of Agents API resources, with IDs for retrieving additional pages."
       },
+      "SessionExpirationParam": {
+        "type": "object",
+        "properties": {
+          "anchor": {
+            "type": "string",
+            "const": "last_active_at",
+            "default": "last_active_at",
+            "description": "Session timestamp from which to measure inactivity."
+          },
+          "minutes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "maximum": 43200,
+            "description": "Minutes of inactivity before the session expires."
+          }
+        },
+        "required": [
+          "anchor",
+          "minutes"
+        ],
+        "additionalProperties": false
+      },
       "SessionReviewParam": {
         "type": "string",
         "enum": [
@@ -112286,6 +111997,17 @@
           "environment": {
             "$ref": "#/components/schemas/EnvironmentParam",
             "description": "An inline execution environment or a reference to an environment template."
+          },
+          "expires_after": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SessionExpirationParam"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Inactivity timeout. Send null to disable expiration. If session expiration is unavailable, omit this field. Even null is rejected."
           },
           "review": {
             "$ref": "#/components/schemas/SessionReviewParam",
@@ -113391,6 +113113,38 @@
         "additionalProperties": false,
         "description": "Emitted when an item is added to a turn."
       },
+      "SessionEventAgentSessionExpired": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "agent.session.expired",
+            "default": "agent.session.expired",
+            "description": "The type of the object. Always `agent.session.expired`."
+          },
+          "event_id": {
+            "type": "string",
+            "minLength": 0,
+            "description": "The unique ID of the event."
+          },
+          "session": {
+            "$ref": "#/components/schemas/SessionResource",
+            "description": "The final session snapshot."
+          },
+          "obfuscation": {
+            "type": "string",
+            "minLength": 0,
+            "description": "Random alphanumeric padding. Present when stream obfuscation is enabled."
+          }
+        },
+        "required": [
+          "type",
+          "event_id",
+          "session"
+        ],
+        "additionalProperties": false,
+        "description": "Emitted before the stream closes when the session expires."
+      },
       "SessionEventAgentSessionIdle": {
         "type": "object",
         "properties": {
@@ -114423,6 +114177,9 @@
             "$ref": "#/components/schemas/SessionEventAgentSessionTurnItemAdded"
           },
           {
+            "$ref": "#/components/schemas/SessionEventAgentSessionExpired"
+          },
+          {
             "$ref": "#/components/schemas/SessionEventAgentSessionIdle"
           },
           {
@@ -114505,6 +114262,7 @@
             "agent.session.turn.failed": "#/components/schemas/SessionEventAgentSessionTurnFailed",
             "agent.session.turn.cancelled": "#/components/schemas/SessionEventAgentSessionTurnCancelled",
             "agent.session.turn.item.added": "#/components/schemas/SessionEventAgentSessionTurnItemAdded",
+            "agent.session.expired": "#/components/schemas/SessionEventAgentSessionExpired",
             "agent.session.idle": "#/components/schemas/SessionEventAgentSessionIdle",
             "agent.session.budget_reached": "#/components/schemas/SessionEventAgentSessionBudgetReached",
             "agent.session.in_progress": "#/components/schemas/SessionEventAgentSessionInProgress",
@@ -114539,6 +114297,7 @@
           "agent.session.turn.failed",
           "agent.session.turn.cancelled",
           "agent.session.turn.item.added",
+          "agent.session.expired",
           "agent.session.idle",
           "agent.session.budget_reached",
           "agent.session.in_progress",
@@ -114641,6 +114400,17 @@
       "UpdateAgentSessionParams": {
         "type": "object",
         "properties": {
+          "expires_after": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SessionExpirationParam"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Inactivity timeout. Send null to disable expiration. If session expiration is unavailable, omit this field. Even null is rejected."
+          },
           "access_programs": {
             "anyOf": [
               {
@@ -121691,21 +121461,15 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "message"
-            ],
+            "const": "message",
             "description": "The item type. Always `message`.",
-            "default": "message",
-            "x-stainless-const": true
+            "default": "message"
           },
           "role": {
             "type": "string",
-            "enum": [
-              "user"
-            ],
+            "const": "user",
             "description": "The message role. Always `user`.",
-            "default": "user",
-            "x-stainless-const": true
+            "default": "user"
           },
           "content": {
             "oneOf": [
@@ -121815,11 +121579,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "response.input_tokens"
-            ],
-            "default": "response.input_tokens",
-            "x-stainless-const": true
+            "const": "response.input_tokens",
+            "default": "response.input_tokens"
           },
           "input_tokens": {
             "type": "integer"
@@ -122017,12 +121778,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "shell"
-            ],
+            "const": "shell",
             "description": "The tool to call. Always `shell`.",
-            "default": "shell",
-            "x-stainless-const": true
+            "default": "shell"
           }
         },
         "type": "object",
@@ -122036,12 +121794,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "apply_patch"
-            ],
+            "const": "apply_patch",
             "description": "The tool to call. Always `apply_patch`.",
-            "default": "apply_patch",
-            "x-stainless-const": true
+            "default": "apply_patch"
           }
         },
         "type": "object",
@@ -122055,12 +121810,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "programmatic_tool_calling"
-            ],
+            "const": "programmatic_tool_calling",
             "description": "The tool to call. Always `programmatic_tool_calling`.",
-            "default": "programmatic_tool_calling",
-            "x-stainless-const": true
+            "default": "programmatic_tool_calling"
           }
         },
         "type": "object",
@@ -122536,12 +122288,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "apply_patch"
-            ],
+            "const": "apply_patch",
             "description": "The type of the tool. Always `apply_patch`.",
-            "default": "apply_patch",
-            "x-stainless-const": true
+            "default": "apply_patch"
           },
           "allowed_callers": {
             "anyOf": [
@@ -122577,13 +122326,12 @@
         "properties": {
           "type": {
             "type": "string",
+            "description": "The type of the web search tool. One of `web_search_preview` or `web_search_preview_2025_03_11`.",
+            "default": "web_search_preview",
             "enum": [
               "web_search_preview",
               "web_search_preview_2025_03_11"
-            ],
-            "description": "The type of the web search tool. One of `web_search_preview` or `web_search_preview_2025_03_11`.",
-            "default": "web_search_preview",
-            "x-stainless-const": true
+            ]
           },
           "user_location": {
             "anyOf": [
@@ -122604,7 +122352,9 @@
             "items": {
               "$ref": "#/components/schemas/BetaSearchContentType"
             },
-            "type": "array"
+            "type": "array",
+            "readOnly": true,
+            "description": "Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`."
           }
         },
         "type": "object",
@@ -122633,12 +122383,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "approximate"
-            ],
+            "const": "approximate",
             "description": "The type of location approximation. Always `approximate`.",
-            "default": "approximate",
-            "x-stainless-const": true
+            "default": "approximate"
           },
           "country": {
             "anyOf": [
@@ -122694,12 +122441,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "tool_search"
-            ],
+            "const": "tool_search",
             "description": "The type of the tool. Always `tool_search`.",
-            "default": "tool_search",
-            "x-stainless-const": true
+            "default": "tool_search"
           },
           "execution": {
             "$ref": "#/components/schemas/BetaToolSearchExecutionType",
@@ -122751,12 +122495,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "namespace"
-            ],
+            "const": "namespace",
             "description": "The type of the tool. Always `namespace`.",
-            "default": "namespace",
-            "x-stainless-const": true
+            "default": "namespace"
           },
           "name": {
             "type": "string",
@@ -122801,12 +122542,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "custom"
-            ],
+            "const": "custom",
             "description": "The type of the custom tool. Always `custom`.",
-            "default": "custom",
-            "x-stainless-const": true
+            "default": "custom"
           },
           "name": {
             "type": "string",
@@ -122866,12 +122604,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "grammar"
-            ],
+            "const": "grammar",
             "description": "Grammar format. Always `grammar`.",
-            "default": "grammar",
-            "x-stainless-const": true
+            "default": "grammar"
           },
           "syntax": {
             "$ref": "#/components/schemas/BetaGrammarSyntax1",
@@ -122902,12 +122637,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "text"
-            ],
+            "const": "text",
             "description": "Unconstrained text format. Always `text`.",
-            "default": "text",
-            "x-stainless-const": true
+            "default": "text"
           }
         },
         "type": "object",
@@ -122958,11 +122690,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "function"
-            ],
-            "default": "function",
-            "x-stainless-const": true
+            "const": "function",
+            "default": "function"
           },
           "async": {
             "type": "boolean",
@@ -123012,12 +122741,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "shell"
-            ],
+            "const": "shell",
             "description": "The type of the shell tool. Always `shell`.",
-            "default": "shell",
-            "x-stainless-const": true
+            "default": "shell"
           },
           "environment": {
             "anyOf": [
@@ -123069,12 +122795,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "container_reference"
-            ],
+            "const": "container_reference",
             "description": "References a container created with the /v1/containers endpoint",
-            "default": "container_reference",
-            "x-stainless-const": true
+            "default": "container_reference"
           },
           "container_id": {
             "type": "string",
@@ -123092,12 +122815,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "local"
-            ],
+            "const": "local",
             "description": "Use a local computer environment.",
-            "default": "local",
-            "x-stainless-const": true
+            "default": "local"
           },
           "skills": {
             "items": {
@@ -123139,12 +122859,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "container_auto"
-            ],
+            "const": "container_auto",
             "description": "Automatically creates a container for this request",
-            "default": "container_auto",
-            "x-stainless-const": true
+            "default": "container_auto"
           },
           "file_ids": {
             "items": {
@@ -123208,12 +122925,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "inline"
-            ],
+            "const": "inline",
             "description": "Defines an inline skill for this request.",
-            "default": "inline",
-            "x-stainless-const": true
+            "default": "inline"
           },
           "name": {
             "type": "string",
@@ -123240,21 +122954,15 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "base64"
-            ],
+            "const": "base64",
             "description": "The type of the inline skill source. Must be `base64`.",
-            "default": "base64",
-            "x-stainless-const": true
+            "default": "base64"
           },
           "media_type": {
             "type": "string",
-            "enum": [
-              "application/zip"
-            ],
+            "const": "application/zip",
             "description": "The media type of the inline skill payload. Must be `application/zip`.",
-            "default": "application/zip",
-            "x-stainless-const": true
+            "default": "application/zip"
           },
           "data": {
             "type": "string",
@@ -123275,12 +122983,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "skill_reference"
-            ],
+            "const": "skill_reference",
             "description": "References a skill created with the /v1/skills endpoint.",
-            "default": "skill_reference",
-            "x-stainless-const": true
+            "default": "skill_reference"
           },
           "skill_id": {
             "type": "string",
@@ -123303,12 +123008,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "allowlist"
-            ],
+            "const": "allowlist",
             "description": "Allow outbound network access only to specified domains. Always `allowlist`.",
-            "default": "allowlist",
-            "x-stainless-const": true
+            "default": "allowlist"
           },
           "allowed_domains": {
             "items": {
@@ -123363,12 +123065,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "disabled"
-            ],
+            "const": "disabled",
             "description": "Disable outbound network access. Always `disabled`.",
-            "default": "disabled",
-            "x-stainless-const": true
+            "default": "disabled"
           }
         },
         "type": "object",
@@ -123632,12 +123331,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "programmatic_tool_calling"
-            ],
+            "const": "programmatic_tool_calling",
             "description": "The type of the tool. Always `programmatic_tool_calling`.",
-            "default": "programmatic_tool_calling",
-            "x-stainless-const": true
+            "default": "programmatic_tool_calling"
           }
         },
         "type": "object",
@@ -123692,12 +123388,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "auto"
-            ],
+            "const": "auto",
             "description": "Always `auto`.",
-            "default": "auto",
-            "x-stainless-const": true
+            "default": "auto"
           },
           "file_ids": {
             "items": {
@@ -123969,11 +123662,55 @@
             ],
             "default": "medium",
             "description": "High level guidance for the amount of context window space to use for the search. One of `low`, `medium`, or `high`. `medium` is the default."
+          },
+          "search_content_types": {
+            "$ref": "#/components/schemas/Betasearch_content_types"
+          },
+          "image_settings": {
+            "$ref": "#/components/schemas/BetaWebSearchImageSettingsParam"
           }
         },
         "required": [
           "type"
         ]
+      },
+      "BetaWebSearchImageSettingsParam": {
+        "properties": {
+          "max_results": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "description": "The maximum number of image results to return."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "caption": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "description": "Whether to include captions for image results."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [],
+        "description": "Image settings applied to web search."
+      },
+      "Betasearch_content_types": {
+        "items": {
+          "$ref": "#/components/schemas/BetaSearchContentType"
+        },
+        "type": "array",
+        "minItems": 1,
+        "description": "The content types to include in web search results."
       },
       "BetaWebSearchApproximateLocation": {
         "anyOf": [
@@ -124043,12 +123780,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "computer_use_preview"
-            ],
+            "const": "computer_use_preview",
             "description": "The type of the computer use tool. Always `computer_use_preview`.",
-            "default": "computer_use_preview",
-            "x-stainless-const": true
+            "default": "computer_use_preview"
           },
           "environment": {
             "$ref": "#/components/schemas/BetaComputerEnvironment",
@@ -124087,12 +123821,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "computer"
-            ],
+            "const": "computer",
             "description": "The type of the computer tool. Always `computer`.",
-            "default": "computer",
-            "x-stainless-const": true
+            "default": "computer"
           }
         },
         "type": "object",
@@ -124106,12 +123837,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "file_search"
-            ],
+            "const": "file_search",
             "description": "The type of the file search tool. Always `file_search`.",
-            "default": "file_search",
-            "x-stainless-const": true
+            "default": "file_search"
           },
           "vector_store_ids": {
             "items": {
@@ -124306,12 +124034,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "function"
-            ],
+            "const": "function",
             "description": "The type of the function tool. Always `function`.",
-            "default": "function",
-            "x-stainless-const": true
+            "default": "function"
           },
           "name": {
             "type": "string",
@@ -124446,12 +124171,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "program_output"
-            ],
+            "const": "program_output",
             "description": "The item type. Always `program_output`.",
-            "default": "program_output",
-            "x-stainless-const": true
+            "default": "program_output"
           },
           "call_id": {
             "type": "string",
@@ -124519,12 +124241,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "program"
-            ],
+            "const": "program",
             "description": "The item type. Always `program`.",
-            "default": "program",
-            "x-stainless-const": true
+            "default": "program"
           },
           "call_id": {
             "type": "string",
@@ -124569,12 +124288,9 @@
             "anyOf": [
               {
                 "type": "string",
-                "enum": [
-                  "item_reference"
-                ],
+                "const": "item_reference",
                 "description": "The type of item to reference. Always `item_reference`.",
-                "default": "item_reference",
-                "x-stainless-const": true
+                "default": "item_reference"
               },
               {
                 "type": "null"
@@ -124620,12 +124336,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "compaction_trigger"
-            ],
+            "const": "compaction_trigger",
             "description": "The type of the item. Always `compaction_trigger`.",
-            "default": "compaction_trigger",
-            "x-stainless-const": true
+            "default": "compaction_trigger"
           }
         },
         "type": "object",
@@ -124812,11 +124525,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "program"
-            ],
-            "default": "program",
-            "x-stainless-const": true
+            "const": "program",
+            "default": "program"
           },
           "caller_id": {
             "type": "string",
@@ -124833,11 +124543,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "direct"
-            ],
-            "default": "direct",
-            "x-stainless-const": true
+            "const": "direct",
+            "default": "direct"
           }
         },
         "type": "object",
@@ -124942,12 +124649,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "input_file"
-            ],
+            "const": "input_file",
             "description": "The type of the input item. Always `input_file`.",
-            "default": "input_file",
-            "x-stainless-const": true
+            "default": "input_file"
           },
           "file_id": {
             "anyOf": [
@@ -125000,12 +124704,9 @@
         "properties": {
           "mode": {
             "type": "string",
-            "enum": [
-              "explicit"
-            ],
+            "const": "explicit",
             "description": "The breakpoint mode. Always `explicit`.",
-            "default": "explicit",
-            "x-stainless-const": true
+            "default": "explicit"
           },
           "ttl": {
             "type": "string",
@@ -125027,12 +124728,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "input_image"
-            ],
+            "const": "input_image",
             "description": "The type of the input item. Always `input_image`.",
-            "default": "input_image",
-            "x-stainless-const": true
+            "default": "input_image"
           },
           "image_url": {
             "anyOf": [
@@ -125086,12 +124784,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "input_text"
-            ],
+            "const": "input_text",
             "description": "The type of the input item. Always `input_text`.",
-            "default": "input_text",
-            "x-stainless-const": true
+            "default": "input_text"
           },
           "text": {
             "type": "string",
@@ -125127,12 +124822,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "program"
-            ],
+            "const": "program",
             "description": "The caller type. Always `program`.",
-            "default": "program",
-            "x-stainless-const": true
+            "default": "program"
           },
           "caller_id": {
             "type": "string",
@@ -125151,12 +124843,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "direct"
-            ],
+            "const": "direct",
             "description": "The caller type. Always `direct`.",
-            "default": "direct",
-            "x-stainless-const": true
+            "default": "direct"
           }
         },
         "type": "object",
@@ -125277,11 +124966,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "http_error"
-            ],
-            "default": "http_error",
-            "x-stainless-const": true
+            "const": "http_error",
+            "default": "http_error"
           },
           "code": {
             "type": "integer"
@@ -125301,11 +124987,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "mcp_tool_execution_error"
-            ],
-            "default": "mcp_tool_execution_error",
-            "x-stainless-const": true
+            "const": "mcp_tool_execution_error",
+            "default": "mcp_tool_execution_error"
           },
           "content": {}
         },
@@ -125319,11 +125002,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "mcp_protocol_error"
-            ],
-            "default": "mcp_protocol_error",
-            "x-stainless-const": true
+            "const": "mcp_protocol_error",
+            "default": "mcp_protocol_error"
           },
           "code": {
             "type": "integer"
@@ -125555,12 +125235,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "apply_patch_call_output"
-            ],
+            "const": "apply_patch_call_output",
             "description": "The type of the item. Always `apply_patch_call_output`.",
-            "default": "apply_patch_call_output",
-            "x-stainless-const": true
+            "default": "apply_patch_call_output"
           },
           "id": {
             "anyOf": [
@@ -125641,12 +125318,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "apply_patch_call"
-            ],
+            "const": "apply_patch_call",
             "description": "The type of the item. Always `apply_patch_call`.",
-            "default": "apply_patch_call",
-            "x-stainless-const": true
+            "default": "apply_patch_call"
           },
           "id": {
             "anyOf": [
@@ -125718,12 +125392,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "update_file"
-            ],
+            "const": "update_file",
             "description": "The operation type. Always `update_file`.",
-            "default": "update_file",
-            "x-stainless-const": true
+            "default": "update_file"
           },
           "path": {
             "type": "string",
@@ -125749,12 +125420,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "delete_file"
-            ],
+            "const": "delete_file",
             "description": "The operation type. Always `delete_file`.",
-            "default": "delete_file",
-            "x-stainless-const": true
+            "default": "delete_file"
           },
           "path": {
             "type": "string",
@@ -125774,12 +125442,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "create_file"
-            ],
+            "const": "create_file",
             "description": "The operation type. Always `create_file`.",
-            "default": "create_file",
-            "x-stainless-const": true
+            "default": "create_file"
           },
           "path": {
             "type": "string",
@@ -125854,12 +125519,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "shell_call_output"
-            ],
+            "const": "shell_call_output",
             "description": "The type of the item. Always `shell_call_output`.",
-            "default": "shell_call_output",
-            "x-stainless-const": true
+            "default": "shell_call_output"
           },
           "output": {
             "items": {
@@ -125955,12 +125617,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "exit"
-            ],
+            "const": "exit",
             "description": "The outcome type. Always `exit`.",
-            "default": "exit",
-            "x-stainless-const": true
+            "default": "exit"
           },
           "exit_code": {
             "type": "integer",
@@ -125979,12 +125638,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "timeout"
-            ],
+            "const": "timeout",
             "description": "The outcome type. Always `timeout`.",
-            "default": "timeout",
-            "x-stainless-const": true
+            "default": "timeout"
           }
         },
         "type": "object",
@@ -126038,12 +125694,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "shell_call"
-            ],
+            "const": "shell_call",
             "description": "The type of the item. Always `shell_call`.",
-            "default": "shell_call",
-            "x-stainless-const": true
+            "default": "shell_call"
           },
           "action": {
             "$ref": "#/components/schemas/BetaFunctionShellActionParam",
@@ -126223,12 +125876,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "image"
-            ],
+            "const": "image",
             "description": "The type of the output. Always `image`.",
-            "default": "image",
-            "x-stainless-const": true
+            "default": "image"
           },
           "url": {
             "type": "string",
@@ -126248,12 +125898,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "logs"
-            ],
+            "const": "logs",
             "description": "The type of the output. Always `logs`.",
-            "default": "logs",
-            "x-stainless-const": true
+            "default": "logs"
           },
           "logs": {
             "type": "string",
@@ -126563,12 +126210,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "compaction"
-            ],
+            "const": "compaction",
             "description": "The type of the item. Always `compaction`.",
-            "default": "compaction",
-            "x-stainless-const": true
+            "default": "compaction"
           },
           "encrypted_content": {
             "type": "string",
@@ -126654,12 +126298,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "reasoning_text"
-            ],
+            "const": "reasoning_text",
             "description": "The type of the reasoning text. Always `reasoning_text`.",
-            "default": "reasoning_text",
-            "x-stainless-const": true
+            "default": "reasoning_text"
           },
           "text": {
             "type": "string",
@@ -126678,12 +126319,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "summary_text"
-            ],
+            "const": "summary_text",
             "description": "The type of the object. Always `summary_text`.",
-            "default": "summary_text",
-            "x-stainless-const": true
+            "default": "summary_text"
           },
           "text": {
             "type": "string",
@@ -126796,21 +126434,15 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "additional_tools"
-            ],
+            "const": "additional_tools",
             "description": "The item type. Always `additional_tools`.",
-            "default": "additional_tools",
-            "x-stainless-const": true
+            "default": "additional_tools"
           },
           "role": {
             "type": "string",
-            "enum": [
-              "developer"
-            ],
+            "const": "developer",
             "description": "The role that provided the additional tools. Only `developer` is supported.",
-            "default": "developer",
-            "x-stainless-const": true
+            "default": "developer"
           },
           "tools": {
             "items": {
@@ -126867,12 +126499,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "tool_search_output"
-            ],
+            "const": "tool_search_output",
             "description": "The item type. Always `tool_search_output`.",
-            "default": "tool_search_output",
-            "x-stainless-const": true
+            "default": "tool_search_output"
           },
           "execution": {
             "$ref": "#/components/schemas/BetaToolSearchExecutionType",
@@ -126968,12 +126597,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "namespace"
-            ],
+            "const": "namespace",
             "description": "The type of the tool. Always `namespace`.",
-            "default": "namespace",
-            "x-stainless-const": true
+            "default": "namespace"
           },
           "name": {
             "type": "string",
@@ -127056,11 +126682,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "function"
-            ],
-            "default": "function",
-            "x-stainless-const": true
+            "const": "function",
+            "default": "function"
           },
           "async": {
             "type": "boolean",
@@ -127146,12 +126769,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "tool_search_call"
-            ],
+            "const": "tool_search_call",
             "description": "The item type. Always `tool_search_call`.",
-            "default": "tool_search_call",
-            "x-stainless-const": true
+            "default": "tool_search_call"
           },
           "execution": {
             "$ref": "#/components/schemas/BetaToolSearchExecutionType",
@@ -127212,12 +126832,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "multi_agent_call_output"
-            ],
+            "const": "multi_agent_call_output",
             "description": "The item type. Always `multi_agent_call_output`.",
-            "default": "multi_agent_call_output",
-            "x-stainless-const": true
+            "default": "multi_agent_call_output"
           },
           "action": {
             "$ref": "#/components/schemas/BetaMultiAgentAction1",
@@ -127244,12 +126861,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "output_text"
-            ],
+            "const": "output_text",
             "description": "The content type. Always `output_text`.",
-            "default": "output_text",
-            "x-stainless-const": true
+            "default": "output_text"
           },
           "text": {
             "type": "string",
@@ -127287,12 +126901,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "container_file_citation"
-            ],
+            "const": "container_file_citation",
             "description": "The citation type. Always `container_file_citation`.",
-            "default": "container_file_citation",
-            "x-stainless-const": true
+            "default": "container_file_citation"
           },
           "start_index": {
             "type": "integer",
@@ -127333,12 +126944,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "url_citation"
-            ],
+            "const": "url_citation",
             "description": "The citation type. Always `url_citation`.",
-            "default": "url_citation",
-            "x-stainless-const": true
+            "default": "url_citation"
           },
           "start_index": {
             "type": "integer",
@@ -127373,12 +126981,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "file_citation"
-            ],
+            "const": "file_citation",
             "description": "The citation type. Always `file_citation`.",
-            "default": "file_citation",
-            "x-stainless-const": true
+            "default": "file_citation"
           },
           "index": {
             "type": "integer",
@@ -127447,12 +127052,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "multi_agent_call"
-            ],
+            "const": "multi_agent_call",
             "description": "The item type. Always `multi_agent_call`.",
-            "default": "multi_agent_call",
-            "x-stainless-const": true
+            "default": "multi_agent_call"
           },
           "action": {
             "$ref": "#/components/schemas/BetaMultiAgentAction1",
@@ -127499,12 +127101,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "agent_message"
-            ],
+            "const": "agent_message",
             "description": "The item type. Always `agent_message`.",
-            "default": "agent_message",
-            "x-stainless-const": true
+            "default": "agent_message"
           },
           "author": {
             "type": "string",
@@ -127551,12 +127150,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "encrypted_content"
-            ],
+            "const": "encrypted_content",
             "description": "The type of the input item. Always `encrypted_content`.",
-            "default": "encrypted_content",
-            "x-stainless-const": true
+            "default": "encrypted_content"
           },
           "encrypted_content": {
             "type": "string",
@@ -127577,12 +127173,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "input_image"
-            ],
+            "const": "input_image",
             "description": "The type of the input item. Always `input_image`.",
-            "default": "input_image",
-            "x-stainless-const": true
+            "default": "input_image"
           },
           "image_url": {
             "anyOf": [
@@ -127642,12 +127235,9 @@
         "properties": {
           "mode": {
             "type": "string",
-            "enum": [
-              "explicit"
-            ],
+            "const": "explicit",
             "description": "The breakpoint mode. Always `explicit`.",
-            "default": "explicit",
-            "x-stainless-const": true
+            "default": "explicit"
           },
           "ttl": {
             "type": "string",
@@ -127678,12 +127268,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "input_text"
-            ],
+            "const": "input_text",
             "description": "The type of the input item. Always `input_text`.",
-            "default": "input_text",
-            "x-stainless-const": true
+            "default": "input_text"
           },
           "text": {
             "type": "string",
@@ -127749,12 +127336,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "function_call_output"
-            ],
+            "const": "function_call_output",
             "description": "The type of the function tool call output. Always `function_call_output`.",
-            "default": "function_call_output",
-            "x-stainless-const": true
+            "default": "function_call_output"
           },
           "output": {
             "oneOf": [
@@ -127849,12 +127433,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "input_file"
-            ],
+            "const": "input_file",
             "description": "The type of the input item. Always `input_file`.",
-            "default": "input_file",
-            "x-stainless-const": true
+            "default": "input_file"
           },
           "file_id": {
             "anyOf": [
@@ -128051,12 +127632,131 @@
             "discriminator": {
               "propertyName": "type"
             }
+          },
+          "results": {
+            "$ref": "#/components/schemas/Betaresults"
           }
         },
         "required": [
           "id",
           "type",
           "status"
+        ]
+      },
+      "Betaresults": {
+        "anyOf": [
+          {
+            "items": {
+              "$ref": "#/components/schemas/BetaWebSearchResult"
+            },
+            "type": "array"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "BetaWebSearchResult": {
+        "oneOf": [
+          {
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "text_result",
+                "default": "text_result"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri",
+                "description": "The URL of the webpage result."
+              },
+              "title": {
+                "type": "string",
+                "description": "The title of the webpage result."
+              },
+              "snippet": {
+                "type": "string",
+                "description": "The snippet of the webpage result."
+              }
+            },
+            "type": "object",
+            "required": [
+              "type"
+            ]
+          },
+          {
+            "$ref": "#/components/schemas/BetaWebSearchImageResult"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type"
+        }
+      },
+      "BetaWebSearchImageResult": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "image_result",
+            "description": "The result type. Always `image_result`.",
+            "default": "image_result"
+          },
+          "image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "The canonical image URL for the result."
+          },
+          "thumbnail_url": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uri",
+                "description": "An optional thumbnail URL for the image result."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source_website_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "The source website that published the image."
+          },
+          "caption": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "An optional caption describing the image result."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "image_width": {
+            "type": "integer",
+            "description": "Indexed original image width in pixels, when available. May differ from the current asset."
+          },
+          "image_height": {
+            "type": "integer",
+            "description": "Indexed original image height in pixels, when available. May differ from the current asset."
+          },
+          "thumbnail_width": {
+            "type": "integer",
+            "description": "Indexed thumbnail width in pixels, when available. May differ from the current asset."
+          },
+          "thumbnail_height": {
+            "type": "integer",
+            "description": "Indexed thumbnail height in pixels, when available. May differ from the current asset."
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "image_url",
+          "thumbnail_url",
+          "source_website_url",
+          "caption"
         ]
       },
       "BetaWebSearchActionFind": {
@@ -128216,12 +127916,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "computer_call_output"
-            ],
+            "const": "computer_call_output",
             "description": "The type of the computer tool call output. Always `computer_call_output`.",
-            "default": "computer_call_output",
-            "x-stainless-const": true
+            "default": "computer_call_output"
           },
           "output": {
             "$ref": "#/components/schemas/BetaComputerScreenshotImage"
@@ -128429,12 +128126,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "wait"
-            ],
+            "const": "wait",
             "description": "Specifies the event type. For a wait action, this property is always set to `wait`.",
-            "default": "wait",
-            "x-stainless-const": true
+            "default": "wait"
           }
         },
         "type": "object",
@@ -128448,12 +128142,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "type"
-            ],
+            "const": "type",
             "description": "Specifies the event type. For a type action, this property is always set to `type`.",
-            "default": "type",
-            "x-stainless-const": true
+            "default": "type"
           },
           "text": {
             "type": "string",
@@ -128472,12 +128163,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "scroll"
-            ],
+            "const": "scroll",
             "description": "Specifies the event type. For a scroll action, this property is always set to `scroll`.",
-            "default": "scroll",
-            "x-stainless-const": true
+            "default": "scroll"
           },
           "x": {
             "type": "integer",
@@ -128525,12 +128213,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "screenshot"
-            ],
+            "const": "screenshot",
             "description": "Specifies the event type. For a screenshot action, this property is always set to `screenshot`.",
-            "default": "screenshot",
-            "x-stainless-const": true
+            "default": "screenshot"
           }
         },
         "type": "object",
@@ -128544,12 +128229,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "move"
-            ],
+            "const": "move",
             "description": "Specifies the event type. For a move action, this property is always set to `move`.",
-            "default": "move",
-            "x-stainless-const": true
+            "default": "move"
           },
           "x": {
             "type": "integer",
@@ -128587,12 +128269,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "keypress"
-            ],
+            "const": "keypress",
             "description": "Specifies the event type. For a keypress action, this property is always set to `keypress`.",
-            "default": "keypress",
-            "x-stainless-const": true
+            "default": "keypress"
           },
           "keys": {
             "items": {
@@ -128615,12 +128294,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "drag"
-            ],
+            "const": "drag",
             "description": "Specifies the event type. For a drag action, this property is always set to `drag`.",
-            "default": "drag",
-            "x-stainless-const": true
+            "default": "drag"
           },
           "path": {
             "items": {
@@ -128675,12 +128351,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "double_click"
-            ],
+            "const": "double_click",
             "description": "Specifies the event type. For a double click action, this property is always set to `double_click`.",
-            "default": "double_click",
-            "x-stainless-const": true
+            "default": "double_click"
           },
           "x": {
             "type": "integer",
@@ -128719,12 +128392,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "click"
-            ],
+            "const": "click",
             "description": "Specifies the event type. For a click action, this property is always `click`.",
-            "default": "click",
-            "x-stainless-const": true
+            "default": "click"
           },
           "button": {
             "$ref": "#/components/schemas/BetaClickButtonType",
@@ -128981,12 +128651,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "refusal"
-            ],
+            "const": "refusal",
             "description": "The type of the refusal. Always `refusal`.",
-            "default": "refusal",
-            "x-stainless-const": true
+            "default": "refusal"
           },
           "refusal": {
             "type": "string",
@@ -129005,12 +128672,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "output_text"
-            ],
+            "const": "output_text",
             "description": "The type of the output text. Always `output_text`.",
-            "default": "output_text",
-            "x-stainless-const": true
+            "default": "output_text"
           },
           "text": {
             "type": "string",
@@ -129144,12 +128808,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "container_file_citation"
-            ],
+            "const": "container_file_citation",
             "description": "The type of the container file citation. Always `container_file_citation`.",
-            "default": "container_file_citation",
-            "x-stainless-const": true
+            "default": "container_file_citation"
           },
           "container_id": {
             "type": "string",
@@ -129188,12 +128849,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "url_citation"
-            ],
+            "const": "url_citation",
             "description": "The type of the URL citation. Always `url_citation`.",
-            "default": "url_citation",
-            "x-stainless-const": true
+            "default": "url_citation"
           },
           "url": {
             "type": "string",
@@ -129228,12 +128886,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "file_citation"
-            ],
+            "const": "file_citation",
             "description": "The type of the file citation. Always `file_citation`.",
-            "default": "file_citation",
-            "x-stainless-const": true
+            "default": "file_citation"
           },
           "file_id": {
             "type": "string",
@@ -130403,12 +130058,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "apply_patch_call_output"
-            ],
+            "const": "apply_patch_call_output",
             "description": "The type of the item. Always `apply_patch_call_output`.",
-            "default": "apply_patch_call_output",
-            "x-stainless-const": true
+            "default": "apply_patch_call_output"
           },
           "id": {
             "type": "string",
@@ -130474,12 +130126,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "apply_patch_call"
-            ],
+            "const": "apply_patch_call",
             "description": "The type of the item. Always `apply_patch_call`.",
-            "default": "apply_patch_call",
-            "x-stainless-const": true
+            "default": "apply_patch_call"
           },
           "id": {
             "type": "string",
@@ -130542,12 +130191,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "update_file"
-            ],
+            "const": "update_file",
             "description": "Update an existing file with the provided diff.",
-            "default": "update_file",
-            "x-stainless-const": true
+            "default": "update_file"
           },
           "path": {
             "type": "string",
@@ -130571,12 +130217,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "delete_file"
-            ],
+            "const": "delete_file",
             "description": "Delete the specified file.",
-            "default": "delete_file",
-            "x-stainless-const": true
+            "default": "delete_file"
           },
           "path": {
             "type": "string",
@@ -130595,12 +130238,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "create_file"
-            ],
+            "const": "create_file",
             "description": "Create a new file with the provided diff.",
-            "default": "create_file",
-            "x-stainless-const": true
+            "default": "create_file"
           },
           "path": {
             "type": "string",
@@ -130635,12 +130275,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "shell_call_output"
-            ],
+            "const": "shell_call_output",
             "description": "The type of the shell call output. Always `shell_call_output`.",
-            "default": "shell_call_output",
-            "x-stainless-const": true
+            "default": "shell_call_output"
           },
           "id": {
             "type": "string",
@@ -130743,12 +130380,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "exit"
-            ],
+            "const": "exit",
             "description": "The outcome type. Always `exit`.",
-            "default": "exit",
-            "x-stainless-const": true
+            "default": "exit"
           },
           "exit_code": {
             "type": "integer",
@@ -130767,12 +130401,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "timeout"
-            ],
+            "const": "timeout",
             "description": "The outcome type. Always `timeout`.",
-            "default": "timeout",
-            "x-stainless-const": true
+            "default": "timeout"
           }
         },
         "type": "object",
@@ -130798,12 +130429,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "shell_call"
-            ],
+            "const": "shell_call",
             "description": "The type of the item. Always `shell_call`.",
-            "default": "shell_call",
-            "x-stainless-const": true
+            "default": "shell_call"
           },
           "id": {
             "type": "string",
@@ -130873,12 +130501,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "container_reference"
-            ],
+            "const": "container_reference",
             "description": "The environment type. Always `container_reference`.",
-            "default": "container_reference",
-            "x-stainless-const": true
+            "default": "container_reference"
           },
           "container_id": {
             "type": "string"
@@ -130896,12 +130521,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "local"
-            ],
+            "const": "local",
             "description": "The environment type. Always `local`.",
-            "default": "local",
-            "x-stainless-const": true
+            "default": "local"
           }
         },
         "type": "object",
@@ -130968,12 +130590,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "compaction"
-            ],
+            "const": "compaction",
             "description": "The type of the item. Always `compaction`.",
-            "default": "compaction",
-            "x-stainless-const": true
+            "default": "compaction"
           },
           "id": {
             "type": "string",
@@ -131005,12 +130624,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "program_output"
-            ],
+            "const": "program_output",
             "description": "The type of the item. Always `program_output`.",
-            "default": "program_output",
-            "x-stainless-const": true
+            "default": "program_output"
           },
           "id": {
             "type": "string",
@@ -131053,12 +130669,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "program"
-            ],
+            "const": "program",
             "description": "The type of the item. Always `program`.",
-            "default": "program",
-            "x-stainless-const": true
+            "default": "program"
           },
           "id": {
             "type": "string",
@@ -131152,12 +130765,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "additional_tools"
-            ],
+            "const": "additional_tools",
             "description": "The type of the item. Always `additional_tools`.",
-            "default": "additional_tools",
-            "x-stainless-const": true
+            "default": "additional_tools"
           },
           "id": {
             "type": "string",
@@ -131204,12 +130814,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "tool_search_output"
-            ],
+            "const": "tool_search_output",
             "description": "The type of the item. Always `tool_search_output`.",
-            "default": "tool_search_output",
-            "x-stainless-const": true
+            "default": "tool_search_output"
           },
           "id": {
             "type": "string",
@@ -131264,12 +130871,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "tool_search_call"
-            ],
+            "const": "tool_search_call",
             "description": "The type of the item. Always `tool_search_call`.",
-            "default": "tool_search_call",
-            "x-stainless-const": true
+            "default": "tool_search_call"
           },
           "id": {
             "type": "string",
@@ -131320,12 +130924,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "multi_agent_call_output"
-            ],
+            "const": "multi_agent_call_output",
             "description": "The type of the multi-agent result. Always `multi_agent_call_output`.",
-            "default": "multi_agent_call_output",
-            "x-stainless-const": true
+            "default": "multi_agent_call_output"
           },
           "id": {
             "type": "string",
@@ -131376,12 +130977,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "multi_agent_call"
-            ],
+            "const": "multi_agent_call",
             "description": "The type of the multi-agent call. Always `multi_agent_call`.",
-            "default": "multi_agent_call",
-            "x-stainless-const": true
+            "default": "multi_agent_call"
           },
           "id": {
             "type": "string",
@@ -131418,12 +131016,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "agent_message"
-            ],
+            "const": "agent_message",
             "description": "The type of the item. Always `agent_message`.",
-            "default": "agent_message",
-            "x-stainless-const": true
+            "default": "agent_message"
           },
           "id": {
             "type": "string",
@@ -131494,12 +131089,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "encrypted_content"
-            ],
+            "const": "encrypted_content",
             "description": "The type of the input item. Always `encrypted_content`.",
-            "default": "encrypted_content",
-            "x-stainless-const": true
+            "default": "encrypted_content"
           },
           "encrypted_content": {
             "type": "string",
@@ -131519,12 +131111,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "computer_screenshot"
-            ],
+            "const": "computer_screenshot",
             "description": "Specifies the event type. For a computer screenshot, this property is always set to `computer_screenshot`.",
-            "default": "computer_screenshot",
-            "x-stainless-const": true
+            "default": "computer_screenshot"
           },
           "image_url": {
             "anyOf": [
@@ -131571,11 +131160,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "text"
-            ],
-            "default": "text",
-            "x-stainless-const": true
+            "const": "text",
+            "default": "text"
           },
           "text": {
             "type": "string"
@@ -131844,12 +131430,9 @@
           },
           "object": {
             "type": "string",
-            "enum": [
-              "response.compaction"
-            ],
+            "const": "response.compaction",
             "description": "The object type. Always `response.compaction`.",
-            "default": "response.compaction",
-            "x-stainless-const": true
+            "default": "response.compaction"
           },
           "safety_identifier": {
             "anyOf": [
@@ -132125,12 +131708,9 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "message"
-            ],
+            "const": "message",
             "description": "The type of the message. Always set to `message`.",
-            "default": "message",
-            "x-stainless-const": true
+            "default": "message"
           },
           "id": {
             "type": "string",
@@ -132772,12 +132352,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "error"
-            ],
+            "const": "error",
             "description": "The object type, which was always `error` for moderation failures.",
-            "default": "error",
-            "x-stainless-const": true
+            "default": "error"
           },
           "code": {
             "type": "string",
@@ -132801,12 +132378,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "moderation_result"
-            ],
+            "const": "moderation_result",
             "description": "The object type, which was always `moderation_result` for successful moderation results.",
-            "default": "moderation_result",
-            "x-stainless-const": true
+            "default": "moderation_result"
           },
           "model": {
             "type": "string",
@@ -132887,11 +132461,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "unavailable"
-            ],
-            "default": "unavailable",
-            "x-stainless-const": true
+            "const": "unavailable",
+            "default": "unavailable"
           }
         },
         "type": "object",
@@ -132903,11 +132474,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "comparison_response_not_found"
-            ],
-            "default": "comparison_response_not_found",
-            "x-stainless-const": true
+            "const": "comparison_response_not_found",
+            "default": "comparison_response_not_found"
           }
         },
         "type": "object",
@@ -132919,11 +132487,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "cache_hit"
-            ],
-            "default": "cache_hit",
-            "x-stainless-const": true
+            "const": "cache_hit",
+            "default": "cache_hit"
           }
         },
         "type": "object",
@@ -132935,11 +132500,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "cache_miss"
-            ],
-            "default": "cache_miss",
-            "x-stainless-const": true
+            "const": "cache_miss",
+            "default": "cache_miss"
           },
           "reason": {
             "$ref": "#/components/schemas/BetaCacheMissReasonTypeEnum",
@@ -133230,11 +132792,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "reasoning"
-            ],
-            "default": "reasoning",
-            "x-stainless-const": true
+            "const": "reasoning",
+            "default": "reasoning"
           },
           "id": {
             "type": "string",
@@ -133242,11 +132801,8 @@
           },
           "action": {
             "type": "string",
-            "enum": [
-              "removed"
-            ],
-            "default": "removed",
-            "x-stainless-const": true
+            "const": "removed",
+            "default": "removed"
           },
           "reason": {
             "$ref": "#/components/schemas/BetaInputRemovalReason"
@@ -135052,12 +134608,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "response.shell_call_output_content.done"
-            ],
+            "const": "response.shell_call_output_content.done",
             "description": "The type of the event, always `response.shell_call_output_content.done`.",
-            "default": "response.shell_call_output_content.done",
-            "x-stainless-const": true
+            "default": "response.shell_call_output_content.done"
           },
           "sequence_number": {
             "type": "integer",
@@ -135103,12 +134656,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "response.shell_call_output_content.delta"
-            ],
+            "const": "response.shell_call_output_content.delta",
             "description": "The type of the event, always `response.shell_call_output_content.delta`.",
-            "default": "response.shell_call_output_content.delta",
-            "x-stainless-const": true
+            "default": "response.shell_call_output_content.delta"
           },
           "sequence_number": {
             "type": "integer",
@@ -135167,12 +134717,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "response.shell_call_command.done"
-            ],
+            "const": "response.shell_call_command.done",
             "description": "The type of the event, always `response.shell_call_command.done`.",
-            "default": "response.shell_call_command.done",
-            "x-stainless-const": true
+            "default": "response.shell_call_command.done"
           },
           "sequence_number": {
             "type": "integer",
@@ -135210,12 +134757,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "response.shell_call_command.delta"
-            ],
+            "const": "response.shell_call_command.delta",
             "description": "The type of the event, always `response.shell_call_command.delta`.",
-            "default": "response.shell_call_command.delta",
-            "x-stainless-const": true
+            "default": "response.shell_call_command.delta"
           },
           "sequence_number": {
             "type": "integer",
@@ -135257,12 +134801,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "response.shell_call_command.added"
-            ],
+            "const": "response.shell_call_command.added",
             "description": "The type of the event, always `response.shell_call_command.added`.",
-            "default": "response.shell_call_command.added",
-            "x-stainless-const": true
+            "default": "response.shell_call_command.added"
           },
           "sequence_number": {
             "type": "integer",
@@ -135804,12 +135345,9 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "response.compaction.compacting"
-            ],
+            "const": "response.compaction.compacting",
             "description": "The type of the event, always `response.compaction.compacting`.",
-            "default": "response.compaction.compacting",
-            "x-stainless-const": true
+            "default": "response.compaction.compacting"
           },
           "sequence_number": {
             "type": "integer",
@@ -136601,21 +136139,15 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "message"
-            ],
+            "const": "message",
             "description": "The item type. Always `message`.",
-            "default": "message",
-            "x-stainless-const": true
+            "default": "message"
           },
           "role": {
             "type": "string",
-            "enum": [
-              "user"
-            ],
+            "const": "user",
             "description": "The message role. Always `user`.",
-            "default": "user",
-            "x-stainless-const": true
+            "default": "user"
           },
           "content": {
             "oneOf": [
