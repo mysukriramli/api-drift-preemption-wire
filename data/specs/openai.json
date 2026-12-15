@@ -1637,7 +1637,7 @@
           "Chat"
         ],
         "summary": "List Chat Completions",
-        "description": "List stored Chat Completions. Only Chat Completions that have been stored\nwith the `store` parameter set to `true` will be returned.\n",
+        "description": "List chat completions stored with `store: true` or by default through\nyour project's [API call logging setting](https://developers.openai.com/api/docs/guides/your-data#v1chatcompletions).\n",
         "parameters": [
           {
             "name": "model",
@@ -1909,7 +1909,7 @@
           "Chat"
         ],
         "summary": "Get chat completion",
-        "description": "Get a stored chat completion. Only Chat Completions that have been created\nwith the `store` parameter set to `true` will be returned.\n",
+        "description": "Get a chat completion stored with `store: true` or by default through\nyour project's [API call logging setting](https://developers.openai.com/api/docs/guides/your-data#v1chatcompletions).\n",
         "parameters": [
           {
             "in": "path",
@@ -1973,7 +1973,7 @@
           "Chat"
         ],
         "summary": "Update chat completion",
-        "description": "Modify a stored chat completion. Only Chat Completions that have been\ncreated with the `store` parameter set to `true` can be modified. Currently,\nthe only supported modification is to update the `metadata` field.\n",
+        "description": "Update the `metadata` field of a stored chat completion. This is the only\nfield you can modify.\n",
         "parameters": [
           {
             "in": "path",
@@ -2065,7 +2065,7 @@
           "Chat"
         ],
         "summary": "Delete chat completion",
-        "description": "Delete a stored chat completion. Only Chat Completions that have been\ncreated with the `store` parameter set to `true` can be deleted.\n",
+        "description": "Delete a stored chat completion.\n",
         "parameters": [
           {
             "in": "path",
@@ -2131,7 +2131,7 @@
           "Chat"
         ],
         "summary": "Get chat messages",
-        "description": "Get the messages in a stored chat completion. Only Chat Completions that\nhave been created with the `store` parameter set to `true` will be\nreturned.\n",
+        "description": "Get the messages in a stored chat completion.\n",
         "parameters": [
           {
             "in": "path",
@@ -4868,7 +4868,7 @@
           "Fine-tuning"
         ],
         "summary": "Run grader",
-        "description": "Run a grader.\n",
+        "description": "This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).\n\nRun a grader.\n",
         "requestBody": {
           "required": true,
           "content": {
@@ -4947,7 +4947,7 @@
           "Fine-tuning"
         ],
         "summary": "Validate grader",
-        "description": "Validate a grader.\n",
+        "description": "This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).\n\nValidate a grader.\n",
         "requestBody": {
           "required": true,
           "content": {
@@ -5009,7 +5009,7 @@
           "Fine-tuning"
         ],
         "summary": "List checkpoint permissions",
-        "description": "**NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).\n\nOrganization owners can use this endpoint to view all permissions for a fine-tuned model checkpoint.\n",
+        "description": "This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).\n\n**NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).\n\nOrganization owners can use this endpoint to view all permissions for a fine-tuned model checkpoint.\n",
         "parameters": [
           {
             "in": "path",
@@ -5112,7 +5112,7 @@
           "Fine-tuning"
         ],
         "summary": "Create checkpoint permissions",
-        "description": "**NOTE:** Calling this endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).\n\nThis enables organization owners to share fine-tuned models with other projects in their organization.\n",
+        "description": "This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).\n\n**NOTE:** Calling this endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).\n\nThis enables organization owners to share fine-tuned models with other projects in their organization.\n",
         "parameters": [
           {
             "in": "path",
@@ -5195,7 +5195,7 @@
           "Fine-tuning"
         ],
         "summary": "Delete checkpoint permission",
-        "description": "**NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).\n\nOrganization owners can use this endpoint to delete a permission for a fine-tuned model checkpoint.\n",
+        "description": "This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).\n\n**NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).\n\nOrganization owners can use this endpoint to delete a permission for a fine-tuned model checkpoint.\n",
         "parameters": [
           {
             "in": "path",
@@ -5278,7 +5278,7 @@
           "Fine-tuning"
         ],
         "summary": "Create fine-tuning job",
-        "description": "Creates a fine-tuning job which begins the process of creating a new model from a given dataset.\n\nResponse includes details of the enqueued job including job status and the name of the fine-tuned models once complete.\n\n[Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)\n",
+        "description": "This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).\n\nCreates a fine-tuning job which begins the process of creating a new model from a given dataset.\n\nResponse includes details of the enqueued job including job status and the name of the fine-tuned models once complete.\n\n[Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)\n",
         "requestBody": {
           "required": true,
           "content": {
@@ -5383,7 +5383,7 @@
           "Fine-tuning"
         ],
         "summary": "List fine-tuning jobs",
-        "description": "List your organization's fine-tuning jobs\n",
+        "description": "This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).\n\nList your organization's fine-tuning jobs\n",
         "parameters": [
           {
             "name": "after",
@@ -5474,7 +5474,7 @@
           "Fine-tuning"
         ],
         "summary": "Retrieve fine-tuning job",
-        "description": "Get info about a fine-tuning job.\n\n[Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)\n",
+        "description": "This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).\n\nGet info about a fine-tuning job.\n\n[Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)\n",
         "parameters": [
           {
             "in": "path",
@@ -5539,7 +5539,7 @@
           "Fine-tuning"
         ],
         "summary": "Cancel fine-tuning",
-        "description": "Immediately cancel a fine-tune job.\n",
+        "description": "This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).\n\nImmediately cancel a fine-tune job.\n",
         "parameters": [
           {
             "in": "path",
@@ -5614,7 +5614,7 @@
           "Fine-tuning"
         ],
         "summary": "List fine-tuning checkpoints",
-        "description": "List checkpoints for a fine-tuning job.\n",
+        "description": "This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).\n\nList checkpoints for a fine-tuning job.\n",
         "parameters": [
           {
             "in": "path",
@@ -5706,7 +5706,7 @@
           "Fine-tuning"
         ],
         "summary": "List fine-tuning events",
-        "description": "Get status updates for a fine-tuning job.\n",
+        "description": "This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).\n\nGet status updates for a fine-tuning job.\n",
         "parameters": [
           {
             "in": "path",
@@ -5800,7 +5800,7 @@
           "Fine-tuning"
         ],
         "summary": "Pause fine-tuning",
-        "description": "Pause a fine-tune job.\n",
+        "description": "This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).\n\nPause a fine-tune job.\n",
         "parameters": [
           {
             "in": "path",
@@ -5875,7 +5875,7 @@
           "Fine-tuning"
         ],
         "summary": "Resume fine-tuning",
-        "description": "Resume a fine-tune job.\n",
+        "description": "This endpoint shuts down on December 15, 2026. See the [fine-tuning shutdown timeline](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).\n\nResume a fine-tune job.\n",
         "parameters": [
           {
             "in": "path",
@@ -45861,8 +45861,7 @@
                   "boolean",
                   "null"
                 ],
-                "default": false,
-                "description": "Whether or not to store the output of this chat completion request for\nuse in our [model distillation](https://developers.openai.com/api/docs/guides/supervised-fine-tuning#distilling-from-a-larger-model) or\n[evals](https://developers.openai.com/api/docs/guides/evals) products.\n\nSupports text and image inputs. Note: image inputs over 8MB will be dropped.\n"
+                "description": "Whether to store this chat completion for later retrieval,\n[model distillation](https://developers.openai.com/api/docs/guides/supervised-fine-tuning#distilling-from-a-larger-model),\nor [evals](https://developers.openai.com/api/docs/guides/evals).\n\nIf you omit `store`, the API uses your project's\n[API call logging setting](https://developers.openai.com/api/docs/guides/your-data#v1chatcompletions).\nNew organizations start with **Enabled per call**, so omitting `store`\nhas the same effect as setting it to `false`. If logging is enabled by\ndefault for your project, omitting `store` has the same effect as setting\nit to `true`. Set `store` to `false` to opt out for this request.\n\nSupports text and image inputs. Note: image inputs over 8MB will be dropped.\n"
               },
               "moderation": {
                 "anyOf": [
@@ -58727,7 +58726,7 @@
             "type": "null"
           }
         ],
-        "description": "Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI offers a wide range of models with different capabilities, performance characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models) to browse and compare available models."
+        "description": "Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI offers a wide range of models with different capabilities, performance characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models) to browse and compare available models.\n\nThe Daybreak Blue and Daybreak Red latest aliases are deprecated. For\norganizations with an approved exception, retirement is scheduled for 2026-12-14. Use a\nsupported explicit model ID available to your project. For response creation requests, choose\nan access_programs.cyber value compatible with the model and your approved access. See\nhttps://developers.openai.com/api/docs/guides/daybreak.\n"
       },
       "ModelIdsLive": {
         "description": "The Live model. Required in the session configuration for every transport; do not pass it as a URL query parameter.",
@@ -58779,6 +58778,7 @@
               "gpt-rosalind-research",
               "gpt-6-rosalind",
               "gpt-6.2-astra-law",
+              "gpt-6.3-astra-law",
               "gpt-6-astra-healthcare",
               "gpt-6.1-sol-healthcare",
               "gpt-6.2-astra-healthcare",
@@ -58823,6 +58823,12 @@
               },
               "gpt-5.1-codex-max": {
                 "message": "Announced shutdown date: 2026-07-23. See https://developers.openai.com/api/docs/deprecations for details and recommended replacements."
+              },
+              "gpt-daybreak-blue-latest": {
+                "message": "The gpt-daybreak-blue-latest and gpt-daybreak-red-latest aliases are deprecated. For organizations with an approved exception, retirement is scheduled for 2026-12-14. Use a supported explicit model ID available to your project. For response creation requests, choose an access_programs.cyber value compatible with the model and your approved access. See https://developers.openai.com/api/docs/guides/daybreak."
+              },
+              "gpt-daybreak-red-latest": {
+                "message": "The gpt-daybreak-blue-latest and gpt-daybreak-red-latest aliases are deprecated. For organizations with an approved exception, retirement is scheduled for 2026-12-14. Use a supported explicit model ID available to your project. For response creation requests, choose an access_programs.cyber value compatible with the model and your approved access. See https://developers.openai.com/api/docs/guides/daybreak."
               },
               "o3-pro": {
                 "message": "Announced shutdown date: 2026-12-11. See https://developers.openai.com/api/docs/deprecations for details and recommended replacements."
@@ -73128,7 +73134,7 @@
             ]
           },
           "model": {
-            "description": "Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI\noffers a wide range of models with different capabilities, performance\ncharacteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models)\nto browse and compare available models.\n",
+            "description": "Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI\noffers a wide range of models with different capabilities, performance\ncharacteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models)\nto browse and compare available models.\n\nThe Daybreak Blue and Daybreak Red latest aliases are deprecated. For\norganizations with an approved exception, retirement is scheduled for 2026-12-14. Use a\nsupported explicit model ID available to your project. For response creation requests,\nchoose an access_programs.cyber value compatible with the model and your approved access.\nSee https://developers.openai.com/api/docs/guides/daybreak.\n",
             "$ref": "#/components/schemas/ModelIdsResponses"
           },
           "background": {
@@ -103940,9 +103946,10 @@
           "medium",
           "high",
           "xhigh",
-          "max"
+          "max",
+          "persistent"
         ],
-        "description": "The amount of reasoning effort used by an agent."
+        "description": "The amount of reasoning effort used by an agent. `persistent` indicates persistent reasoning in a V2 session."
       },
       "ReasoningSummaryResource": {
         "type": "string",
@@ -105833,9 +105840,10 @@
           "medium",
           "high",
           "xhigh",
-          "max"
+          "max",
+          "persistent"
         ],
-        "description": "The amount of reasoning effort the model should use."
+        "description": "The amount of reasoning effort the model should use. Use `persistent` on supported models in V2 sessions to keep working without a fixed reasoning budget. This mode does not set a deadline."
       },
       "ReasoningSummaryParam": {
         "type": "string",
@@ -118898,11 +118906,6 @@
             "format": "unixtime",
             "description": "The Unix timestamp when the endpoint was created."
           },
-          "updated_at": {
-            "type": "integer",
-            "format": "unixtime",
-            "description": "The Unix timestamp of the last endpoint configuration or signing-secret change. Initialized at creation; tests and unchanged updates do not advance it."
-          },
           "name": {
             "type": "string",
             "description": "The human-readable name of the endpoint."
@@ -118928,6 +118931,11 @@
                 "type": "null"
               }
             ]
+          },
+          "updated_at": {
+            "type": "integer",
+            "format": "unixtime",
+            "description": "The Unix timestamp of the last endpoint configuration or signing-secret change. Initialized at creation; tests and unchanged updates do not advance it."
           }
         },
         "type": "object",
@@ -119073,11 +119081,6 @@
             "format": "unixtime",
             "description": "The Unix timestamp when the endpoint was created."
           },
-          "updated_at": {
-            "type": "integer",
-            "format": "unixtime",
-            "description": "The Unix timestamp of the last endpoint configuration or signing-secret change. Initialized at creation; tests and unchanged updates do not advance it."
-          },
           "name": {
             "type": "string",
             "description": "The human-readable name of the endpoint."
@@ -119103,6 +119106,11 @@
                 "type": "null"
               }
             ]
+          },
+          "updated_at": {
+            "type": "integer",
+            "format": "unixtime",
+            "description": "The Unix timestamp of the last endpoint configuration or signing-secret change. Initialized at creation; tests and unchanged updates do not advance it."
           },
           "signing_secret": {
             "type": "string",
@@ -133776,7 +133784,7 @@
             "type": "null"
           }
         ],
-        "description": "Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI offers a wide range of models with different capabilities, performance characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models) to browse and compare available models."
+        "description": "Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI offers a wide range of models with different capabilities, performance characteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models) to browse and compare available models.\n\nThe Daybreak Blue and Daybreak Red latest aliases are deprecated. For\norganizations with an approved exception, retirement is scheduled for 2026-12-14. Use a\nsupported explicit model ID available to your project. For response creation requests, choose\nan access_programs.cyber value compatible with the model and your approved access. See\nhttps://developers.openai.com/api/docs/guides/daybreak.\n"
       },
       "BetaModelIdsResponses": {
         "example": "gpt-6.3-astra",
@@ -133811,6 +133819,7 @@
               "gpt-rosalind-research",
               "gpt-6-rosalind",
               "gpt-6.2-astra-law",
+              "gpt-6.3-astra-law",
               "gpt-6-astra-healthcare",
               "gpt-6.1-sol-healthcare",
               "gpt-6.2-astra-healthcare",
@@ -133855,6 +133864,12 @@
               },
               "gpt-5.1-codex-max": {
                 "message": "Announced shutdown date: 2026-07-23. See https://developers.openai.com/api/docs/deprecations for details and recommended replacements."
+              },
+              "gpt-daybreak-blue-latest": {
+                "message": "The gpt-daybreak-blue-latest and gpt-daybreak-red-latest aliases are deprecated. For organizations with an approved exception, retirement is scheduled for 2026-12-14. Use a supported explicit model ID available to your project. For response creation requests, choose an access_programs.cyber value compatible with the model and your approved access. See https://developers.openai.com/api/docs/guides/daybreak."
+              },
+              "gpt-daybreak-red-latest": {
+                "message": "The gpt-daybreak-blue-latest and gpt-daybreak-red-latest aliases are deprecated. For organizations with an approved exception, retirement is scheduled for 2026-12-14. Use a supported explicit model ID available to your project. For response creation requests, choose an access_programs.cyber value compatible with the model and your approved access. See https://developers.openai.com/api/docs/guides/daybreak."
               },
               "o3-pro": {
                 "message": "Announced shutdown date: 2026-12-11. See https://developers.openai.com/api/docs/deprecations for details and recommended replacements."
@@ -138216,7 +138231,7 @@
             ]
           },
           "model": {
-            "description": "Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI\noffers a wide range of models with different capabilities, performance\ncharacteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models)\nto browse and compare available models.\n",
+            "description": "Model ID used to generate the response, like `gpt-6.3-astra`. OpenAI\noffers a wide range of models with different capabilities, performance\ncharacteristics, and price points. Refer to the [model guide](https://developers.openai.com/api/docs/models)\nto browse and compare available models.\n\nThe Daybreak Blue and Daybreak Red latest aliases are deprecated. For\norganizations with an approved exception, retirement is scheduled for 2026-12-14. Use a\nsupported explicit model ID available to your project. For response creation requests,\nchoose an access_programs.cyber value compatible with the model and your approved access.\nSee https://developers.openai.com/api/docs/guides/daybreak.\n",
             "$ref": "#/components/schemas/BetaModelIdsResponses"
           },
           "background": {
