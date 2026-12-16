@@ -8371,7 +8371,7 @@
           {
             "name": "group_by",
             "in": "query",
-            "description": "Group the costs by the specified fields. Supported fields include `project_id`, `user_id`, `line_item`, `api_key_id`, `api_source`, and `completion_window`. Support for combining `user_id` with `project_id` grouping or the `project_ids` filter depends on the organization and requested time range. Unsupported combinations return HTTP 400. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null. When grouped by `completion_window`, results use `2h`, `8h`, or `unlabeled` when no known or applicable window is available. Without window grouping, `completion_window` is null. Unlabeled does not imply Standard traffic. The field may be omitted when completion-window reporting is unavailable. Batch's 24h window and legacy Flex scheduling are not included. Existing line item names and exact-name filters are unchanged. Keep the same grouping and filters when following `next_page`.",
+            "description": "Group the costs by the specified fields. Supported fields include `project_id`, `user_id`, `line_item`, `api_key_id`, `model_family`, `api_source`, and `completion_window`. Support for combining `user_id` with `project_id` grouping or the `project_ids` filter depends on the organization and requested time range. Unsupported combinations return HTTP 400. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null. When grouped by `model_family`, results include the billing reporting-family label. Charges without a mapping remain in the null family group so totals still reconcile. Without family grouping, `model_family` is null, including when a family filter is used. Family names may be added over time; clients should accept names they do not recognize. When grouped by `completion_window`, results use `2h`, `8h`, or `unlabeled` when no known or applicable window is available. Without window grouping, `completion_window` is null. Unlabeled does not imply Standard traffic. The field may be omitted when completion-window reporting is unavailable. Batch's 24h window and legacy Flex scheduling are not included. Existing line item names and exact-name filters are unchanged. Keep the same grouping and filters when following `next_page`.",
             "required": false,
             "schema": {
               "type": "array",
@@ -8382,11 +8382,18 @@
                   "user_id",
                   "line_item",
                   "api_key_id",
+                  "model_family",
                   "api_source",
                   "completion_window"
                 ]
               }
             }
+          },
+          {
+            "$ref": "#/components/parameters/7"
+          },
+          {
+            "$ref": "#/components/parameters/0"
           },
           {
             "name": "limit",
@@ -8432,6 +8439,8 @@
                           "line_item": null,
                           "model": null,
                           "token_type": null,
+                          "model_family": null,
+                          "api_source": null,
                           "completion_window": null,
                           "project_id": null
                         }
@@ -15606,6 +15615,9 @@
             "schema": {
               "type": "boolean"
             }
+          },
+          {
+            "$ref": "#/components/parameters/0"
           },
           {
             "name": "group_by",
@@ -25649,6 +25661,85 @@
         ]
       }
     },
+    "/organization/api_key_expiry_policy": {
+      "get": {
+        "summary": "Retrieve organization API key expiry policy",
+        "description": "Retrieve the organization's API key expiry policy. A null maximum means the organization does not require expiration. Individual projects can set a stricter limit.",
+        "operationId": "GetOrganizationApiKeyExpiryPolicy",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationApiKeyExpiryPolicyResource"
+                }
+              }
+            }
+          }
+        },
+        "x-oaiMeta": {
+          "group": "administration",
+          "examples": {
+            "request": {
+              "curl": "curl https://api.openai.com/v1/organization/api_key_expiry_policy \\\n  -H \"Authorization: Bearer $OPENAI_ADMIN_KEY\"\n"
+            },
+            "response": "{\n  \"object\": \"organization.api_key_expiry_policy\",\n  \"max_expiry_seconds\": 604800\n}\n"
+          }
+        },
+        "security": [
+          {
+            "AdminApiKeyAuth": []
+          }
+        ]
+      }
+    },
+    "/organization/projects/{project_id}/api_key_expiry_policy": {
+      "get": {
+        "summary": "Retrieve project API key expiry policy",
+        "description": "Retrieve the project's saved API key expiry limit and the effective limit. The shorter limit applies. If only one limit is set, it applies. When the limits are equal, `effective_max_expiry_seconds.source` is `project`. If `effective_max_expiry_seconds` is null, expiration is optional.",
+        "operationId": "GetProjectApiKeyExpiryPolicy",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "description": "The ID of the project",
+            "required": true,
+            "schema": {
+              "description": "The ID of the project",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectApiKeyExpiryPolicyResource"
+                }
+              }
+            }
+          }
+        },
+        "x-oaiMeta": {
+          "group": "administration",
+          "examples": {
+            "request": {
+              "curl": "curl https://api.openai.com/v1/organization/projects/proj_abc/api_key_expiry_policy \\\n  -H \"Authorization: Bearer $OPENAI_ADMIN_KEY\"\n"
+            },
+            "response": "{\n  \"object\": \"project.api_key_expiry_policy\",\n  \"max_expiry_seconds\": 864000,\n  \"effective_max_expiry_seconds\": {\n    \"value\": 604800,\n    \"source\": \"organization\"\n  }\n}\n"
+          }
+        },
+        "security": [
+          {
+            "AdminApiKeyAuth": []
+          }
+        ]
+      }
+    },
     "/organization/projects/{project_id}/service_tier_settings": {
       "get": {
         "summary": "Retrieve project service tier settings",
@@ -34721,6 +34812,17 @@
             "description": "Return resources after this resource ID in the selected order."
           },
           {
+            "name": "fleet_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1048576
+            },
+            "description": "Filter by authenticated fleet membership, including finalizers."
+          },
+          {
             "name": "agent_id",
             "in": "query",
             "required": false,
@@ -38169,6 +38271,417 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/organization/webhook_endpoints": {
+      "get": {
+        "summary": "List Organization Webhook Endpoints",
+        "description": "Returns webhook endpoints for the authenticated organization in creation order.",
+        "operationId": "ListOrganizationWebhookEndpoints",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Maximum number of webhook endpoints to return. Defaults to 20.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "description": "ID of the last webhook endpoint from the previous page.",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "example": "whe_123",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "description": "Creation order, with ID as the tie-breaker.",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/CreationOrder"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationWebhookEndpointListResource"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminApiKeyAuth": []
+          }
+        ],
+        "x-oaiMeta": {
+          "group": "administration",
+          "examples": {
+            "request": {
+              "curl": "curl https://api.openai.com/v1/organization/webhook_endpoints \\\n  -H \"Authorization: Bearer $OPENAI_ADMIN_KEY\"\n",
+              "go": "package main\n\nimport (\n  \"context\"\n  \"fmt\"\n  \"os\"\n\n  \"github.com/openai/openai-go/v4\"\n  \"github.com/openai/openai-go/v4/option\"\n)\n\nfunc main() {\n  client := openai.NewClient(option.WithAdminAPIKey(os.Getenv(\"OPENAI_ADMIN_KEY\")))\n  ctx := context.Background()\n  result, err := client.Admin.Organization.Webhooks.List(ctx, openai.AdminOrganizationWebhookListParams{})\n  if err != nil {\n    panic(err)\n  }\n  fmt.Println(len(result.Data))\n}\n",
+              "python": "import os\nfrom openai import OpenAI\n\nclient = OpenAI(admin_api_key=os.environ[\"OPENAI_ADMIN_KEY\"])\nfor endpoint in client.admin.organization.webhooks.list():\n    print(endpoint.id)\n",
+              "ruby": "require \"openai\"\n\nclient = OpenAI::Client.new(admin_api_key: ENV.fetch(\"OPENAI_ADMIN_KEY\"))\npage = client.admin.organization.webhooks.list\npage.auto_paging_each { |endpoint| puts endpoint.id }\n"
+            },
+            "response": "{\n  \"object\": \"list\",\n  \"data\": [\n    {\n      \"id\": \"whe_123\",\n      \"object\": \"webhook_endpoint\",\n      \"created_at\": 1797379200,\n      \"name\": \"Safety warnings\",\n      \"url\": \"https://example.com/openai/webhooks\",\n      \"event_types\": [\n        \"safety.warning_issued\"\n      ],\n      \"signing_secret_hint\": \"whsec_...abcd\",\n      \"updated_at\": null\n    }\n  ],\n  \"first_id\": \"whe_123\",\n  \"last_id\": \"whe_123\",\n  \"has_more\": false\n}\n"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create Organization Webhook Endpoint",
+        "description": "Creates a webhook endpoint and returns its signing secret once. If a retry reports that the URL already exists after a lost response, list the endpoints and rotate the matching endpoint's secret.",
+        "operationId": "CreateOrganizationWebhookEndpoint",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrganizationCreateEndpointBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationWebhookEndpointWithSecretResource"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminApiKeyAuth": []
+          }
+        ],
+        "x-oaiMeta": {
+          "group": "administration",
+          "examples": {
+            "request": {
+              "curl": "curl https://api.openai.com/v1/organization/webhook_endpoints \\\n  -H \"Authorization: Bearer $OPENAI_ADMIN_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"name\": \"Safety warnings\",\n    \"url\": \"https://example.com/openai/webhooks\",\n    \"event_types\": [\n      \"safety.warning_issued\"\n    ]\n  }'\n",
+              "go": "package main\n\nimport (\n  \"context\"\n  \"fmt\"\n  \"os\"\n\n  \"github.com/openai/openai-go/v4\"\n  \"github.com/openai/openai-go/v4/option\"\n)\n\nfunc main() {\n  client := openai.NewClient(option.WithAdminAPIKey(os.Getenv(\"OPENAI_ADMIN_KEY\")))\n  ctx := context.Background()\n  result, err := client.Admin.Organization.Webhooks.New(ctx, openai.AdminOrganizationWebhookNewParams{\n    Name: \"Safety warnings\",\n    URL: \"https://example.com/openai/webhooks\",\n    EventTypes: []string{\"safety.warning_issued\"},\n  })\n  if err != nil {\n    panic(err)\n  }\n  fmt.Println(result.ID)\n}\n",
+              "ruby": "require \"openai\"\n\nclient = OpenAI::Client.new(admin_api_key: ENV.fetch(\"OPENAI_ADMIN_KEY\"))\nendpoint = client.admin.organization.webhooks.create(\n  name: \"Safety warnings\",\n  url: \"https://example.com/openai/webhooks\",\n  event_types: [\"safety.warning_issued\"]\n)\nputs endpoint.id\n"
+            },
+            "response": "{\n  \"id\": \"whe_123\",\n  \"object\": \"webhook_endpoint\",\n  \"created_at\": 1797379200,\n  \"name\": \"Safety warnings\",\n  \"url\": \"https://example.com/openai/webhooks\",\n  \"event_types\": [\n    \"safety.warning_issued\"\n  ],\n  \"signing_secret_hint\": \"whsec_...abcd\",\n  \"updated_at\": null,\n  \"signing_secret\": \"whsec_example_abcd\"\n}\n"
+          }
+        }
+      }
+    },
+    "/organization/webhook_endpoints/{webhook_endpoint_id}": {
+      "get": {
+        "summary": "Retrieve Organization Webhook Endpoint",
+        "description": "Retrieves a webhook endpoint for the authenticated organization.",
+        "operationId": "RetrieveOrganizationWebhookEndpoint",
+        "parameters": [
+          {
+            "name": "webhook_endpoint_id",
+            "in": "path",
+            "description": "The ID of the webhook endpoint.",
+            "required": true,
+            "schema": {
+              "example": "whe_123",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationWebhookEndpointBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminApiKeyAuth": []
+          }
+        ],
+        "x-oaiMeta": {
+          "group": "administration",
+          "examples": {
+            "request": {
+              "curl": "curl \"https://api.openai.com/v1/organization/webhook_endpoints/$WEBHOOK_ENDPOINT_ID\" \\\n  -H \"Authorization: Bearer $OPENAI_ADMIN_KEY\"\n",
+              "go": "package main\n\nimport (\n  \"context\"\n  \"fmt\"\n  \"os\"\n\n  \"github.com/openai/openai-go/v4\"\n  \"github.com/openai/openai-go/v4/option\"\n)\n\nfunc main() {\n  client := openai.NewClient(option.WithAdminAPIKey(os.Getenv(\"OPENAI_ADMIN_KEY\")))\n  ctx := context.Background()\n  result, err := client.Admin.Organization.Webhooks.Get(ctx, \"whe_123\")\n  if err != nil {\n    panic(err)\n  }\n  fmt.Println(result.ID)\n}\n",
+              "ruby": "require \"openai\"\n\nclient = OpenAI::Client.new(admin_api_key: ENV.fetch(\"OPENAI_ADMIN_KEY\"))\nendpoint = client.admin.organization.webhooks.retrieve(\"whe_123\")\nputs endpoint.id\n"
+            },
+            "response": "{\n  \"id\": \"whe_123\",\n  \"object\": \"webhook_endpoint\",\n  \"created_at\": 1797379200,\n  \"name\": \"Safety warnings\",\n  \"url\": \"https://example.com/openai/webhooks\",\n  \"event_types\": [\n    \"safety.warning_issued\"\n  ],\n  \"signing_secret_hint\": \"whsec_...abcd\",\n  \"updated_at\": null\n}\n"
+          }
+        }
+      },
+      "post": {
+        "summary": "Update Organization Webhook Endpoint",
+        "description": "Updates a webhook endpoint for the authenticated organization.",
+        "operationId": "UpdateOrganizationWebhookEndpoint",
+        "parameters": [
+          {
+            "name": "webhook_endpoint_id",
+            "in": "path",
+            "description": "The ID of the webhook endpoint.",
+            "required": true,
+            "schema": {
+              "example": "whe_123",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrganizationUpdateEndpointBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationWebhookEndpointBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminApiKeyAuth": []
+          }
+        ],
+        "x-oaiMeta": {
+          "group": "administration",
+          "examples": {
+            "request": {
+              "curl": "curl \"https://api.openai.com/v1/organization/webhook_endpoints/$WEBHOOK_ENDPOINT_ID\" \\\n  -H \"Authorization: Bearer $OPENAI_ADMIN_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"name\": \"Operations warnings\"}'\n",
+              "go": "package main\n\nimport (\n  \"context\"\n  \"fmt\"\n  \"os\"\n\n  \"github.com/openai/openai-go/v4\"\n  \"github.com/openai/openai-go/v4/option\"\n)\n\nfunc main() {\n  client := openai.NewClient(option.WithAdminAPIKey(os.Getenv(\"OPENAI_ADMIN_KEY\")))\n  ctx := context.Background()\n  result, err := client.Admin.Organization.Webhooks.Update(ctx, \"whe_123\", openai.AdminOrganizationWebhookUpdateParams{\n    Name: openai.String(\"Operations warnings\"),\n  })\n  if err != nil {\n    panic(err)\n  }\n  fmt.Println(result.ID)\n}\n",
+              "ruby": "require \"openai\"\n\nclient = OpenAI::Client.new(admin_api_key: ENV.fetch(\"OPENAI_ADMIN_KEY\"))\nendpoint = client.admin.organization.webhooks.update(\"whe_123\", name: \"Operations warnings\")\nputs endpoint.id\n"
+            },
+            "response": "{\n  \"id\": \"whe_123\",\n  \"object\": \"webhook_endpoint\",\n  \"created_at\": 1797379200,\n  \"name\": \"Operations warnings\",\n  \"url\": \"https://example.com/openai/webhooks\",\n  \"event_types\": [\n    \"safety.warning_issued\"\n  ],\n  \"signing_secret_hint\": \"whsec_...abcd\",\n  \"updated_at\": 1797379800\n}\n"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Organization Webhook Endpoint",
+        "description": "Deletes a webhook endpoint for the authenticated organization.",
+        "operationId": "DeleteOrganizationWebhookEndpoint",
+        "parameters": [
+          {
+            "name": "webhook_endpoint_id",
+            "in": "path",
+            "description": "The ID of the webhook endpoint.",
+            "required": true,
+            "schema": {
+              "example": "whe_123",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationDeletedWebhookEndpointResource"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminApiKeyAuth": []
+          }
+        ],
+        "x-oaiMeta": {
+          "group": "administration",
+          "examples": {
+            "request": {
+              "curl": "curl -X DELETE \"https://api.openai.com/v1/organization/webhook_endpoints/$WEBHOOK_ENDPOINT_ID\" \\\n  -H \"Authorization: Bearer $OPENAI_ADMIN_KEY\"\n",
+              "go": "package main\n\nimport (\n  \"context\"\n  \"fmt\"\n  \"os\"\n\n  \"github.com/openai/openai-go/v4\"\n  \"github.com/openai/openai-go/v4/option\"\n)\n\nfunc main() {\n  client := openai.NewClient(option.WithAdminAPIKey(os.Getenv(\"OPENAI_ADMIN_KEY\")))\n  ctx := context.Background()\n  result, err := client.Admin.Organization.Webhooks.Delete(ctx, \"whe_123\")\n  if err != nil {\n    panic(err)\n  }\n  fmt.Println(result.ID)\n}\n"
+            },
+            "response": "{\n  \"id\": \"whe_123\",\n  \"object\": \"webhook_endpoint.deleted\",\n  \"deleted\": true\n}\n"
+          }
+        }
+      }
+    },
+    "/organization/webhook_endpoints/{webhook_endpoint_id}/rotate_secret": {
+      "post": {
+        "summary": "Rotate Organization Webhook Endpoint Signing Secret",
+        "description": "Rotates the signing secret for a webhook endpoint in the authenticated organization.",
+        "operationId": "RotateOrganizationWebhookEndpointSigningSecret",
+        "parameters": [
+          {
+            "name": "webhook_endpoint_id",
+            "in": "path",
+            "description": "The ID of the webhook endpoint.",
+            "required": true,
+            "schema": {
+              "example": "whe_123",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrganizationRotateSecretBody"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationWebhookEndpointWithSecretResource"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminApiKeyAuth": []
+          }
+        ],
+        "x-oaiMeta": {
+          "group": "administration",
+          "examples": {
+            "request": {
+              "curl": "curl \"https://api.openai.com/v1/organization/webhook_endpoints/$WEBHOOK_ENDPOINT_ID/rotate_secret\" \\\n  -H \"Authorization: Bearer $OPENAI_ADMIN_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"keep_old_secret_active_for_24_hours\": true}'\n",
+              "go": "package main\n\nimport (\n  \"context\"\n  \"fmt\"\n  \"os\"\n\n  \"github.com/openai/openai-go/v4\"\n  \"github.com/openai/openai-go/v4/option\"\n)\n\nfunc main() {\n  client := openai.NewClient(option.WithAdminAPIKey(os.Getenv(\"OPENAI_ADMIN_KEY\")))\n  ctx := context.Background()\n  result, err := client.Admin.Organization.Webhooks.RotateSecret(ctx, \"whe_123\", openai.AdminOrganizationWebhookRotateSecretParams{\n    KeepOldSecretActiveFor24Hours: openai.Bool(true),\n  })\n  if err != nil {\n    panic(err)\n  }\n  fmt.Println(result.ID)\n}\n",
+              "ruby": "require \"openai\"\n\nclient = OpenAI::Client.new(admin_api_key: ENV.fetch(\"OPENAI_ADMIN_KEY\"))\nendpoint = client.admin.organization.webhooks.rotate_secret(\n  \"whe_123\",\n  keep_old_secret_active_for_24_hours: true\n)\nputs endpoint.id\n"
+            },
+            "response": "{\n  \"id\": \"whe_123\",\n  \"object\": \"webhook_endpoint\",\n  \"created_at\": 1797379200,\n  \"name\": \"Operations warnings\",\n  \"url\": \"https://example.com/openai/webhooks\",\n  \"event_types\": [\n    \"safety.warning_issued\"\n  ],\n  \"signing_secret_hint\": \"whsec_...wxyz\",\n  \"updated_at\": 1797380100,\n  \"signing_secret\": \"whsec_example_wxyz\"\n}\n"
+          }
+        }
+      }
+    },
+    "/organization/webhook_endpoints/{webhook_endpoint_id}/test": {
+      "post": {
+        "summary": "Test Organization Webhook Endpoint",
+        "description": "Sends a sample event to a webhook endpoint for the authenticated organization.",
+        "operationId": "TestOrganizationWebhookEndpoint",
+        "parameters": [
+          {
+            "name": "webhook_endpoint_id",
+            "in": "path",
+            "description": "The ID of the webhook endpoint.",
+            "required": true,
+            "schema": {
+              "example": "whe_123",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrganizationTestEndpointBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationWebhookEndpointTestResultResource"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminApiKeyAuth": []
+          }
+        ],
+        "x-oaiMeta": {
+          "group": "administration",
+          "examples": {
+            "request": {
+              "curl": "curl \"https://api.openai.com/v1/organization/webhook_endpoints/$WEBHOOK_ENDPOINT_ID/test\" \\\n  -H \"Authorization: Bearer $OPENAI_ADMIN_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"event_type\": \"safety.warning_issued\"}'\n",
+              "go": "package main\n\nimport (\n  \"context\"\n  \"fmt\"\n  \"os\"\n\n  \"github.com/openai/openai-go/v4\"\n  \"github.com/openai/openai-go/v4/option\"\n)\n\nfunc main() {\n  client := openai.NewClient(option.WithAdminAPIKey(os.Getenv(\"OPENAI_ADMIN_KEY\")))\n  ctx := context.Background()\n  result, err := client.Admin.Organization.Webhooks.Test(ctx, \"whe_123\", openai.AdminOrganizationWebhookTestParams{\n    EventType: \"safety.warning_issued\",\n  })\n  if err != nil {\n    panic(err)\n  }\n  fmt.Println(result.WebhookEndpointID)\n}\n"
+            },
+            "response": "{\n  \"object\": \"webhook_endpoint.test\",\n  \"webhook_endpoint_id\": \"whe_123\",\n  \"event_type\": \"safety.warning_issued\",\n  \"status_code\": 204,\n  \"success\": true\n}\n"
+          }
+        }
+      }
+    },
+    "/organization/webhook_event_types": {
+      "get": {
+        "summary": "List Organization Webhook Event Types",
+        "description": "Returns webhook event types visible to the authenticated organization.",
+        "operationId": "ListOrganizationWebhookEventTypes",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationWebhookEventTypeListResource"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "AdminApiKeyAuth": []
+          }
+        ],
+        "x-oaiMeta": {
+          "group": "administration",
+          "examples": {
+            "request": {
+              "curl": "curl https://api.openai.com/v1/organization/webhook_event_types \\\n  -H \"Authorization: Bearer $OPENAI_ADMIN_KEY\"\n",
+              "go": "package main\n\nimport (\n  \"context\"\n  \"fmt\"\n  \"os\"\n\n  \"github.com/openai/openai-go/v4\"\n  \"github.com/openai/openai-go/v4/option\"\n)\n\nfunc main() {\n  client := openai.NewClient(option.WithAdminAPIKey(os.Getenv(\"OPENAI_ADMIN_KEY\")))\n  ctx := context.Background()\n  result, err := client.Admin.Organization.Webhooks.EventTypes.List(ctx)\n  if err != nil {\n    panic(err)\n  }\n  fmt.Println(result.Data)\n}\n"
+            },
+            "response": "{\n  \"object\": \"list\",\n  \"data\": [\n    \"safety.warning_issued\",\n    \"safety.deactivation_issued\"\n  ]\n}\n"
           }
         }
       }
@@ -92076,6 +92589,35 @@
           "bucket"
         ]
       },
+      "CostModelFamily": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "string",
+            "enum": [
+              "gpt-5.5",
+              "gpt-5.4",
+              "gpt-5.2",
+              "gpt-5.1",
+              "gpt-5",
+              "gpt-4.1",
+              "gpt-4o",
+              "o3",
+              "o4-mini"
+            ]
+          }
+        ]
+      },
+      "PublicUsageApiSource": {
+        "type": "string",
+        "enum": [
+          "agents_api",
+          "unlabeled"
+        ]
+      },
       "ReportedCompletionWindow": {
         "type": "string",
         "enum": [
@@ -92120,13 +92662,12 @@
         ]
       },
       "PublicOrganizationCostResultModel": {
-        "type": "object",
         "properties": {
           "completion_window": {
             "anyOf": [
               {
-                "description": "The background completion window for this result. When group_by includes completion_window, the value is 2h, 8h, or unlabeled if the window is unknown or does not apply. Otherwise, the value is null.",
-                "$ref": "#/components/schemas/ReportedCompletionWindow"
+                "$ref": "#/components/schemas/ReportedCompletionWindow",
+                "description": "The background completion window for this result. When group_by includes completion_window, the value is 2h, 8h, or unlabeled if the window is unknown or does not apply. Otherwise, the value is null."
               },
               {
                 "type": "null"
@@ -92136,8 +92677,8 @@
           "api_source": {
             "anyOf": [
               {
-                "description": "API source (agents_api or unlabeled) when grouped by api_source; otherwise null. Unlabeled includes records without published source attribution.",
-                "type": "string"
+                "type": "string",
+                "description": "API source (agents_api or unlabeled) when grouped by api_source; otherwise null. Unlabeled includes records without published source attribution."
               },
               {
                 "type": "null"
@@ -92145,12 +92686,12 @@
             ]
           },
           "object": {
-            "default": "organization.costs.result",
-            "x-stainless-const": true,
             "type": "string",
             "enum": [
               "organization.costs.result"
-            ]
+            ],
+            "default": "organization.costs.result",
+            "x-stainless-const": true
           },
           "amount": {
             "$ref": "#/components/schemas/OrganizationCostAmountModel"
@@ -92168,8 +92709,8 @@
           "model": {
             "anyOf": [
               {
-                "description": "The model associated with the billed product, including purchased capacity. This may differ from the model ID used in a request, including fine-tuned model IDs. Null when line_item is null or a model association is unavailable or not applicable.",
-                "type": "string"
+                "type": "string",
+                "description": "The model associated with the billed product, including purchased capacity. This may differ from the model ID used in a request, including fine-tuned model IDs. Null when line_item is null or a model association is unavailable or not applicable."
               },
               {
                 "type": "null"
@@ -92179,8 +92720,19 @@
           "token_type": {
             "anyOf": [
               {
-                "description": "The billed token category: `input`, `output`, `input_cached`, `input_cache_write_30m`, `input_cache_write_12h`, or `total`. For inference charges, `input` excludes separately billed cache reads and writes. For Scale Tier purchases, these categories describe purchased capacity. Null when line_item is null or when the category is unknown or inapplicable. Additional values may be introduced in the future.",
-                "type": "string"
+                "type": "string",
+                "description": "The billed token category: `input`, `output`, `input_cached`, `input_cache_write_30m`, `input_cache_write_12h`, or `total`. For inference charges, `input` excludes separately billed cache reads and writes. For Scale Tier purchases, these categories describe purchased capacity. Null when line_item is null or when the category is unknown or inapplicable. Additional values may be introduced in the future."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "model_family": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "Billing reporting-family label when grouped by model_family. Null for charges without a mapping, or when not grouped by family, even if filtered. New labels may be added, and some labels describe non-model charges."
               },
               {
                 "type": "null"
@@ -92238,6 +92790,7 @@
             ]
           }
         },
+        "type": "object",
         "required": [
           "object",
           "amount",
@@ -98032,6 +98585,101 @@
           "deleted"
         ],
         "description": "Confirmation payload returned after deleting a project hard spend limit."
+      },
+      "OrganizationApiKeyExpiryPolicyResource": {
+        "properties": {
+          "object": {
+            "type": "string",
+            "enum": [
+              "organization.api_key_expiry_policy"
+            ],
+            "default": "organization.api_key_expiry_policy",
+            "x-stainless-const": true
+          },
+          "max_expiry_seconds": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "description": "When you create a key or update its expiration, the key must expire within this many seconds. If null, this policy does not require expiration. Changing the limit does not change existing expiration dates."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "object",
+          "max_expiry_seconds"
+        ]
+      },
+      "ApiKeyExpiryPolicySource": {
+        "type": "string",
+        "enum": [
+          "organization",
+          "project"
+        ]
+      },
+      "EffectiveApiKeyExpiryLimit": {
+        "properties": {
+          "value": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "A key must expire within this many seconds of creation or its latest expiration update. Changing the limit leaves existing expiration dates unchanged."
+          },
+          "source": {
+            "$ref": "#/components/schemas/ApiKeyExpiryPolicySource",
+            "description": "The scope that sets the effective limit. If the limits are equal, the source is `project`."
+          }
+        },
+        "type": "object",
+        "required": [
+          "value",
+          "source"
+        ]
+      },
+      "ProjectApiKeyExpiryPolicyResource": {
+        "properties": {
+          "object": {
+            "type": "string",
+            "enum": [
+              "project.api_key_expiry_policy"
+            ],
+            "default": "project.api_key_expiry_policy",
+            "x-stainless-const": true
+          },
+          "max_expiry_seconds": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1,
+                "description": "The project's saved limit in seconds, even if the organization sets a shorter limit. This value is null if the project has no limit or expiry policies are disabled."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "effective_max_expiry_seconds": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EffectiveApiKeyExpiryLimit",
+                "description": "The shortest configured limit and its source. Null when expiration is optional."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "object",
+          "max_expiry_seconds",
+          "effective_max_expiry_seconds"
+        ]
       },
       "ProjectDefaultServiceTier": {
         "type": "string",
@@ -108790,6 +109438,59 @@
         ],
         "additionalProperties": false
       },
+      "OutcomeInputResource": {
+        "oneOf": [
+          {
+            "type": "string",
+            "minLength": 0
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InputContentResource"
+            },
+            "minItems": 0,
+            "maxItems": 2000
+          }
+        ],
+        "description": "The evaluation criteria, optionally accompanied by reference images."
+      },
+      "SessionOutcomeResource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "model": {
+            "type": "string",
+            "minLength": 0
+          },
+          "input": {
+            "$ref": "#/components/schemas/OutcomeInputResource"
+          },
+          "max_iterations": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "remaining_iterations": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "maximum": 4294967295
+          }
+        },
+        "required": [
+          "id",
+          "model",
+          "input",
+          "max_iterations",
+          "remaining_iterations"
+        ],
+        "additionalProperties": false
+      },
       "CyberAccessProgramResource": {
         "type": "string",
         "enum": [
@@ -109621,6 +110322,17 @@
       "SessionResource": {
         "type": "object",
         "properties": {
+          "outcome": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SessionOutcomeResource"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The outcome configured by input events, if any."
+          },
           "access_programs": {
             "$ref": "#/components/schemas/AccessProgramsResource",
             "description": "Access programs explicitly selected for this session. Omitted when the session uses the model default."
@@ -109638,7 +110350,7 @@
           },
           "review": {
             "$ref": "#/components/schemas/SessionReviewResource",
-            "description": "Review applied to eligible actions in this session. Omitted when review is none and automatic review is not enabled. Omission means none."
+            "description": "Review applied to eligible actions in this session. Omission means none."
           },
           "spend_control": {
             "$ref": "#/components/schemas/SessionBudgetControlResource",
@@ -113932,6 +114644,517 @@
         "additionalProperties": false,
         "description": "A page of Agents API resources, with IDs for retrieving additional pages."
       },
+      "OutcomeInput": {
+        "oneOf": [
+          {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1048576
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InputContentParam"
+            },
+            "minItems": 0,
+            "maxItems": 16384
+          }
+        ],
+        "description": "The evaluation criteria, optionally accompanied by reference images."
+      },
+      "OutcomeParams": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1048576
+          },
+          "input": {
+            "$ref": "#/components/schemas/OutcomeInput"
+          },
+          "max_iterations": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "maximum": 4294967295,
+            "description": "Maximum number of evaluations, from 1 to 10."
+          }
+        },
+        "required": [
+          "model",
+          "input",
+          "max_iterations"
+        ],
+        "additionalProperties": false,
+        "description": "An outcome is evaluated after successful root turns until its iteration limit is reached."
+      },
+      "SessionInputParamAgentSessionInputSetOutcome": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "agent.session.input.set_outcome",
+            "default": "agent.session.input.set_outcome",
+            "description": "The type of the object. Always `agent.session.input.set_outcome`."
+          },
+          "outcome": {
+            "$ref": "#/components/schemas/OutcomeParams"
+          }
+        },
+        "required": [
+          "type",
+          "outcome"
+        ],
+        "additionalProperties": false,
+        "description": "Install an outcome for the current and subsequent turns, replacing any previous outcome."
+      },
+      "SessionInputParamAgentSessionInputClearOutcome": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "agent.session.input.clear_outcome",
+            "default": "agent.session.input.clear_outcome",
+            "description": "The type of the object. Always `agent.session.input.clear_outcome`."
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false,
+        "description": "Stop pending evaluations and leave the writer running."
+      },
+      "McpApprovalDecisionParam": {
+        "type": "string",
+        "enum": [
+          "approve",
+          "deny",
+          "cancel"
+        ]
+      },
+      "McpApprovalResponseParamMcpToolCall": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "mcp_tool_call",
+            "default": "mcp_tool_call",
+            "description": "The type of the object. Always `mcp_tool_call`."
+          },
+          "decision": {
+            "$ref": "#/components/schemas/McpApprovalDecisionParam",
+            "description": "Cancel dismisses this request without cancelling the session or turn."
+          }
+        },
+        "required": [
+          "type",
+          "decision"
+        ],
+        "additionalProperties": false
+      },
+      "McpApprovalResponseParam": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/McpApprovalResponseParamMcpToolCall"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "mcp_tool_call": "#/components/schemas/McpApprovalResponseParamMcpToolCall"
+          }
+        },
+        "x-oai-discriminator-values": [
+          "mcp_tool_call"
+        ],
+        "description": "The user's decision for a pending MCP tool call."
+      },
+      "SessionInputParamAgentSessionInputMcpApprovalRequestResult": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "agent.session.input.mcp_approval_request_result",
+            "default": "agent.session.input.mcp_approval_request_result",
+            "description": "The type of the object. Always `agent.session.input.mcp_approval_request_result`."
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1048576,
+            "description": "The opaque approval ID from the required action."
+          },
+          "response": {
+            "$ref": "#/components/schemas/McpApprovalResponseParam"
+          }
+        },
+        "required": [
+          "type",
+          "request_id",
+          "response"
+        ],
+        "additionalProperties": false,
+        "description": "Responds to a pending MCP tool-call approval request."
+      },
+      "BrowserAuthenticationFieldValueParam": {
+        "type": "object",
+        "properties": {
+          "field_id": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1048576,
+            "description": "The field ID from the required action."
+          },
+          "value": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 16384,
+            "description": "The value to enter into the registered control."
+          }
+        },
+        "required": [
+          "field_id",
+          "value"
+        ],
+        "additionalProperties": false,
+        "description": "One user-entered value, including non-password fields such as an email address."
+      },
+      "ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "browser_authentication",
+            "default": "browser_authentication"
+          },
+          "action": {
+            "type": "string",
+            "const": "submit",
+            "default": "submit"
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BrowserAuthenticationFieldValueParam"
+            },
+            "minItems": 0,
+            "maxItems": 6,
+            "description": "Values for up to six active fields in the required action. The submitted field-value mapping and selected option must fit within 120 KiB of JSON."
+          },
+          "selected_option": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "maxLength": 1048576,
+            "description": "The chosen method. Required when the required action contains options."
+          }
+        },
+        "required": [
+          "type",
+          "action",
+          "fields"
+        ],
+        "additionalProperties": false
+      },
+      "ComputerUseApprovalResponseParamBrowserAuthenticationCancelParam": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "browser_authentication",
+            "default": "browser_authentication"
+          },
+          "action": {
+            "type": "string",
+            "const": "cancel",
+            "default": "cancel"
+          }
+        },
+        "required": [
+          "type",
+          "action"
+        ],
+        "additionalProperties": false
+      },
+      "ComputerUseApprovalResponseParamBrowserAuthentication": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam"
+          },
+          {
+            "$ref": "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthenticationCancelParam"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "action",
+          "mapping": {
+            "submit": "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam",
+            "cancel": "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthenticationCancelParam"
+          }
+        },
+        "x-oai-discriminator-values": [
+          "submit",
+          "cancel"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "browser_authentication"
+            ]
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "BrowserOriginAccessDecisionParam": {
+        "type": "string",
+        "enum": [
+          "approve",
+          "deny",
+          "cancel"
+        ],
+        "x-enumDescriptions": [
+          "Allow the browser to access this origin.",
+          "Deny access to this origin.",
+          "Dismiss this request without approving access."
+        ],
+        "description": "The user's decision for a browser origin access request."
+      },
+      "ComputerUseApprovalResponseParamBrowserOriginAccessParam": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "browser_origin_access",
+            "default": "browser_origin_access"
+          },
+          "decision": {
+            "$ref": "#/components/schemas/BrowserOriginAccessDecisionParam",
+            "description": "Whether to allow, deny, or cancel the requested origin access."
+          }
+        },
+        "required": [
+          "type",
+          "decision"
+        ],
+        "additionalProperties": false
+      },
+      "ComputerUseApprovalResponseParam": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthentication"
+          },
+          {
+            "$ref": "#/components/schemas/ComputerUseApprovalResponseParamBrowserOriginAccessParam"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "browser_authentication": "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthentication",
+            "browser_origin_access": "#/components/schemas/ComputerUseApprovalResponseParamBrowserOriginAccessParam"
+          }
+        },
+        "x-oai-discriminator-values": [
+          "browser_authentication",
+          "browser_origin_access"
+        ]
+      },
+      "SessionInputParamAgentSessionInputComputerUseApprovalRequestResult": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "agent.session.input.computer_use_approval_request_result",
+            "default": "agent.session.input.computer_use_approval_request_result",
+            "description": "The type of the object. Always `agent.session.input.computer_use_approval_request_result`."
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1048576,
+            "description": "The registered request ID from the required action."
+          },
+          "response": {
+            "$ref": "#/components/schemas/ComputerUseApprovalResponseParam",
+            "description": "The response for this request type."
+          }
+        },
+        "required": [
+          "type",
+          "request_id",
+          "response"
+        ],
+        "additionalProperties": false,
+        "description": "Responds to a pending Computer Use approval request."
+      },
+      "SessionInputParamAgentSessionInputMessage": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "agent.session.input.message",
+            "default": "agent.session.input.message",
+            "description": "The type of the object. Always `agent.session.input.message`."
+          },
+          "input": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InputMessageParam"
+            },
+            "minItems": 0,
+            "maxItems": 16384,
+            "description": "The user messages to add to the session."
+          }
+        },
+        "required": [
+          "type",
+          "input"
+        ],
+        "additionalProperties": false,
+        "description": "Adds one or more user messages and starts a turn."
+      },
+      "SessionInputParamAgentSessionInputCancel": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "agent.session.input.cancel",
+            "default": "agent.session.input.cancel",
+            "description": "The type of the object. Always `agent.session.input.cancel`."
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false,
+        "description": "Cancels the session's active turn."
+      },
+      "FunctionCallOutputParam": {
+        "oneOf": [
+          {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1048576
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InputContentParam"
+            },
+            "minItems": 0,
+            "maxItems": 16384
+          }
+        ],
+        "description": "A function result represented as text or supported model-input content."
+      },
+      "SessionInputParamAgentSessionInputToolResult": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "agent.session.input.tool_result",
+            "default": "agent.session.input.tool_result",
+            "description": "The type of the object. Always `agent.session.input.tool_result`."
+          },
+          "turn_id": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1048576,
+            "description": "The ID of the turn that requested the function call."
+          },
+          "call_id": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1048576,
+            "description": "The ID of the function call."
+          },
+          "success": {
+            "type": "boolean",
+            "description": "Whether the function call succeeded."
+          },
+          "output": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FunctionCallOutputParam"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The function result when the call succeeded."
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "maxLength": 1048576,
+            "description": "The error message when the call failed."
+          }
+        },
+        "required": [
+          "type",
+          "turn_id",
+          "call_id",
+          "success"
+        ],
+        "additionalProperties": false,
+        "description": "Submits the result of a function call."
+      },
+      "SessionInputParam": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/SessionInputParamAgentSessionInputSetOutcome"
+          },
+          {
+            "$ref": "#/components/schemas/SessionInputParamAgentSessionInputClearOutcome"
+          },
+          {
+            "$ref": "#/components/schemas/SessionInputParamAgentSessionInputMcpApprovalRequestResult"
+          },
+          {
+            "$ref": "#/components/schemas/SessionInputParamAgentSessionInputComputerUseApprovalRequestResult"
+          },
+          {
+            "$ref": "#/components/schemas/SessionInputParamAgentSessionInputMessage"
+          },
+          {
+            "$ref": "#/components/schemas/SessionInputParamAgentSessionInputCancel"
+          },
+          {
+            "$ref": "#/components/schemas/SessionInputParamAgentSessionInputToolResult"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "agent.session.input.set_outcome": "#/components/schemas/SessionInputParamAgentSessionInputSetOutcome",
+            "agent.session.input.clear_outcome": "#/components/schemas/SessionInputParamAgentSessionInputClearOutcome",
+            "agent.session.input.mcp_approval_request_result": "#/components/schemas/SessionInputParamAgentSessionInputMcpApprovalRequestResult",
+            "agent.session.input.computer_use_approval_request_result": "#/components/schemas/SessionInputParamAgentSessionInputComputerUseApprovalRequestResult",
+            "agent.session.input.message": "#/components/schemas/SessionInputParamAgentSessionInputMessage",
+            "agent.session.input.cancel": "#/components/schemas/SessionInputParamAgentSessionInputCancel",
+            "agent.session.input.tool_result": "#/components/schemas/SessionInputParamAgentSessionInputToolResult"
+          }
+        },
+        "x-oai-discriminator-values": [
+          "agent.session.input.set_outcome",
+          "agent.session.input.clear_outcome",
+          "agent.session.input.mcp_approval_request_result",
+          "agent.session.input.computer_use_approval_request_result",
+          "agent.session.input.message",
+          "agent.session.input.cancel",
+          "agent.session.input.tool_result"
+        ],
+        "description": "Input submitted to an existing session."
+      },
       "SessionExpirationParam": {
         "type": "object",
         "properties": {
@@ -114399,6 +115622,18 @@
             "$ref": "#/components/schemas/EnvironmentParam",
             "description": "An inline execution environment or a reference to an environment template."
           },
+          "events": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/SessionInputParam"
+            },
+            "minItems": 0,
+            "maxItems": 16384,
+            "description": "Initial events may contain a set_outcome command, a message, or both in that order. Supply a message in either input or events, never both."
+          },
           "expires_after": {
             "anyOf": [
               {
@@ -114509,6 +115744,389 @@
         ],
         "additionalProperties": false,
         "description": "Parameters for creating a Managed Agents session."
+      },
+      "SessionEventAgentSessionOutcomeSet": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "agent.session.outcome.set",
+            "default": "agent.session.outcome.set",
+            "description": "The type of the object. Always `agent.session.outcome.set`."
+          },
+          "event_id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "session_id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "outcome_id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "obfuscation": {
+            "type": "string",
+            "minLength": 0,
+            "description": "Random alphanumeric padding. Present when stream obfuscation is enabled."
+          }
+        },
+        "required": [
+          "type",
+          "event_id",
+          "session_id",
+          "outcome_id"
+        ],
+        "additionalProperties": false,
+        "description": "The outcome is available for evaluation lookups, even before the first turn."
+      },
+      "SessionEventAgentSessionOutcomeCleared": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "agent.session.outcome.cleared",
+            "default": "agent.session.outcome.cleared",
+            "description": "The type of the object. Always `agent.session.outcome.cleared`."
+          },
+          "event_id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "session_id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "outcome_id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "obfuscation": {
+            "type": "string",
+            "minLength": 0,
+            "description": "Random alphanumeric padding. Present when stream obfuscation is enabled."
+          }
+        },
+        "required": [
+          "type",
+          "event_id",
+          "session_id",
+          "outcome_id"
+        ],
+        "additionalProperties": false,
+        "description": "The outcome removed by a clear_outcome command."
+      },
+      "EvaluationStatusResource": {
+        "type": "string",
+        "enum": [
+          "queued",
+          "in_progress",
+          "completed",
+          "interrupted",
+          "failed"
+        ]
+      },
+      "VerdictResource": {
+        "type": "string",
+        "enum": [
+          "pass",
+          "needs_revision"
+        ]
+      },
+      "EvaluationErrorResource": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 0
+          },
+          "message": {
+            "type": "string",
+            "minLength": 0
+          }
+        },
+        "required": [
+          "code",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "OutcomeEvaluationResource": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "session_id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "outcome_id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "turn_id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "iteration": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "status": {
+            "$ref": "#/components/schemas/EvaluationStatusResource"
+          },
+          "usage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TokenUsageResource"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Tokens used by this evaluation alone, or null when unavailable."
+          },
+          "verdict": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VerdictResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "feedback": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0
+          },
+          "error": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EvaluationErrorResource"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "session_id",
+          "outcome_id",
+          "turn_id",
+          "iteration",
+          "status",
+          "usage",
+          "verdict",
+          "feedback",
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "SessionEventAgentSessionOutcomeEvaluationStarted": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "agent.session.outcome.evaluation.started",
+            "default": "agent.session.outcome.evaluation.started",
+            "description": "The type of the object. Always `agent.session.outcome.evaluation.started`."
+          },
+          "event_id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "session_id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "turn_id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "evaluation": {
+            "$ref": "#/components/schemas/OutcomeEvaluationResource"
+          },
+          "obfuscation": {
+            "type": "string",
+            "minLength": 0,
+            "description": "Random alphanumeric padding. Present when stream obfuscation is enabled."
+          }
+        },
+        "required": [
+          "type",
+          "event_id",
+          "session_id",
+          "turn_id",
+          "evaluation"
+        ],
+        "additionalProperties": false
+      },
+      "SessionEventAgentSessionOutcomeEvaluationHeartbeat": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "agent.session.outcome.evaluation.heartbeat",
+            "default": "agent.session.outcome.evaluation.heartbeat",
+            "description": "The type of the object. Always `agent.session.outcome.evaluation.heartbeat`."
+          },
+          "event_id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "session_id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "turn_id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "evaluation": {
+            "$ref": "#/components/schemas/OutcomeEvaluationResource"
+          },
+          "obfuscation": {
+            "type": "string",
+            "minLength": 0,
+            "description": "Random alphanumeric padding. Present when stream obfuscation is enabled."
+          }
+        },
+        "required": [
+          "type",
+          "event_id",
+          "session_id",
+          "turn_id",
+          "evaluation"
+        ],
+        "additionalProperties": false
+      },
+      "SessionEventAgentSessionOutcomeEvaluationCompleted": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "agent.session.outcome.evaluation.completed",
+            "default": "agent.session.outcome.evaluation.completed",
+            "description": "The type of the object. Always `agent.session.outcome.evaluation.completed`."
+          },
+          "event_id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "session_id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "turn_id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "evaluation": {
+            "$ref": "#/components/schemas/OutcomeEvaluationResource"
+          },
+          "obfuscation": {
+            "type": "string",
+            "minLength": 0,
+            "description": "Random alphanumeric padding. Present when stream obfuscation is enabled."
+          }
+        },
+        "required": [
+          "type",
+          "event_id",
+          "session_id",
+          "turn_id",
+          "evaluation"
+        ],
+        "additionalProperties": false
+      },
+      "SessionEventAgentSessionOutcomeEvaluationFailed": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "agent.session.outcome.evaluation.failed",
+            "default": "agent.session.outcome.evaluation.failed",
+            "description": "The type of the object. Always `agent.session.outcome.evaluation.failed`."
+          },
+          "event_id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "session_id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "turn_id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "evaluation": {
+            "$ref": "#/components/schemas/OutcomeEvaluationResource"
+          },
+          "obfuscation": {
+            "type": "string",
+            "minLength": 0,
+            "description": "Random alphanumeric padding. Present when stream obfuscation is enabled."
+          }
+        },
+        "required": [
+          "type",
+          "event_id",
+          "session_id",
+          "turn_id",
+          "evaluation"
+        ],
+        "additionalProperties": false
+      },
+      "SessionEventAgentSessionOutcomeEvaluationInterrupted": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "agent.session.outcome.evaluation.interrupted",
+            "default": "agent.session.outcome.evaluation.interrupted",
+            "description": "The type of the object. Always `agent.session.outcome.evaluation.interrupted`."
+          },
+          "event_id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "session_id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "turn_id": {
+            "type": "string",
+            "minLength": 0
+          },
+          "evaluation": {
+            "$ref": "#/components/schemas/OutcomeEvaluationResource"
+          },
+          "obfuscation": {
+            "type": "string",
+            "minLength": 0,
+            "description": "Random alphanumeric padding. Present when stream obfuscation is enabled."
+          }
+        },
+        "required": [
+          "type",
+          "event_id",
+          "session_id",
+          "turn_id",
+          "evaluation"
+        ],
+        "additionalProperties": false
       },
       "SessionEventAgentSessionTurnReasoningSummaryTextDelta": {
         "type": "object",
@@ -114822,6 +116440,76 @@
             }
           }
         }
+      },
+      "SessionBudgetPercentageSpendControlResource": {
+        "type": "object",
+        "properties": {
+          "currency": {
+            "type": "string",
+            "const": "usd",
+            "default": "usd",
+            "description": "The currency of the limit, always USD."
+          },
+          "limit": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "maximum": 4503599627370495,
+            "description": "The positive limit in USD cents at the time of this event."
+          }
+        },
+        "required": [
+          "currency",
+          "limit"
+        ],
+        "additionalProperties": false,
+        "description": "The spending limit captured when a percentage threshold was crossed."
+      },
+      "SessionEventAgentSessionBudgetConsumedPercentage": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "agent.session.budget_consumed_percentage",
+            "default": "agent.session.budget_consumed_percentage",
+            "description": "The type of the object. Always `agent.session.budget_consumed_percentage`."
+          },
+          "event_id": {
+            "type": "string",
+            "minLength": 0,
+            "description": "The unique event ID. Retries of this crossing retain the same ID."
+          },
+          "session_id": {
+            "type": "string",
+            "minLength": 0,
+            "description": "The session whose spending crossed the threshold."
+          },
+          "threshold_percentage": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "The highest newly crossed integer percentage. Additional values may be enabled."
+          },
+          "spend_control": {
+            "$ref": "#/components/schemas/SessionBudgetPercentageSpendControlResource",
+            "description": "The limit used for this crossing, unaffected by later budget edits."
+          },
+          "obfuscation": {
+            "type": "string",
+            "minLength": 0,
+            "description": "Random alphanumeric padding. Present when stream obfuscation is enabled."
+          }
+        },
+        "required": [
+          "type",
+          "event_id",
+          "session_id",
+          "threshold_percentage",
+          "spend_control"
+        ],
+        "additionalProperties": false,
+        "description": "Emitted when recorded spend crosses an OpenAI-defined percentage of the session limit. A jump across several thresholds emits only the highest newly crossed threshold."
       },
       "SessionEnvironmentStatusResource": {
         "type": "string",
@@ -116539,7 +118227,31 @@
       "SessionEvent": {
         "oneOf": [
           {
+            "$ref": "#/components/schemas/SessionEventAgentSessionOutcomeSet"
+          },
+          {
+            "$ref": "#/components/schemas/SessionEventAgentSessionOutcomeCleared"
+          },
+          {
+            "$ref": "#/components/schemas/SessionEventAgentSessionOutcomeEvaluationStarted"
+          },
+          {
+            "$ref": "#/components/schemas/SessionEventAgentSessionOutcomeEvaluationHeartbeat"
+          },
+          {
+            "$ref": "#/components/schemas/SessionEventAgentSessionOutcomeEvaluationCompleted"
+          },
+          {
+            "$ref": "#/components/schemas/SessionEventAgentSessionOutcomeEvaluationFailed"
+          },
+          {
+            "$ref": "#/components/schemas/SessionEventAgentSessionOutcomeEvaluationInterrupted"
+          },
+          {
             "$ref": "#/components/schemas/SessionEventError"
+          },
+          {
+            "$ref": "#/components/schemas/SessionEventAgentSessionBudgetConsumedPercentage"
           },
           {
             "$ref": "#/components/schemas/SessionEventAgentSessionEnvironmentReady"
@@ -116647,10 +118359,18 @@
         "discriminator": {
           "propertyName": "type",
           "mapping": {
+            "agent.session.outcome.set": "#/components/schemas/SessionEventAgentSessionOutcomeSet",
+            "agent.session.outcome.cleared": "#/components/schemas/SessionEventAgentSessionOutcomeCleared",
+            "agent.session.outcome.evaluation.started": "#/components/schemas/SessionEventAgentSessionOutcomeEvaluationStarted",
+            "agent.session.outcome.evaluation.heartbeat": "#/components/schemas/SessionEventAgentSessionOutcomeEvaluationHeartbeat",
+            "agent.session.outcome.evaluation.completed": "#/components/schemas/SessionEventAgentSessionOutcomeEvaluationCompleted",
+            "agent.session.outcome.evaluation.failed": "#/components/schemas/SessionEventAgentSessionOutcomeEvaluationFailed",
+            "agent.session.outcome.evaluation.interrupted": "#/components/schemas/SessionEventAgentSessionOutcomeEvaluationInterrupted",
             "agent.session.turn.reasoning_summary_text.delta": "#/components/schemas/SessionEventAgentSessionTurnReasoningSummaryTextDelta",
             "agent.session.turn.reasoning_summary_part.done": "#/components/schemas/SessionEventAgentSessionTurnReasoningSummaryPartDone",
             "agent.session.turn.reasoning_summary_text.done": "#/components/schemas/SessionEventAgentSessionTurnReasoningSummaryTextDone",
             "error": "#/components/schemas/SessionEventError",
+            "agent.session.budget_consumed_percentage": "#/components/schemas/SessionEventAgentSessionBudgetConsumedPercentage",
             "agent.session.environment.ready": "#/components/schemas/SessionEventAgentSessionEnvironmentReady",
             "agent.session.environment.suspended": "#/components/schemas/SessionEventAgentSessionEnvironmentSuspended",
             "agent.session.environment.expired": "#/components/schemas/SessionEventAgentSessionEnvironmentExpired",
@@ -116685,7 +118405,15 @@
           }
         },
         "x-oai-discriminator-values": [
+          "agent.session.outcome.set",
+          "agent.session.outcome.cleared",
+          "agent.session.outcome.evaluation.started",
+          "agent.session.outcome.evaluation.heartbeat",
+          "agent.session.outcome.evaluation.completed",
+          "agent.session.outcome.evaluation.failed",
+          "agent.session.outcome.evaluation.interrupted",
           "error",
+          "agent.session.budget_consumed_percentage",
           "agent.session.environment.ready",
           "agent.session.environment.suspended",
           "agent.session.environment.expired",
@@ -117051,426 +118779,6 @@
         ],
         "additionalProperties": false,
         "description": "Confirmation that an immutable session artifact was deleted."
-      },
-      "McpApprovalDecisionParam": {
-        "type": "string",
-        "enum": [
-          "approve",
-          "deny",
-          "cancel"
-        ]
-      },
-      "McpApprovalResponseParamMcpToolCall": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "const": "mcp_tool_call",
-            "default": "mcp_tool_call",
-            "description": "The type of the object. Always `mcp_tool_call`."
-          },
-          "decision": {
-            "$ref": "#/components/schemas/McpApprovalDecisionParam",
-            "description": "Cancel dismisses this request without cancelling the session or turn."
-          }
-        },
-        "required": [
-          "type",
-          "decision"
-        ],
-        "additionalProperties": false
-      },
-      "McpApprovalResponseParam": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/McpApprovalResponseParamMcpToolCall"
-          }
-        ],
-        "discriminator": {
-          "propertyName": "type",
-          "mapping": {
-            "mcp_tool_call": "#/components/schemas/McpApprovalResponseParamMcpToolCall"
-          }
-        },
-        "x-oai-discriminator-values": [
-          "mcp_tool_call"
-        ],
-        "description": "The user's decision for a pending MCP tool call."
-      },
-      "SessionInputParamAgentSessionInputMcpApprovalRequestResult": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "const": "agent.session.input.mcp_approval_request_result",
-            "default": "agent.session.input.mcp_approval_request_result",
-            "description": "The type of the object. Always `agent.session.input.mcp_approval_request_result`."
-          },
-          "request_id": {
-            "type": "string",
-            "minLength": 0,
-            "maxLength": 1048576,
-            "description": "The opaque approval ID from the required action."
-          },
-          "response": {
-            "$ref": "#/components/schemas/McpApprovalResponseParam"
-          }
-        },
-        "required": [
-          "type",
-          "request_id",
-          "response"
-        ],
-        "additionalProperties": false,
-        "description": "Responds to a pending MCP tool-call approval request."
-      },
-      "BrowserAuthenticationFieldValueParam": {
-        "type": "object",
-        "properties": {
-          "field_id": {
-            "type": "string",
-            "minLength": 0,
-            "maxLength": 1048576,
-            "description": "The field ID from the required action."
-          },
-          "value": {
-            "type": "string",
-            "minLength": 0,
-            "maxLength": 16384,
-            "description": "The value to enter into the registered control."
-          }
-        },
-        "required": [
-          "field_id",
-          "value"
-        ],
-        "additionalProperties": false,
-        "description": "One user-entered value, including non-password fields such as an email address."
-      },
-      "ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "const": "browser_authentication",
-            "default": "browser_authentication"
-          },
-          "action": {
-            "type": "string",
-            "const": "submit",
-            "default": "submit"
-          },
-          "fields": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/BrowserAuthenticationFieldValueParam"
-            },
-            "minItems": 0,
-            "maxItems": 6,
-            "description": "Values for up to six active fields in the required action. The submitted field-value mapping and selected option must fit within 120 KiB of JSON."
-          },
-          "selected_option": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "minLength": 0,
-            "maxLength": 1048576,
-            "description": "The chosen method. Required when the required action contains options."
-          }
-        },
-        "required": [
-          "type",
-          "action",
-          "fields"
-        ],
-        "additionalProperties": false
-      },
-      "ComputerUseApprovalResponseParamBrowserAuthenticationCancelParam": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "const": "browser_authentication",
-            "default": "browser_authentication"
-          },
-          "action": {
-            "type": "string",
-            "const": "cancel",
-            "default": "cancel"
-          }
-        },
-        "required": [
-          "type",
-          "action"
-        ],
-        "additionalProperties": false
-      },
-      "ComputerUseApprovalResponseParamBrowserAuthentication": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam"
-          },
-          {
-            "$ref": "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthenticationCancelParam"
-          }
-        ],
-        "discriminator": {
-          "propertyName": "action",
-          "mapping": {
-            "submit": "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthenticationSubmitParam",
-            "cancel": "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthenticationCancelParam"
-          }
-        },
-        "x-oai-discriminator-values": [
-          "submit",
-          "cancel"
-        ],
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "browser_authentication"
-            ]
-          }
-        },
-        "required": [
-          "type"
-        ]
-      },
-      "BrowserOriginAccessDecisionParam": {
-        "type": "string",
-        "enum": [
-          "approve",
-          "deny",
-          "cancel"
-        ],
-        "x-enumDescriptions": [
-          "Allow the browser to access this origin.",
-          "Deny access to this origin.",
-          "Dismiss this request without approving access."
-        ],
-        "description": "The user's decision for a browser origin access request."
-      },
-      "ComputerUseApprovalResponseParamBrowserOriginAccessParam": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "const": "browser_origin_access",
-            "default": "browser_origin_access"
-          },
-          "decision": {
-            "$ref": "#/components/schemas/BrowserOriginAccessDecisionParam",
-            "description": "Whether to allow, deny, or cancel the requested origin access."
-          }
-        },
-        "required": [
-          "type",
-          "decision"
-        ],
-        "additionalProperties": false
-      },
-      "ComputerUseApprovalResponseParam": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthentication"
-          },
-          {
-            "$ref": "#/components/schemas/ComputerUseApprovalResponseParamBrowserOriginAccessParam"
-          }
-        ],
-        "discriminator": {
-          "propertyName": "type",
-          "mapping": {
-            "browser_authentication": "#/components/schemas/ComputerUseApprovalResponseParamBrowserAuthentication",
-            "browser_origin_access": "#/components/schemas/ComputerUseApprovalResponseParamBrowserOriginAccessParam"
-          }
-        },
-        "x-oai-discriminator-values": [
-          "browser_authentication",
-          "browser_origin_access"
-        ]
-      },
-      "SessionInputParamAgentSessionInputComputerUseApprovalRequestResult": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "const": "agent.session.input.computer_use_approval_request_result",
-            "default": "agent.session.input.computer_use_approval_request_result",
-            "description": "The type of the object. Always `agent.session.input.computer_use_approval_request_result`."
-          },
-          "request_id": {
-            "type": "string",
-            "minLength": 0,
-            "maxLength": 1048576,
-            "description": "The registered request ID from the required action."
-          },
-          "response": {
-            "$ref": "#/components/schemas/ComputerUseApprovalResponseParam",
-            "description": "The response for this request type."
-          }
-        },
-        "required": [
-          "type",
-          "request_id",
-          "response"
-        ],
-        "additionalProperties": false,
-        "description": "Responds to a pending Computer Use approval request."
-      },
-      "SessionInputParamAgentSessionInputMessage": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "const": "agent.session.input.message",
-            "default": "agent.session.input.message",
-            "description": "The type of the object. Always `agent.session.input.message`."
-          },
-          "input": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/InputMessageParam"
-            },
-            "minItems": 0,
-            "maxItems": 16384,
-            "description": "The user messages to add to the session."
-          }
-        },
-        "required": [
-          "type",
-          "input"
-        ],
-        "additionalProperties": false,
-        "description": "Adds one or more user messages and starts a turn."
-      },
-      "SessionInputParamAgentSessionInputCancel": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "const": "agent.session.input.cancel",
-            "default": "agent.session.input.cancel",
-            "description": "The type of the object. Always `agent.session.input.cancel`."
-          }
-        },
-        "required": [
-          "type"
-        ],
-        "additionalProperties": false,
-        "description": "Cancels the session's active turn."
-      },
-      "FunctionCallOutputParam": {
-        "oneOf": [
-          {
-            "type": "string",
-            "minLength": 0,
-            "maxLength": 1048576
-          },
-          {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/InputContentParam"
-            },
-            "minItems": 0,
-            "maxItems": 16384
-          }
-        ],
-        "description": "A function result represented as text or supported model-input content."
-      },
-      "SessionInputParamAgentSessionInputToolResult": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "const": "agent.session.input.tool_result",
-            "default": "agent.session.input.tool_result",
-            "description": "The type of the object. Always `agent.session.input.tool_result`."
-          },
-          "turn_id": {
-            "type": "string",
-            "minLength": 0,
-            "maxLength": 1048576,
-            "description": "The ID of the turn that requested the function call."
-          },
-          "call_id": {
-            "type": "string",
-            "minLength": 0,
-            "maxLength": 1048576,
-            "description": "The ID of the function call."
-          },
-          "success": {
-            "type": "boolean",
-            "description": "Whether the function call succeeded."
-          },
-          "output": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/FunctionCallOutputParam"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The function result when the call succeeded."
-          },
-          "error": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "minLength": 0,
-            "maxLength": 1048576,
-            "description": "The error message when the call failed."
-          }
-        },
-        "required": [
-          "type",
-          "turn_id",
-          "call_id",
-          "success"
-        ],
-        "additionalProperties": false,
-        "description": "Submits the result of a function call."
-      },
-      "SessionInputParam": {
-        "oneOf": [
-          {
-            "$ref": "#/components/schemas/SessionInputParamAgentSessionInputMcpApprovalRequestResult"
-          },
-          {
-            "$ref": "#/components/schemas/SessionInputParamAgentSessionInputComputerUseApprovalRequestResult"
-          },
-          {
-            "$ref": "#/components/schemas/SessionInputParamAgentSessionInputMessage"
-          },
-          {
-            "$ref": "#/components/schemas/SessionInputParamAgentSessionInputCancel"
-          },
-          {
-            "$ref": "#/components/schemas/SessionInputParamAgentSessionInputToolResult"
-          }
-        ],
-        "discriminator": {
-          "propertyName": "type",
-          "mapping": {
-            "agent.session.input.mcp_approval_request_result": "#/components/schemas/SessionInputParamAgentSessionInputMcpApprovalRequestResult",
-            "agent.session.input.computer_use_approval_request_result": "#/components/schemas/SessionInputParamAgentSessionInputComputerUseApprovalRequestResult",
-            "agent.session.input.message": "#/components/schemas/SessionInputParamAgentSessionInputMessage",
-            "agent.session.input.cancel": "#/components/schemas/SessionInputParamAgentSessionInputCancel",
-            "agent.session.input.tool_result": "#/components/schemas/SessionInputParamAgentSessionInputToolResult"
-          }
-        },
-        "x-oai-discriminator-values": [
-          "agent.session.input.mcp_approval_request_result",
-          "agent.session.input.computer_use_approval_request_result",
-          "agent.session.input.message",
-          "agent.session.input.cancel",
-          "agent.session.input.tool_result"
-        ],
-        "description": "Input submitted to an existing session."
       },
       "CreateSessionEventsParams": {
         "type": "object",
@@ -118889,6 +120197,377 @@
         "additionalProperties": false,
         "description": "Confirmation that a vault credential was deleted."
       },
+      "CreationOrder": {
+        "type": "string",
+        "enum": [
+          "asc",
+          "desc"
+        ]
+      },
+      "OrganizationWebhookEndpointBody": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The unique ID of the webhook endpoint."
+          },
+          "object": {
+            "type": "string",
+            "const": "webhook_endpoint",
+            "description": "The object type, which is always webhook_endpoint.",
+            "default": "webhook_endpoint"
+          },
+          "created_at": {
+            "type": "integer",
+            "format": "unixtime",
+            "description": "The Unix timestamp when the endpoint was created."
+          },
+          "name": {
+            "type": "string",
+            "description": "The human-readable name of the endpoint."
+          },
+          "url": {
+            "type": "string",
+            "description": "The HTTPS URL that receives webhook deliveries."
+          },
+          "event_types": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "description": "The event types that trigger deliveries to this endpoint."
+          },
+          "signing_secret_hint": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "A masked hint for the endpoint's signing secret."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "format": "unixtime",
+                "description": "Last configuration or signing-secret change. Null for legacy endpoints without a timestamp."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "object",
+          "created_at",
+          "name",
+          "url",
+          "event_types",
+          "signing_secret_hint",
+          "updated_at"
+        ]
+      },
+      "OrganizationWebhookEndpointListResource": {
+        "properties": {
+          "object": {
+            "type": "string",
+            "const": "list",
+            "description": "The object type, which is always list.",
+            "default": "list"
+          },
+          "data": {
+            "items": {
+              "$ref": "#/components/schemas/OrganizationWebhookEndpointBody"
+            },
+            "type": "array",
+            "description": "The webhook endpoints in this page."
+          },
+          "first_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "The ID of the first endpoint in this page."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "last_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "The ID of the last endpoint in this page."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "has_more": {
+            "type": "boolean",
+            "description": "Whether more webhook endpoints are available."
+          }
+        },
+        "type": "object",
+        "required": [
+          "object",
+          "data",
+          "first_id",
+          "last_id",
+          "has_more"
+        ]
+      },
+      "OrganizationCreateEndpointBody": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "description": "A human-readable name for the webhook endpoint."
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 2048,
+            "pattern": "^https://[^/\\s?#]+",
+            "description": "The HTTPS URL that receives webhook deliveries."
+          },
+          "event_types": {
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": "array",
+            "minItems": 1,
+            "description": "The event types that trigger deliveries to this endpoint."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "url",
+          "event_types"
+        ]
+      },
+      "OrganizationWebhookEndpointWithSecretResource": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The unique ID of the webhook endpoint."
+          },
+          "object": {
+            "type": "string",
+            "const": "webhook_endpoint",
+            "description": "The object type, which is always webhook_endpoint.",
+            "default": "webhook_endpoint"
+          },
+          "created_at": {
+            "type": "integer",
+            "format": "unixtime",
+            "description": "The Unix timestamp when the endpoint was created."
+          },
+          "name": {
+            "type": "string",
+            "description": "The human-readable name of the endpoint."
+          },
+          "url": {
+            "type": "string",
+            "description": "The HTTPS URL that receives webhook deliveries."
+          },
+          "event_types": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "description": "The event types that trigger deliveries to this endpoint."
+          },
+          "signing_secret_hint": {
+            "anyOf": [
+              {
+                "type": "string",
+                "description": "A masked hint for the endpoint's signing secret."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "format": "unixtime",
+                "description": "Last configuration or signing-secret change. Null for legacy endpoints without a timestamp."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "signing_secret": {
+            "type": "string",
+            "description": "The endpoint's signing secret. This is returned only when the endpoint is created or the secret is rotated."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "object",
+          "created_at",
+          "name",
+          "url",
+          "event_types",
+          "signing_secret_hint",
+          "updated_at",
+          "signing_secret"
+        ]
+      },
+      "OrganizationUpdateEndpointBody": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 256,
+            "minLength": 1,
+            "description": "A new human-readable name for the webhook endpoint."
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 2048,
+            "pattern": "^https://[^/\\s?#]+",
+            "description": "A new HTTPS URL that receives webhook deliveries."
+          },
+          "event_types": {
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": "array",
+            "minItems": 1,
+            "description": "The complete set of event types that should trigger deliveries."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": []
+      },
+      "OrganizationDeletedWebhookEndpointResource": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the deleted webhook endpoint."
+          },
+          "object": {
+            "type": "string",
+            "const": "webhook_endpoint.deleted",
+            "description": "The object type, which is always webhook_endpoint.deleted.",
+            "default": "webhook_endpoint.deleted"
+          },
+          "deleted": {
+            "type": "boolean",
+            "const": true,
+            "description": "Always true after deletion.",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "object",
+          "deleted"
+        ],
+        "description": "Confirmation that the organization webhook endpoint was deleted."
+      },
+      "OrganizationRotateSecretBody": {
+        "properties": {
+          "keep_old_secret_active_for_24_hours": {
+            "type": "boolean",
+            "description": "Whether to keep the previous signing secret valid for 24 hours after rotation. Defaults to true for workspace safety alerts and false for other organization webhooks. Set to false to invalidate the previous secret immediately."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": []
+      },
+      "OrganizationTestEndpointBody": {
+        "properties": {
+          "event_type": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The event type to send as a sample delivery."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "event_type"
+        ]
+      },
+      "OrganizationWebhookEndpointTestResultResource": {
+        "properties": {
+          "object": {
+            "type": "string",
+            "const": "webhook_endpoint.test",
+            "description": "The object type, which is always webhook_endpoint.test.",
+            "default": "webhook_endpoint.test"
+          },
+          "webhook_endpoint_id": {
+            "type": "string",
+            "description": "The ID of the webhook endpoint that received the test."
+          },
+          "event_type": {
+            "type": "string",
+            "description": "The event type sent in the test."
+          },
+          "status_code": {
+            "type": "integer",
+            "description": "The HTTP status code returned by the endpoint."
+          },
+          "success": {
+            "type": "boolean",
+            "const": true,
+            "description": "Whether the test request completed. Always true for returned results; use status_code to determine the endpoint response.",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "object",
+          "webhook_endpoint_id",
+          "event_type",
+          "status_code",
+          "success"
+        ],
+        "description": "The destination response for an organization webhook test delivery."
+      },
+      "OrganizationWebhookEventTypeListResource": {
+        "properties": {
+          "object": {
+            "type": "string",
+            "const": "list",
+            "description": "The object type, which is always list.",
+            "default": "list"
+          },
+          "data": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "description": "The webhook event types available to the authenticated organization."
+          }
+        },
+        "type": "object",
+        "required": [
+          "object",
+          "data"
+        ],
+        "description": "Webhook event types available to the authenticated organization."
+      },
       "WebhookEndpointBody": {
         "properties": {
           "id": {
@@ -119026,6 +120705,7 @@
           "agent.environment.failed",
           "agent.environment.suspended",
           "agent.environment.expired",
+          "agent.fleet.finished",
           "agent.session.created",
           "agent.session.action_required",
           "agent.session.in_progress",
@@ -144575,6 +146255,38 @@
       "AdminApiKeyAuth": {
         "type": "http",
         "scheme": "bearer"
+      }
+    },
+    "parameters": {
+      "0": {
+        "name": "api_source",
+        "in": "query",
+        "description": "Filter by product attribution. agents_api selects activity attributed to Agents; unlabeled selects all other activity this endpoint reports, including missing or unknown attribution. Unlabeled does not necessarily mean Direct API usage. Omit to include all eligible sources.",
+        "required": false,
+        "schema": {
+          "$ref": "#/components/schemas/PublicUsageApiSource"
+        }
+      },
+      "7": {
+        "name": "model_families",
+        "in": "query",
+        "description": "Filter by exact billing reporting-family names. Pass one name or repeat model_families[] for multiple names; any listed name may match, and other filters still apply. Unknown nonempty names match no records. Omit for all families. Empty strings, empty arrays, and empty array entries are invalid. Wildcards, aliases, and a selector for the null family are not supported.",
+        "required": false,
+        "schema": {
+          "description": "Filter by exact billing reporting-family names. Pass one name or repeat model_families[] for multiple names; any listed name may match, and other filters still apply. Unknown nonempty names match no records. Omit for all families. Empty strings, empty arrays, and empty array entries are invalid. Wildcards, aliases, and a selector for the null family are not supported.",
+          "oneOf": [
+            {
+              "$ref": "#/components/schemas/CostModelFamily"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/CostModelFamily"
+              },
+              "minItems": 1
+            }
+          ]
+        }
       }
     }
   },
