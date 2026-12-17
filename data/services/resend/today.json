@@ -2,7 +2,7 @@
   "metadata": {
     "service_id": "resend",
     "service_name": "Resend Email API",
-    "generated_at_utc": "2026-12-17T13:26:58.847782+00:00",
+    "generated_at_utc": "2026-12-17T22:14:53.255217+00:00",
     "schema_version": "1.0.0"
   },
   "drift_status": {
@@ -14,8 +14,8 @@
     "breaking_changes": [],
     "sdk_ecosystem": "pypi",
     "sdk_package": "resend",
-    "sdk_latest_version": "2.58.0",
-    "sdk_release_age_days": 2.8,
+    "sdk_latest_version": "2.59.0",
+    "sdk_release_age_days": 0.1,
     "drift_score": 0.0,
     "directive": "SAFE_TO_UPGRADE",
     "confidence": 0.9,

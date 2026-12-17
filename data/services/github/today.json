@@ -2,20 +2,20 @@
   "metadata": {
     "service_id": "github",
     "service_name": "GitHub REST API",
-    "generated_at_utc": "2026-12-17T13:26:58.847782+00:00",
+    "generated_at_utc": "2026-12-17T22:14:53.255217+00:00",
     "schema_version": "1.0.0"
   },
   "drift_status": {
     "service_id": "github",
     "service_name": "GitHub REST API",
     "spec_url": "https://raw.githubusercontent.com/github/rest-api-description/main/descriptions/api.github.com/api.github.com.json",
-    "spec_hash_sha256": "7766b66a638f26beb257dd9c47de79205f71d564769009f89db550f2d348bf50",
+    "spec_hash_sha256": "7ce973e5e8d2eb66a69a58f94d4b1d7f0c4f3f887f31b7895143db07e192842c",
     "total_endpoints": 1307,
     "breaking_changes": [],
     "sdk_ecosystem": "pypi",
     "sdk_package": "PyGithub",
     "sdk_latest_version": "2.11.0",
-    "sdk_release_age_days": 12.8,
+    "sdk_release_age_days": 13.2,
     "drift_score": 0.0,
     "directive": "SAFE_TO_UPGRADE",
     "confidence": 0.9,
