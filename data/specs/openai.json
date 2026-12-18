@@ -682,7 +682,7 @@
               "request": {
                 "curl": "curl https://api.openai.com/v1/audio/transcriptions \\\n  -H \"Authorization: Bearer $OPENAI_API_KEY\" \\\n  -H \"Content-Type: multipart/form-data\" \\\n  -F file=\"@/path/to/file/meeting.wav\" \\\n  -F model=\"gpt-4o-transcribe-diarize\" \\\n  -F response_format=\"diarized_json\" \\\n  -F chunking_strategy=auto \\\n  -F 'known_speaker_names[]=agent' \\\n  -F 'known_speaker_references[]=data:audio/wav;base64,AAA...'\n",
                 "python": "import base64\nfrom openai import OpenAI\n\nclient = OpenAI()\n\ndef to_data_url(path: str) -> str:\n  with open(path, \"rb\") as fh:\n    return \"data:audio/wav;base64,\" + base64.b64encode(fh.read()).decode(\"utf-8\")\n\nwith open(\"meeting.wav\", \"rb\") as audio_file:\n  transcript = client.audio.transcriptions.create(\n    model=\"gpt-4o-transcribe-diarize\",\n    file=audio_file,\n    response_format=\"diarized_json\",\n    chunking_strategy=\"auto\",\n    extra_body={\n      \"known_speaker_names\": [\"agent\"],\n      \"known_speaker_references\": [to_data_url(\"agent.wav\")],\n    },\n  )\n\nprint(transcript.segments)\n",
-                "javascript": "import fs from \"fs\";\nimport OpenAI from \"openai\";\n\nconst openai = new OpenAI();\n\nconst speakerRef = fs.readFileSync(\"agent.wav\").toString(\"base64\");\n\nconst transcript = await openai.audio.transcriptions.create({\n  file: fs.createReadStream(\"meeting.wav\"),\n  model: \"gpt-4o-transcribe-diarize\",\n  response_format: \"diarized_json\",\n  chunking_strategy: \"auto\",\n  extra_body: {\n    known_speaker_names: [\"agent\"],\n    known_speaker_references: [`data:audio/wav;base64,${speakerRef}`],\n  },\n});\n\nconsole.log(transcript.segments);\n"
+                "javascript": "import fs from \"fs\";\nimport OpenAI from \"openai\";\n\nconst openai = new OpenAI();\n\nconst speakerRef = fs.readFileSync(\"agent.wav\").toString(\"base64\");\n\nconst transcript = await openai.audio.transcriptions.create({\n  file: fs.createReadStream(\"meeting.wav\"),\n  model: \"gpt-4o-transcribe-diarize\",\n  response_format: \"diarized_json\",\n  chunking_strategy: \"auto\",\n  known_speaker_names: [\"agent\"],\n  known_speaker_references: [`data:audio/wav;base64,${speakerRef}`],\n});\n\nif (!(\"segments\" in transcript) || !Array.isArray(transcript.segments)) {\n  throw new Error(\"Expected a diarized transcript with speaker segments.\");\n}\nconsole.log(transcript.segments);\n"
               },
               "response": "{\n  \"task\": \"transcribe\",\n  \"duration\": 27.4,\n  \"text\": \"Agent: Thanks for calling OpenAI support.\\nA: Hi, I'm trying to enable diarization.\\nAgent: Happy to walk you through the steps.\",\n  \"segments\": [\n    {\n      \"type\": \"transcript.text.segment\",\n      \"id\": \"seg_001\",\n      \"start\": 0.0,\n      \"end\": 4.7,\n      \"text\": \"Thanks for calling OpenAI support.\",\n      \"speaker\": \"agent\"\n    },\n    {\n      \"type\": \"transcript.text.segment\",\n      \"id\": \"seg_002\",\n      \"start\": 4.7,\n      \"end\": 11.8,\n      \"text\": \"Hi, I'm trying to enable diarization.\",\n      \"speaker\": \"A\"\n    },\n    {\n      \"type\": \"transcript.text.segment\",\n      \"id\": \"seg_003\",\n      \"start\": 12.1,\n      \"end\": 18.5,\n      \"text\": \"Happy to walk you through the steps.\",\n      \"speaker\": \"agent\"\n    }\n  ],\n  \"usage\": {\n    \"type\": \"duration\",\n    \"seconds\": 27\n  }\n}\n"
             },
@@ -709,8 +709,8 @@
               "request": {
                 "curl": "curl https://api.openai.com/v1/audio/transcriptions \\\n  -H \"Authorization: Bearer $OPENAI_API_KEY\" \\\n  -H \"Content-Type: multipart/form-data\" \\\n  -F file=\"@/path/to/file/audio.mp3\" \\\n  -F \"timestamp_granularities[]=word\" \\\n  -F model=\"whisper-1\" \\\n  -F response_format=\"verbose_json\"\n",
                 "python": "from openai import OpenAI\nclient = OpenAI()\n\naudio_file = open(\"speech.mp3\", \"rb\")\ntranscript = client.audio.transcriptions.create(\n  file=audio_file,\n  model=\"whisper-1\",\n  response_format=\"verbose_json\",\n  timestamp_granularities=[\"word\"]\n)\n\nprint(transcript.words)\n",
-                "javascript": "import fs from \"fs\";\nimport OpenAI from \"openai\";\n\nconst openai = new OpenAI();\n\nasync function main() {\n  const transcription = await openai.audio.transcriptions.create({\n    file: fs.createReadStream(\"audio.mp3\"),\n    model: \"whisper-1\",\n    response_format: \"verbose_json\",\n    timestamp_granularities: [\"word\"]\n  });\n\n  console.log(transcription.text);\n}\nmain();\n",
-                "csharp": "using System;\n\nusing OpenAI.Audio;\n\nstring audioFilePath = \"audio.mp3\";\n\nAudioClient client = new(\n    model: \"whisper-1\",\n    apiKey: Environment.GetEnvironmentVariable(\"OPENAI_API_KEY\")\n);\n\nAudioTranscriptionOptions options = new()\n{\n    ResponseFormat = AudioTranscriptionFormat.Verbose,\n    TimestampGranularities = AudioTimestampGranularities.Word,\n};\n\nAudioTranscription transcription = client.TranscribeAudio(audioFilePath, options);\n\nConsole.WriteLine($\"{transcription.Text}\");\n"
+                "javascript": "import fs from \"fs\";\nimport OpenAI from \"openai\";\n\nconst openai = new OpenAI();\n\nasync function main() {\n  const transcription = await openai.audio.transcriptions.create({\n    file: fs.createReadStream(\"audio.mp3\"),\n    model: \"whisper-1\",\n    response_format: \"verbose_json\",\n    timestamp_granularities: [\"word\"]\n  });\n\n  console.log(transcription.words);\n}\nmain();\n",
+                "csharp": "using System;\n\nusing OpenAI.Audio;\n\nstring audioFilePath = \"audio.mp3\";\n\nAudioClient client = new(\n    model: \"whisper-1\",\n    apiKey: Environment.GetEnvironmentVariable(\"OPENAI_API_KEY\")\n);\n\nAudioTranscriptionOptions options = new()\n{\n    ResponseFormat = AudioTranscriptionFormat.Verbose,\n    TimestampGranularities = AudioTimestampGranularities.Word,\n};\n\nAudioTranscription transcription = client.TranscribeAudio(audioFilePath, options);\n\nforeach (TranscribedWord word in transcription.Words)\n{\n    Console.WriteLine($\"{word.StartTime} - {word.EndTime}: {word.Word}\");\n}\n"
               },
               "response": "{\n  \"task\": \"transcribe\",\n  \"language\": \"english\",\n  \"duration\": 0.5,\n  \"text\": \"Hello.\",\n  \"words\": [\n    {\n      \"word\": \"Hello\",\n      \"start\": 0.0,\n      \"end\": 0.5\n    }\n  ],\n  \"usage\": {\n    \"type\": \"duration\",\n    \"seconds\": 1\n  }\n}\n"
             },
@@ -718,9 +718,9 @@
               "title": "Legacy \u2014 Segment timestamps (until February 26, 2027)",
               "request": {
                 "curl": "curl https://api.openai.com/v1/audio/transcriptions \\\n  -H \"Authorization: Bearer $OPENAI_API_KEY\" \\\n  -H \"Content-Type: multipart/form-data\" \\\n  -F file=\"@/path/to/file/audio.mp3\" \\\n  -F \"timestamp_granularities[]=segment\" \\\n  -F model=\"whisper-1\" \\\n  -F response_format=\"verbose_json\"\n",
-                "python": "from openai import OpenAI\nclient = OpenAI()\n\naudio_file = open(\"speech.mp3\", \"rb\")\ntranscript = client.audio.transcriptions.create(\n  file=audio_file,\n  model=\"whisper-1\",\n  response_format=\"verbose_json\",\n  timestamp_granularities=[\"segment\"]\n)\n\nprint(transcript.words)\n",
-                "javascript": "import fs from \"fs\";\nimport OpenAI from \"openai\";\n\nconst openai = new OpenAI();\n\nasync function main() {\n  const transcription = await openai.audio.transcriptions.create({\n    file: fs.createReadStream(\"audio.mp3\"),\n    model: \"whisper-1\",\n    response_format: \"verbose_json\",\n    timestamp_granularities: [\"segment\"]\n  });\n\n  console.log(transcription.text);\n}\nmain();\n",
-                "csharp": "using System;\n\nusing OpenAI.Audio;\n\nstring audioFilePath = \"audio.mp3\";\n\nAudioClient client = new(\n    model: \"whisper-1\",\n    apiKey: Environment.GetEnvironmentVariable(\"OPENAI_API_KEY\")\n);\n\nAudioTranscriptionOptions options = new()\n{\n    ResponseFormat = AudioTranscriptionFormat.Verbose,\n    TimestampGranularities = AudioTimestampGranularities.Segment,\n};\n\nAudioTranscription transcription = client.TranscribeAudio(audioFilePath, options);\n\nConsole.WriteLine($\"{transcription.Text}\");\n"
+                "python": "from openai import OpenAI\nclient = OpenAI()\n\naudio_file = open(\"speech.mp3\", \"rb\")\ntranscript = client.audio.transcriptions.create(\n  file=audio_file,\n  model=\"whisper-1\",\n  response_format=\"verbose_json\",\n  timestamp_granularities=[\"segment\"]\n)\n\nprint(transcript.segments)\n",
+                "javascript": "import fs from \"fs\";\nimport OpenAI from \"openai\";\n\nconst openai = new OpenAI();\n\nasync function main() {\n  const transcription = await openai.audio.transcriptions.create({\n    file: fs.createReadStream(\"audio.mp3\"),\n    model: \"whisper-1\",\n    response_format: \"verbose_json\",\n    timestamp_granularities: [\"segment\"]\n  });\n\n  console.log(transcription.segments);\n}\nmain();\n",
+                "csharp": "using System;\n\nusing OpenAI.Audio;\n\nstring audioFilePath = \"audio.mp3\";\n\nAudioClient client = new(\n    model: \"whisper-1\",\n    apiKey: Environment.GetEnvironmentVariable(\"OPENAI_API_KEY\")\n);\n\nAudioTranscriptionOptions options = new()\n{\n    ResponseFormat = AudioTranscriptionFormat.Verbose,\n    TimestampGranularities = AudioTimestampGranularities.Segment,\n};\n\nAudioTranscription transcription = client.TranscribeAudio(audioFilePath, options);\n\nforeach (TranscribedSegment segment in transcription.Segments)\n{\n    Console.WriteLine($\"{segment.StartTime} - {segment.EndTime}: {segment.Text}\");\n}\n"
               },
               "response": "{\n  \"task\": \"transcribe\",\n  \"language\": \"english\",\n  \"duration\": 3.32,\n  \"text\": \"The beach was a popular spot on a hot summer day.\",\n  \"segments\": [\n    {\n      \"id\": 0,\n      \"seek\": 0,\n      \"start\": 0.0,\n      \"end\": 3.319999933242798,\n      \"text\": \" The beach was a popular spot on a hot summer day.\",\n      \"tokens\": [\n        50364, 440, 7534, 390, 257, 3743, 4008, 322, 257, 2368, 4266, 786, 13, 50530\n      ],\n      \"temperature\": 0.0,\n      \"avg_logprob\": -0.2860786020755768,\n      \"compression_ratio\": 1.2363636493682861,\n      \"no_speech_prob\": 0.00985979475080967\n    }\n  ],\n  \"usage\": {\n    \"type\": \"duration\",\n    \"seconds\": 4\n  }\n}\n"
             }
@@ -852,7 +852,7 @@
               "curl": "curl https://api.openai.com/v1/audio/translations \\\n  -H \"Authorization: Bearer $OPENAI_API_KEY\" \\\n  -H \"Content-Type: multipart/form-data\" \\\n  -F file=\"@/path/to/file/german.m4a\" \\\n  -F model=\"whisper-1\"\n",
               "python": "from openai import OpenAI\nclient = OpenAI()\n\naudio_file = open(\"speech.mp3\", \"rb\")\ntranscript = client.audio.translations.create(\n  model=\"whisper-1\",\n  file=audio_file\n)\n",
               "javascript": "import fs from \"fs\";\nimport OpenAI from \"openai\";\n\nconst openai = new OpenAI();\n\nasync function main() {\n    const translation = await openai.audio.translations.create({\n        file: fs.createReadStream(\"speech.mp3\"),\n        model: \"whisper-1\",\n    });\n\n    console.log(translation.text);\n}\nmain();\n",
-              "csharp": "using System;\n\nusing OpenAI.Audio;\n\nstring audioFilePath = \"audio.mp3\";\n\nAudioClient client = new(\n    model: \"whisper-1\",\n    apiKey: Environment.GetEnvironmentVariable(\"OPENAI_API_KEY\")\n);\n\nAudioTranscription transcription = client.TranscribeAudio(audioFilePath);\n\nConsole.WriteLine($\"{transcription.Text}\");\n"
+              "csharp": "using System;\n\nusing OpenAI.Audio;\n\nstring audioFilePath = \"audio.mp3\";\n\nAudioClient client = new(\n    model: \"whisper-1\",\n    apiKey: Environment.GetEnvironmentVariable(\"OPENAI_API_KEY\")\n);\n\nAudioTranslationOptions options = new()\n{\n    Prompt = \"Translate the following speech into English.\",\n};\n\nAudioTranslation translation = client.TranslateAudio(audioFilePath, options);\n\nConsole.WriteLine(translation.Text);\n"
             },
             "response": "{\n  \"text\": \"Hello, my name is Wolfgang and I come from Germany. Where are you heading today?\"\n}\n"
           }
@@ -6122,7 +6122,7 @@
               "request": {
                 "curl": "curl -s -D >(grep -i x-request-id >&2) \\\n  -o >(jq -r '.data[0].b64_json' | base64 --decode > gift-basket.png) \\\n  -X POST \"https://api.openai.com/v1/images/edits\" \\\n  -H \"Authorization: Bearer $OPENAI_API_KEY\" \\\n  -F \"model=gpt-image-2.6-flare\" \\\n  -F \"image[]=@body-lotion.png\" \\\n  -F \"image[]=@bath-bomb.png\" \\\n  -F \"image[]=@incense-kit.png\" \\\n  -F \"image[]=@soap.png\" \\\n  -F 'prompt=Create a lovely gift basket with these four items in it'\n",
                 "python": "import base64\nfrom openai import OpenAI\nclient = OpenAI()\n\nprompt = \"\"\"\nGenerate a photorealistic image of a gift basket on a white background\nlabeled 'Relax & Unwind' with a ribbon and handwriting-like font,\ncontaining all the items in the reference pictures.\n\"\"\"\n\nresult = client.images.edit(\n    model=\"gpt-image-2.6-flare\",\n    image=[\n        open(\"body-lotion.png\", \"rb\"),\n        open(\"bath-bomb.png\", \"rb\"),\n        open(\"incense-kit.png\", \"rb\"),\n        open(\"soap.png\", \"rb\"),\n    ],\n    prompt=prompt\n)\n\nimage_base64 = result.data[0].b64_json\nimage_bytes = base64.b64decode(image_base64)\n\n# Save the image to a file\nwith open(\"gift-basket.png\", \"wb\") as f:\n    f.write(image_bytes)\n",
-                "javascript": "import fs from \"fs\";\nimport OpenAI, { toFile } from \"openai\";\n\nconst client = new OpenAI();\n\nconst imageFiles = [\n    \"bath-bomb.png\",\n    \"body-lotion.png\",\n    \"incense-kit.png\",\n    \"soap.png\",\n];\n\nconst images = await Promise.all(\n    imageFiles.map(async (file) =>\n        await toFile(fs.createReadStream(file), null, {\n            type: \"image/png\",\n        })\n    ),\n);\n\nconst rsp = await client.images.edit({\n    model: \"gpt-image-2.6-flare\",\n    image: images,\n    prompt: \"Create a lovely gift basket with these four items in it\",\n});\n\n// Save the image to a file\nconst image_base64 = rsp.data[0].b64_json;\nconst image_bytes = Buffer.from(image_base64, \"base64\");\nfs.writeFileSync(\"basket.png\", image_bytes);\n"
+                "javascript": "import fs from \"fs\";\nimport OpenAI, { toFile } from \"openai\";\n\nconst client = new OpenAI();\n\nconst imageFiles = [\n    \"bath-bomb.png\",\n    \"body-lotion.png\",\n    \"incense-kit.png\",\n    \"soap.png\",\n];\n\nconst images = await Promise.all(\n    imageFiles.map(async (file) =>\n        await toFile(fs.createReadStream(file), null, {\n            type: \"image/png\",\n        })\n    ),\n);\n\nconst rsp = await client.images.edit({\n    model: \"gpt-image-2.6-flare\",\n    image: images,\n    prompt: \"Create a lovely gift basket with these four items in it\",\n});\n\nconst imageBase64 = rsp.data?.[0]?.b64_json;\nif (!imageBase64) {\n    throw new Error(\"No image data was returned.\");\n}\n\nfs.writeFileSync(\"basket.png\", Buffer.from(imageBase64, \"base64\"));\n"
               }
             },
             {
@@ -6231,7 +6231,7 @@
               "request": {
                 "curl": "curl https://api.openai.com/v1/images/generations \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer $OPENAI_API_KEY\" \\\n  -d '{\n    \"model\": \"gpt-image-2.6-flare\",\n    \"prompt\": \"A cute baby sea otter\",\n    \"n\": 1,\n    \"size\": \"1024x1024\"\n  }'\n",
                 "python": "import base64\nfrom openai import OpenAI\nclient = OpenAI()\n\nimg = client.images.generate(\n    model=\"gpt-image-2.6-flare\",\n    prompt=\"A cute baby sea otter\",\n    n=1,\n    size=\"1024x1024\"\n)\n\nimage_bytes = base64.b64decode(img.data[0].b64_json)\nwith open(\"output.png\", \"wb\") as f:\n    f.write(image_bytes)\n",
-                "javascript": "import OpenAI from \"openai\";\nimport { writeFile } from \"fs/promises\";\n\nconst client = new OpenAI();\n\nconst img = await client.images.generate({\n  model: \"gpt-image-2.6-flare\",\n  prompt: \"A cute baby sea otter\",\n  n: 1,\n  size: \"1024x1024\"\n});\n\nconst imageBuffer = Buffer.from(img.data[0].b64_json, \"base64\");\nawait writeFile(\"output.png\", imageBuffer);\n"
+                "javascript": "import OpenAI from \"openai\";\nimport { writeFile } from \"fs/promises\";\n\nconst client = new OpenAI();\n\nconst img = await client.images.generate({\n  model: \"gpt-image-2.6-flare\",\n  prompt: \"A cute baby sea otter\",\n  n: 1,\n  size: \"1024x1024\"\n});\n\nconst imageBase64 = img.data?.[0]?.b64_json;\nif (!imageBase64) {\n  throw new Error(\"No image data was returned.\");\n}\n\nawait writeFile(\"output.png\", Buffer.from(imageBase64, \"base64\"));\n"
               },
               "response": "{\n  \"created\": 1713833628,\n  \"data\": [\n    {\n      \"b64_json\": \"...\"\n    }\n  ],\n  \"usage\": {\n    \"total_tokens\": 100,\n    \"input_tokens\": 50,\n    \"output_tokens\": 50,\n    \"input_tokens_details\": {\n      \"text_tokens\": 10,\n      \"image_tokens\": 40\n    }\n  }\n}\n"
             },
@@ -24164,19 +24164,13 @@
               "oneOf": [
                 {
                   "default": "asc",
-                  "x-stainless-const": true,
                   "type": "string",
-                  "enum": [
-                    "asc"
-                  ]
+                  "const": "asc"
                 },
                 {
                   "default": "desc",
-                  "x-stainless-const": true,
                   "type": "string",
-                  "enum": [
-                    "desc"
-                  ]
+                  "const": "desc"
                 }
               ]
             }
@@ -24430,19 +24424,13 @@
               "oneOf": [
                 {
                   "default": "asc",
-                  "x-stainless-const": true,
                   "type": "string",
-                  "enum": [
-                    "asc"
-                  ]
+                  "const": "asc"
                 },
                 {
                   "default": "desc",
-                  "x-stainless-const": true,
                   "type": "string",
-                  "enum": [
-                    "desc"
-                  ]
+                  "const": "desc"
                 }
               ]
             }
@@ -56800,10 +56788,7 @@
           "type": {
             "type": "string",
             "description": "The type of the message input. Always set to `message`.\n",
-            "enum": [
-              "message"
-            ],
-            "x-stainless-const": true
+            "const": "message"
           },
           "role": {
             "type": "string",
@@ -90898,8 +90883,10 @@
                   {
                     "type": "string",
                     "enum": [
+                      "aabha",
                       "alloy",
                       "ash",
+                      "bailin",
                       "ballad",
                       "beacon",
                       "bossa",
@@ -90918,24 +90905,30 @@
                       "harema",
                       "hornero",
                       "juni",
+                      "lino",
                       "luciernaga",
                       "marin",
                       "meridian",
                       "nira",
                       "noeul",
                       "nuri",
+                      "orkun",
                       "pearl",
                       "quartz",
                       "ripple",
                       "sage",
+                      "sandeul",
+                      "senda",
                       "shida",
                       "shimmer",
                       "sillage",
                       "stone",
+                      "tanyang",
                       "tempo",
                       "verse",
                       "vesper",
-                      "willow"
+                      "willow",
+                      "yaz"
                     ]
                   }
                 ]
@@ -93674,11 +93667,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "aws"
-            ],
-            "default": "aws",
-            "x-stainless-const": true
+            "const": "aws",
+            "default": "aws"
           },
           "account_id": {
             "type": "string"
@@ -93710,11 +93700,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "azure"
-            ],
-            "default": "azure",
-            "x-stainless-const": true
+            "const": "azure",
+            "default": "azure"
           },
           "tenant_id": {
             "type": "string"
@@ -93750,11 +93737,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "gcp"
-            ],
-            "default": "gcp",
-            "x-stainless-const": true
+            "const": "gcp",
+            "default": "gcp"
           },
           "bucket": {
             "type": "string"
@@ -93790,11 +93774,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "oci"
-            ],
-            "default": "oci",
-            "x-stainless-const": true
+            "const": "oci",
+            "default": "oci"
           },
           "tenancy_ocid": {
             "type": "string"
@@ -93912,11 +93893,8 @@
           },
           "object": {
             "type": "string",
-            "enum": [
-              "organization.costs.result"
-            ],
-            "default": "organization.costs.result",
-            "x-stainless-const": true
+            "const": "organization.costs.result",
+            "default": "organization.costs.result"
           },
           "amount": {
             "$ref": "#/components/schemas/OrganizationCostAmountModel"
@@ -94038,11 +94016,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "bucket"
-            ],
-            "default": "bucket",
-            "x-stainless-const": true
+            "const": "bucket",
+            "default": "bucket"
           },
           "start_time": {
             "type": "integer"
@@ -94069,11 +94044,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "page"
-            ],
-            "default": "page",
-            "x-stainless-const": true
+            "const": "page",
+            "default": "page"
           },
           "data": {
             "items": {
@@ -94158,21 +94130,15 @@
           },
           "currency": {
             "type": "string",
-            "enum": [
-              "USD"
-            ],
+            "const": "USD",
             "description": "The currency for the threshold amount. Currently, only `USD` is supported.",
-            "default": "USD",
-            "x-stainless-const": true
+            "default": "USD"
           },
           "interval": {
             "type": "string",
-            "enum": [
-              "month"
-            ],
+            "const": "month",
             "description": "The time interval for evaluating spend against the threshold. Currently, only `month` is supported.",
-            "default": "month",
-            "x-stainless-const": true
+            "default": "month"
           },
           "enforcement": {
             "$ref": "#/components/schemas/ApiKeySpendLimitEnforcementBody",
@@ -94227,21 +94193,15 @@
           },
           "currency": {
             "type": "string",
-            "enum": [
-              "USD"
-            ],
+            "const": "USD",
             "description": "The currency for the threshold amount. Currently, only `USD` is supported.",
-            "default": "USD",
-            "x-stainless-const": true
+            "default": "USD"
           },
           "interval": {
             "type": "string",
-            "enum": [
-              "month"
-            ],
+            "const": "month",
             "description": "The time interval for evaluating spend against the threshold. Currently, only `month` is supported.",
-            "default": "month",
-            "x-stainless-const": true
+            "default": "month"
           }
         },
         "type": "object",
@@ -94308,21 +94268,15 @@
           },
           "currency": {
             "type": "string",
-            "enum": [
-              "USD"
-            ],
+            "const": "USD",
             "description": "The currency for the threshold amount. Currently, only `USD` is supported.",
-            "default": "USD",
-            "x-stainless-const": true
+            "default": "USD"
           },
           "interval": {
             "type": "string",
-            "enum": [
-              "month"
-            ],
+            "const": "month",
             "description": "The time interval for evaluating spend against the threshold. Currently, only `month` is supported.",
-            "default": "month",
-            "x-stainless-const": true
+            "default": "month"
           }
         },
         "type": "object",
@@ -94948,10 +94902,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "message"
-            ],
-            "x-stainless-const": true
+            "const": "message"
           },
           "role": {
             "type": "string",
@@ -97676,11 +97627,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "organization.text_watermarking"
-            ],
-            "default": "organization.text_watermarking",
-            "x-stainless-const": true
+            "const": "organization.text_watermarking",
+            "default": "organization.text_watermarking"
           },
           "enabled_model_ids": {
             "items": {
@@ -97721,11 +97669,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "project.text_watermarking"
-            ],
-            "default": "project.text_watermarking",
-            "x-stainless-const": true
+            "const": "project.text_watermarking",
+            "default": "project.text_watermarking"
           },
           "source": {
             "$ref": "#/components/schemas/ProjectTextWatermarkingSource"
@@ -97801,11 +97746,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "organization"
-            ],
-            "default": "organization",
-            "x-stainless-const": true
+            "const": "organization",
+            "default": "organization"
           },
           "id": {
             "type": "string",
@@ -97904,21 +97846,15 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "organization.service_tier_settings"
-            ],
-            "default": "organization.service_tier_settings",
-            "x-stainless-const": true
+            "const": "organization.service_tier_settings",
+            "default": "organization.service_tier_settings"
           },
           "enabled_tiers": {
             "oneOf": [
               {
                 "type": "string",
-                "enum": [
-                  "all"
-                ],
-                "default": "all",
-                "x-stainless-const": true
+                "const": "all",
+                "default": "all"
               },
               {
                 "items": {
@@ -97942,11 +97878,8 @@
             "oneOf": [
               {
                 "type": "string",
-                "enum": [
-                  "all"
-                ],
-                "default": "all",
-                "x-stainless-const": true
+                "const": "all",
+                "default": "all"
               },
               {
                 "items": {
@@ -97994,11 +97927,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "organization.api_key_settings"
-            ],
-            "default": "organization.api_key_settings",
-            "x-stainless-const": true
+            "const": "organization.api_key_settings",
+            "default": "organization.api_key_settings"
           },
           "creation": {
             "anyOf": [
@@ -98070,11 +98000,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "discovery"
-            ],
-            "default": "discovery",
-            "x-stainless-const": true
+            "const": "discovery",
+            "default": "discovery"
           },
           "discovery_url": {
             "anyOf": [
@@ -98097,11 +98024,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "uploaded_jwks"
-            ],
-            "default": "uploaded_jwks",
-            "x-stainless-const": true
+            "const": "uploaded_jwks",
+            "default": "uploaded_jwks"
           },
           "jwks": {
             "additionalProperties": {},
@@ -98134,22 +98058,16 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "organization.workload_identity_provider"
-            ],
-            "default": "organization.workload_identity_provider",
-            "x-stainless-const": true
+            "const": "organization.workload_identity_provider",
+            "default": "organization.workload_identity_provider"
           },
           "id": {
             "type": "string"
           },
           "type": {
             "type": "string",
-            "enum": [
-              "oidc"
-            ],
-            "default": "oidc",
-            "x-stainless-const": true
+            "const": "oidc",
+            "default": "oidc"
           },
           "name": {
             "type": "string"
@@ -98216,11 +98134,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "list"
-            ],
-            "default": "list",
-            "x-stainless-const": true
+            "const": "list",
+            "default": "list"
           },
           "data": {
             "items": {
@@ -98265,11 +98180,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "discovery"
-            ],
-            "default": "discovery",
-            "x-stainless-const": true
+            "const": "discovery",
+            "default": "discovery"
           },
           "discovery_url": {
             "anyOf": [
@@ -98292,11 +98204,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "uploaded_jwks"
-            ],
-            "default": "uploaded_jwks",
-            "x-stainless-const": true
+            "const": "uploaded_jwks",
+            "default": "uploaded_jwks"
           },
           "jwks": {
             "additionalProperties": {},
@@ -98337,11 +98246,8 @@
           },
           "type": {
             "type": "string",
-            "enum": [
-              "oidc"
-            ],
-            "default": "oidc",
-            "x-stainless-const": true
+            "const": "oidc",
+            "default": "oidc"
           },
           "issuer": {
             "type": "string",
@@ -98435,11 +98341,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "organization.workload_identity_provider.deleted"
-            ],
-            "default": "organization.workload_identity_provider.deleted",
-            "x-stainless-const": true
+            "const": "organization.workload_identity_provider.deleted",
+            "default": "organization.workload_identity_provider.deleted"
           },
           "id": {
             "type": "string"
@@ -98459,11 +98362,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "service_account_default"
-            ],
-            "default": "service_account_default",
-            "x-stainless-const": true
+            "const": "service_account_default",
+            "default": "service_account_default"
           }
         },
         "type": "object",
@@ -98475,11 +98375,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "restricted"
-            ],
-            "default": "restricted",
-            "x-stainless-const": true
+            "const": "restricted",
+            "default": "restricted"
           },
           "scopes": {
             "items": {
@@ -98498,11 +98395,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "organization.workload_identity_federation_rule"
-            ],
-            "default": "organization.workload_identity_federation_rule",
-            "x-stainless-const": true
+            "const": "organization.workload_identity_federation_rule",
+            "default": "organization.workload_identity_federation_rule"
           },
           "id": {
             "type": "string"
@@ -98600,11 +98494,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "list"
-            ],
-            "default": "list",
-            "x-stainless-const": true
+            "const": "list",
+            "default": "list"
           },
           "data": {
             "items": {
@@ -98649,11 +98540,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "service_account_default"
-            ],
-            "default": "service_account_default",
-            "x-stainless-const": true
+            "const": "service_account_default",
+            "default": "service_account_default"
           }
         },
         "type": "object",
@@ -98665,11 +98553,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "restricted"
-            ],
-            "default": "restricted",
-            "x-stainless-const": true
+            "const": "restricted",
+            "default": "restricted"
           },
           "scopes": {
             "items": {
@@ -98813,11 +98698,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "organization.workload_identity_federation_rule.deleted"
-            ],
-            "default": "organization.workload_identity_federation_rule.deleted",
-            "x-stainless-const": true
+            "const": "organization.workload_identity_federation_rule.deleted",
+            "default": "organization.workload_identity_federation_rule.deleted"
           },
           "id": {
             "type": "string"
@@ -98875,11 +98757,8 @@
           },
           "object": {
             "type": "string",
-            "enum": [
-              "organization.usage.decisions.result"
-            ],
-            "default": "organization.usage.decisions.result",
-            "x-stainless-const": true
+            "const": "organization.usage.decisions.result",
+            "default": "organization.usage.decisions.result"
           },
           "input_tokens": {
             "type": "integer",
@@ -99127,11 +99006,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "bucket"
-            ],
-            "default": "bucket",
-            "x-stainless-const": true
+            "const": "bucket",
+            "default": "bucket"
           },
           "start_time": {
             "type": "integer"
@@ -99158,11 +99034,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "page"
-            ],
-            "default": "page",
-            "x-stainless-const": true
+            "const": "page",
+            "default": "page"
           },
           "has_more": {
             "type": "boolean"
@@ -99271,11 +99144,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "custom_endpoint"
-            ],
-            "default": "custom_endpoint",
-            "x-stainless-const": true
+            "const": "custom_endpoint",
+            "default": "custom_endpoint"
           },
           "endpoint_url": {
             "type": "string"
@@ -99304,11 +99174,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "organization.external_storage"
-            ],
-            "default": "organization.external_storage",
-            "x-stainless-const": true
+            "const": "organization.external_storage",
+            "default": "organization.external_storage"
           },
           "id": {
             "type": "string"
@@ -99364,11 +99231,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "list"
-            ],
-            "default": "list",
-            "x-stainless-const": true
+            "const": "list",
+            "default": "list"
           },
           "data": {
             "items": {
@@ -99413,11 +99277,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "aws"
-            ],
-            "default": "aws",
-            "x-stainless-const": true
+            "const": "aws",
+            "default": "aws"
           },
           "bucket": {
             "type": "string"
@@ -99437,11 +99298,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "azure"
-            ],
-            "default": "azure",
-            "x-stainless-const": true
+            "const": "azure",
+            "default": "azure"
           },
           "tenant_id": {
             "type": "string"
@@ -99473,11 +99331,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "gcp"
-            ],
-            "default": "gcp",
-            "x-stainless-const": true
+            "const": "gcp",
+            "default": "gcp"
           },
           "bucket": {
             "type": "string"
@@ -99505,11 +99360,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "oci"
-            ],
-            "default": "oci",
-            "x-stainless-const": true
+            "const": "oci",
+            "default": "oci"
           },
           "tenancy_ocid": {
             "type": "string"
@@ -99533,11 +99385,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "custom_endpoint"
-            ],
-            "default": "custom_endpoint",
-            "x-stainless-const": true
+            "const": "custom_endpoint",
+            "default": "custom_endpoint"
           },
           "endpoint_url": {
             "type": "string",
@@ -99594,11 +99443,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "custom_endpoint"
-            ],
-            "default": "custom_endpoint",
-            "x-stainless-const": true
+            "const": "custom_endpoint",
+            "default": "custom_endpoint"
           },
           "endpoint_url": {
             "type": "string"
@@ -99624,11 +99470,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "organization.external_storage"
-            ],
-            "default": "organization.external_storage",
-            "x-stainless-const": true
+            "const": "organization.external_storage",
+            "default": "organization.external_storage"
           },
           "id": {
             "type": "string"
@@ -99684,11 +99527,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "organization.external_storage.deleted"
-            ],
-            "default": "organization.external_storage.deleted",
-            "x-stainless-const": true
+            "const": "organization.external_storage.deleted",
+            "default": "organization.external_storage.deleted"
           },
           "id": {
             "type": "string"
@@ -99761,11 +99601,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "email"
-            ],
-            "default": "email",
-            "x-stainless-const": true
+            "const": "email",
+            "default": "email"
           },
           "recipients": {
             "items": {
@@ -99794,12 +99631,9 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "organization.spend_limit"
-            ],
+            "const": "organization.spend_limit",
             "description": "The object type, which is always `organization.spend_limit`.",
-            "default": "organization.spend_limit",
-            "x-stainless-const": true
+            "default": "organization.spend_limit"
           },
           "threshold_amount": {
             "type": "integer",
@@ -99837,11 +99671,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "email"
-            ],
-            "default": "email",
-            "x-stainless-const": true
+            "const": "email",
+            "default": "email"
           },
           "recipients": {
             "items": {
@@ -99913,12 +99744,9 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "organization.spend_limit.deleted"
-            ],
+            "const": "organization.spend_limit.deleted",
             "description": "The object type, which is always `organization.spend_limit.deleted`.",
-            "default": "organization.spend_limit.deleted",
-            "x-stainless-const": true
+            "default": "organization.spend_limit.deleted"
           },
           "deleted": {
             "type": "boolean",
@@ -99936,12 +99764,9 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "project.spend_limit"
-            ],
+            "const": "project.spend_limit",
             "description": "The object type, which is always `project.spend_limit`.",
-            "default": "project.spend_limit",
-            "x-stainless-const": true
+            "default": "project.spend_limit"
           },
           "threshold_amount": {
             "type": "integer",
@@ -100020,12 +99845,9 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "project.spend_limit.deleted"
-            ],
+            "const": "project.spend_limit.deleted",
             "description": "The object type, which is always `project.spend_limit.deleted`.",
-            "default": "project.spend_limit.deleted",
-            "x-stainless-const": true
+            "default": "project.spend_limit.deleted"
           },
           "deleted": {
             "type": "boolean",
@@ -100043,11 +99865,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "organization.api_key_expiry_policy"
-            ],
-            "default": "organization.api_key_expiry_policy",
-            "x-stainless-const": true
+            "const": "organization.api_key_expiry_policy",
+            "default": "organization.api_key_expiry_policy"
           },
           "max_expiry_seconds": {
             "anyOf": [
@@ -100097,11 +99916,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "project.api_key_expiry_policy"
-            ],
-            "default": "project.api_key_expiry_policy",
-            "x-stainless-const": true
+            "const": "project.api_key_expiry_policy",
+            "default": "project.api_key_expiry_policy"
           },
           "max_expiry_seconds": {
             "anyOf": [
@@ -100146,11 +99962,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "project.service_tier_settings"
-            ],
-            "default": "project.service_tier_settings",
-            "x-stainless-const": true
+            "const": "project.service_tier_settings",
+            "default": "project.service_tier_settings"
           },
           "default": {
             "$ref": "#/components/schemas/ProjectDefaultServiceTier",
@@ -100160,11 +99973,8 @@
             "oneOf": [
               {
                 "type": "string",
-                "enum": [
-                  "all"
-                ],
-                "default": "all",
-                "x-stainless-const": true
+                "const": "all",
+                "default": "all"
               },
               {
                 "items": {
@@ -100205,11 +100015,8 @@
             "oneOf": [
               {
                 "type": "string",
-                "enum": [
-                  "all"
-                ],
-                "default": "all",
-                "x-stainless-const": true
+                "const": "all",
+                "default": "all"
               },
               {
                 "items": {
@@ -100282,12 +100089,9 @@
           },
           "object": {
             "type": "string",
-            "enum": [
-              "organization.project.service_account.api_key"
-            ],
+            "const": "organization.project.service_account.api_key",
             "description": "The object type, which is always `organization.project.service_account.api_key`",
-            "default": "organization.project.service_account.api_key",
-            "x-stainless-const": true
+            "default": "organization.project.service_account.api_key"
           },
           "value": {
             "type": "string",
@@ -100410,11 +100214,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "error_rate"
-            ],
-            "default": "error_rate",
-            "x-stainless-const": true
+            "const": "error_rate",
+            "default": "error_rate"
           },
           "value": {
             "type": "number"
@@ -100444,11 +100245,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "prompt_cache_hit_rate"
-            ],
-            "default": "prompt_cache_hit_rate",
-            "x-stainless-const": true
+            "const": "prompt_cache_hit_rate",
+            "default": "prompt_cache_hit_rate"
           },
           "value": {
             "type": "number"
@@ -100483,11 +100281,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "rate_limit_utilization"
-            ],
-            "default": "rate_limit_utilization",
-            "x-stainless-const": true
+            "const": "rate_limit_utilization",
+            "default": "rate_limit_utilization"
           },
           "value": {
             "type": "number",
@@ -100528,11 +100323,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "service_tier_fallback_rate"
-            ],
-            "default": "service_tier_fallback_rate",
-            "x-stainless-const": true
+            "const": "service_tier_fallback_rate",
+            "default": "service_tier_fallback_rate"
           },
           "value": {
             "type": "number",
@@ -100653,11 +100445,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "error_rate"
-            ],
-            "default": "error_rate",
-            "x-stainless-const": true
+            "const": "error_rate",
+            "default": "error_rate"
           },
           "threshold": {
             "type": "number"
@@ -100695,11 +100484,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "prompt_cache_hit_rate"
-            ],
-            "default": "prompt_cache_hit_rate",
-            "x-stainless-const": true
+            "const": "prompt_cache_hit_rate",
+            "default": "prompt_cache_hit_rate"
           },
           "threshold": {
             "type": "number"
@@ -100722,11 +100508,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "rate_limit_utilization"
-            ],
-            "default": "rate_limit_utilization",
-            "x-stainless-const": true
+            "const": "rate_limit_utilization",
+            "default": "rate_limit_utilization"
           },
           "threshold": {
             "type": "number"
@@ -100756,11 +100539,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "service_tier_fallback_rate"
-            ],
-            "default": "service_tier_fallback_rate",
-            "x-stainless-const": true
+            "const": "service_tier_fallback_rate",
+            "default": "service_tier_fallback_rate"
           },
           "threshold": {
             "type": "number"
@@ -100879,11 +100659,8 @@
           },
           "object": {
             "type": "string",
-            "enum": [
-              "health.alert_rule"
-            ],
-            "default": "health.alert_rule",
-            "x-stainless-const": true
+            "const": "health.alert_rule",
+            "default": "health.alert_rule"
           },
           "organization_id": {
             "type": "string"
@@ -100948,11 +100725,8 @@
         "properties": {
           "object": {
             "type": "string",
-            "enum": [
-              "page"
-            ],
-            "default": "page",
-            "x-stainless-const": true
+            "const": "page",
+            "default": "page"
           },
           "data": {
             "items": {
@@ -100986,11 +100760,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "error_rate"
-            ],
-            "default": "error_rate",
-            "x-stainless-const": true
+            "const": "error_rate",
+            "default": "error_rate"
           },
           "threshold": {
             "type": "number",
@@ -101035,11 +100806,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "prompt_cache_hit_rate"
-            ],
-            "default": "prompt_cache_hit_rate",
-            "x-stainless-const": true
+            "const": "prompt_cache_hit_rate",
+            "default": "prompt_cache_hit_rate"
           },
           "threshold": {
             "type": "number",
@@ -101057,11 +100825,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "rate_limit_utilization"
-            ],
-            "default": "rate_limit_utilization",
-            "x-stainless-const": true
+            "const": "rate_limit_utilization",
+            "default": "rate_limit_utilization"
           },
           "metric": {
             "$ref": "#/components/schemas/RateLimitMetric1"
@@ -101101,11 +100866,8 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "service_tier_fallback_rate"
-            ],
-            "default": "service_tier_fallback_rate",
-            "x-stainless-const": true
+            "const": "service_tier_fallback_rate",
+            "default": "service_tier_fallback_rate"
           },
           "threshold": {
             "type": "number",
@@ -101397,11 +101159,8 @@
           },
           "object": {
             "type": "string",
-            "enum": [
-              "health.alert_rule.deleted"
-            ],
-            "default": "health.alert_rule.deleted",
-            "x-stainless-const": true
+            "const": "health.alert_rule.deleted",
+            "default": "health.alert_rule.deleted"
           },
           "deleted": {
             "type": "boolean"
@@ -109067,7 +108826,7 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 64,
-            "description": "The ID of the skill created through `/v1/skills`."
+            "description": "A project skill ID from `/v1/skills`. Beta agent environments also accept OpenAI skills by ID, such as `openai/diagnose-ci-jobs`."
           },
           "version": {
             "type": [
@@ -109084,7 +108843,7 @@
           "skill_id"
         ],
         "additionalProperties": false,
-        "description": "References a skill uploaded through the Skills API."
+        "description": "References a skill by ID."
       },
       "InlineCapabilitySourceParamBase64": {
         "type": "object",
@@ -110376,7 +110135,7 @@
           "description"
         ],
         "additionalProperties": false,
-        "description": "A skill installed from the Skills API."
+        "description": "A skill installed by reference."
       },
       "HostedSkillResourceInline": {
         "type": "object",
@@ -114209,6 +113968,200 @@
         "additionalProperties": false,
         "description": "A page of Agents API resources, with IDs for retrieving additional pages."
       },
+      "AgentEnvironmentResourceNone": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "none",
+            "default": "none",
+            "description": "The type of the object. Always `none`."
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false,
+        "description": "Sessions run without a sandbox."
+      },
+      "AgentEnvironmentSkillResourceSkillReference": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "skill_reference",
+            "default": "skill_reference",
+            "description": "The type of the object. Always `skill_reference`."
+          },
+          "skill_id": {
+            "type": "string",
+            "minLength": 0,
+            "description": "The referenced skill ID."
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "description": "A version number, `latest`, or null to use the default version."
+          }
+        },
+        "required": [
+          "type",
+          "skill_id",
+          "version"
+        ],
+        "additionalProperties": false,
+        "description": "A project skill or a skill published by OpenAI."
+      },
+      "AgentEnvironmentSkillResource": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/AgentEnvironmentSkillResourceSkillReference"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "skill_reference": "#/components/schemas/AgentEnvironmentSkillResourceSkillReference"
+          }
+        },
+        "x-oai-discriminator-values": [
+          "skill_reference"
+        ],
+        "description": "A skill resolved when the session starts."
+      },
+      "SetupCommandResource": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 65536,
+            "description": "The shell command to execute."
+          },
+          "cwd": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "maxLength": 4096,
+            "description": "The working directory, or null to use the default of `/workspace`."
+          }
+        },
+        "required": [
+          "command",
+          "cwd"
+        ],
+        "additionalProperties": false,
+        "description": "A setup command published by OpenAI."
+      },
+      "AgentEnvironmentResourceOpenaiHosted": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "openai_hosted",
+            "default": "openai_hosted",
+            "description": "The type of the object. Always `openai_hosted`."
+          },
+          "container_size": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ContainerSizeResource"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The CPU and memory tier, or null to use the project default."
+          },
+          "packages": {
+            "$ref": "#/components/schemas/EnvironmentPackagesResource",
+            "description": "Packages installed before setup commands run."
+          },
+          "network": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NetworkPolicyResource"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Network access after setup, or null to use the session default."
+          },
+          "desktop": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DesktopResource"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Desktop provisioning, when configured."
+          },
+          "skills": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/AgentEnvironmentSkillResource"
+            },
+            "minItems": 0,
+            "maxItems": 200,
+            "description": "Skill references in order, or null if any skill uses a private inline archive."
+          },
+          "setup_commands": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/SetupCommandResource"
+            },
+            "minItems": 0,
+            "maxItems": 16,
+            "description": "All setup commands for an agent published by OpenAI, or null for a project agent."
+          }
+        },
+        "required": [
+          "type",
+          "container_size",
+          "packages",
+          "network",
+          "desktop",
+          "setup_commands"
+        ],
+        "additionalProperties": false,
+        "description": "Sessions start in a fresh OpenAI-hosted sandbox."
+      },
+      "AgentEnvironmentResource": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/AgentEnvironmentResourceNone"
+          },
+          {
+            "$ref": "#/components/schemas/AgentEnvironmentResourceOpenaiHosted"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "none": "#/components/schemas/AgentEnvironmentResourceNone",
+            "openai_hosted": "#/components/schemas/AgentEnvironmentResourceOpenaiHosted"
+          }
+        },
+        "x-oai-discriminator-values": [
+          "none",
+          "openai_hosted"
+        ],
+        "description": "The agent's default environment, without private setup commands, variables or file contents."
+      },
       "PersistedAgentToolResourceFunction": {
         "type": "object",
         "properties": {
@@ -114731,6 +114684,17 @@
             "minProperties": 0,
             "description": "Custom string key-value pairs attached to the agent."
           },
+          "default_environment": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AgentEnvironmentResource"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The agent's default environment, or null if no default is saved."
+          },
           "model": {
             "type": "string",
             "minLength": 0,
@@ -114794,7 +114758,7 @@
           "multi_agent"
         ],
         "additionalProperties": false,
-        "description": "A reusable agent scoped to the caller's project."
+        "description": "A reusable agent saved in your project or published by OpenAI."
       },
       "AgentListResource": {
         "type": "object",
@@ -114844,6 +114808,185 @@
         ],
         "additionalProperties": false,
         "description": "A page of Agents API resources, with IDs for retrieving additional pages."
+      },
+      "AgentEnvironmentParamNone": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "none",
+            "default": "none",
+            "description": "The type of the object. Always `none`."
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false,
+        "description": "Run without a sandbox."
+      },
+      "AgentEnvironmentParamOpenaiHosted": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "openai_hosted",
+            "default": "openai_hosted",
+            "description": "The type of the object. Always `openai_hosted`."
+          },
+          "packages": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EnvironmentPackagesParam"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Packages to install in the environment. Defaults to empty package lists."
+          },
+          "setup_commands": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/SetupCommandParam"
+            },
+            "minItems": 0,
+            "maxItems": 16,
+            "description": "Ordered, confidential setup commands. Command bodies are never returned."
+          },
+          "network": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NetworkPolicyParam"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Network access policy for the environment. If omitted, the API version determines whether network access is enabled or disabled."
+          },
+          "desktop": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DesktopParam"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Desktop provisioning. Omission or null inherits the template setting, or defaults to disabled."
+          },
+          "env": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1048576
+            },
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "minProperties": 0,
+            "maxProperties": 1024,
+            "description": "Environment variables made available to the agent."
+          },
+          "capability_directories": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 1048576
+            },
+            "minItems": 0,
+            "maxItems": 16384,
+            "description": "Directories that contain capabilities exposed to the agent. Defaults to an empty list."
+          },
+          "skills": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/HostedSkillParam"
+            },
+            "minItems": 0,
+            "maxItems": 200,
+            "description": "Skills referenced by ID or provided as inline ZIP archives. Defaults to an empty list."
+          },
+          "plugins": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/HostedPluginParam"
+            },
+            "minItems": 0,
+            "maxItems": 32,
+            "description": "Plugins provided as inline ZIP archives. Defaults to an empty list."
+          },
+          "files": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/HostedEnvironmentFileParam"
+            },
+            "minItems": 0,
+            "maxItems": 50,
+            "description": "Files available before the agent starts. Defaults to an empty list."
+          },
+          "container_size": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ContainerSizeParam"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The container size. Omit or pass null to inherit the saved size or use the project default."
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "additionalProperties": false,
+        "description": "Provision a new OpenAI-hosted sandbox for each session."
+      },
+      "AgentEnvironmentParam": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/AgentEnvironmentParamNone"
+          },
+          {
+            "$ref": "#/components/schemas/AgentEnvironmentParamOpenaiHosted"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "none": "#/components/schemas/AgentEnvironmentParamNone",
+            "openai_hosted": "#/components/schemas/AgentEnvironmentParamOpenaiHosted"
+          }
+        },
+        "x-oai-discriminator-values": [
+          "none",
+          "openai_hosted"
+        ],
+        "description": "An agent's default execution environment or an override for a single session."
       },
       "ExperimentalConfigParam": {
         "type": "object",
@@ -115370,6 +115513,17 @@
       "CreateAgentParams": {
         "type": "object",
         "properties": {
+          "default_environment": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AgentEnvironmentParam"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The default environment for new sessions. Omit it to choose an environment at session creation."
+          },
           "experimental": {
             "$ref": "#/components/schemas/ExperimentalConfigParam",
             "default": {
@@ -115571,6 +115725,17 @@
               }
             ],
             "description": "Context compaction settings."
+          },
+          "default_environment": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AgentEnvironmentParam"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Change the default environment for future sessions. Omit to keep it or pass null to remove it. With the same environment type, omitted or null fields keep their saved values. Each supplied value replaces the whole field. Supplying `env` replaces even the variables hidden by GET. Changing the type replaces the whole environment."
           },
           "metadata": {
             "type": [
@@ -116693,6 +116858,160 @@
         "additionalProperties": false,
         "description": "Sets the session-wide limit without changing recorded spend."
       },
+      "BetaSessionAgentParam": {
+        "type": "object",
+        "properties": {
+          "experimental": {
+            "$ref": "#/components/schemas/ExperimentalConfigOverridesParam",
+            "default": {},
+            "description": "Experimental settings to merge by key. Omitted settings keep their current values."
+          },
+          "model": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1048576,
+            "description": "The model to use for the agent. The requested model name is preserved."
+          },
+          "reasoning": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReasoningParam"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Configuration for model reasoning. Omit to keep the current settings; pass `null` to reset to the model's default effort."
+          },
+          "text": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TextParam"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Configuration for text generated by the agent."
+          },
+          "service_tier": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ServiceTierParam"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The service tier used for model requests."
+          },
+          "instructions": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "maxLength": 1048576,
+            "description": "Additional instructions appended to the agent's default base instructions. Omit to leave unchanged."
+          },
+          "multi_agent": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MultiAgentConfigCurrentParam"
+              },
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/MultiAgentConfigResource"
+              }
+            ],
+            "description": "Configuration for creating and coordinating subagents."
+          },
+          "compaction": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CompactionParam"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Context compaction settings."
+          },
+          "tools": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/AgentToolConfigParam"
+            },
+            "minItems": 0,
+            "maxItems": 16384,
+            "description": "Tools available to the agent. Omit to inherit, or pass null to clear them. The resolved tool list must fit within 8 MiB (8,388,608 bytes) of compact UTF-8 JSON."
+          },
+          "default_environment": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AgentEnvironmentParam"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Settings for this session. Omit or pass null to use the agent's defaults. With the same environment type, omitted or null fields keep their saved values. Each supplied value replaces the whole field, including all packages or all environment variables. Changing the type replaces the whole environment."
+          },
+          "id": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 64,
+            "description": "The ID returned by GET. Include `object` and omit `agent_id` when using this form."
+          },
+          "object": {
+            "type": "string",
+            "const": "agent",
+            "description": "Always `agent` when passing an agent returned by GET."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 0,
+            "maxLength": 128,
+            "description": "Ignored when passing an agent returned by GET."
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 512
+            },
+            "propertyNames": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "minProperties": 0,
+            "maxProperties": 16,
+            "description": "Agent metadata is ignored. Pass session metadata at the top level."
+          },
+          "created_at": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Ignored when passing an agent returned by GET."
+          },
+          "updated_at": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Ignored when passing an agent returned by GET."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Inline settings, overrides for an agent ID, or an edited agent returned by GET. Changes apply only to the new session."
+      },
       "SessionFunctionParamFunctionCall": {
         "type": "object",
         "properties": {
@@ -117103,7 +117422,7 @@
         "properties": {
           "environment": {
             "$ref": "#/components/schemas/EnvironmentParam",
-            "description": "An inline execution environment or a reference to an environment template."
+            "description": "An execution environment or template for this session. Omit to use the agent's default environment. When overriding that default inline with the same type, omitted or null fields keep their saved values. Each supplied value replaces the whole field. Supply at most one of `environment` and `agent.default_environment`."
           },
           "events": {
             "type": [
@@ -117163,14 +117482,14 @@
             "description": "Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Omission or null defaults to an empty map."
           },
           "agent": {
-            "$ref": "#/components/schemas/SessionAgentConfigParam",
-            "description": "Agent configuration. With `agent_id`, supplied fields override the saved agent for this session. Without `agent_id`, `model` is required."
+            "$ref": "#/components/schemas/BetaSessionAgentParam",
+            "description": "Pass an inline agent with a model, overrides alongside `agent_id`, or an edited agent returned by GET. Changes apply only to this session."
           },
           "agent_id": {
             "type": "string",
             "minLength": 0,
             "maxLength": 64,
-            "description": "The ID of a saved reusable agent. Omit `agent` to use its configuration unchanged."
+            "description": "The ID of an agent saved in your project or published by OpenAI. Omit `agent` to use its settings unchanged."
           },
           "vault_ids": {
             "type": [
@@ -117222,9 +117541,6 @@
             "description": "Options for the event stream. Only allowed when `stream` is `true`."
           }
         },
-        "required": [
-          "environment"
-        ],
         "additionalProperties": false,
         "description": "Parameters for creating a Managed Agents session."
       },
@@ -125362,6 +125678,10 @@
           "response_id": {
             "description": "The ID of the Responses API response associated with a Responses delegation. Omitted for client delegations.",
             "type": "string"
+          },
+          "video_frame_count": {
+            "description": "Number of camera frames sent in session.delegation.video.delta events for this client delegation. Omitted when there are no frames.",
+            "type": "integer"
           }
         },
         "required": [
@@ -125426,6 +125746,91 @@
               "type": "delegation",
               "target": "client"
             }
+          }
+        }
+      },
+      "LiveDelegationVideoDelta": {
+        "description": "A chunk of a camera frame for client-owned work. Follows session.delegation.created. Concatenate the deltas for each frame in chunk order and decode as base64.",
+        "example": {
+          "type": "session.delegation.video.delta",
+          "event_id": "evt_video_001",
+          "delegation_id": "del_abc123",
+          "frame_index": 0,
+          "offset_ms": 3400,
+          "mime_type": "image/jpeg",
+          "chunk_index": 0,
+          "chunk_count": 1,
+          "delta": "/9j/2Q=="
+        },
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "description": "The unique ID of the Live server event.",
+            "type": "string"
+          },
+          "client_event_id": {
+            "description": "The event_id of the client command associated with this server event, when supplied.",
+            "type": "string"
+          },
+          "type": {
+            "default": "session.delegation.video.delta",
+            "x-stainless-const": true,
+            "type": "string",
+            "enum": [
+              "session.delegation.video.delta"
+            ]
+          },
+          "delegation_id": {
+            "description": "The client delegation ID.",
+            "type": "string"
+          },
+          "frame_index": {
+            "description": "Zero-based frame index in this delegation.",
+            "type": "integer"
+          },
+          "offset_ms": {
+            "description": "Frame time in milliseconds on the media timeline.",
+            "type": "integer"
+          },
+          "mime_type": {
+            "description": "Image media type, image/jpeg or image/png.",
+            "type": "string"
+          },
+          "chunk_index": {
+            "description": "Zero-based chunk index within this frame.",
+            "type": "integer"
+          },
+          "chunk_count": {
+            "description": "Total chunks in this frame.",
+            "type": "integer"
+          },
+          "delta": {
+            "description": "Chunk of the base64-encoded image.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "event_id",
+          "type",
+          "delegation_id",
+          "frame_index",
+          "offset_ms",
+          "mime_type",
+          "chunk_index",
+          "chunk_count",
+          "delta"
+        ],
+        "x-oaiMeta": {
+          "example": {
+            "type": "session.delegation.video.delta",
+            "event_id": "evt_video_001",
+            "delegation_id": "del_abc123",
+            "frame_index": 0,
+            "offset_ms": 3400,
+            "mime_type": "image/jpeg",
+            "chunk_index": 0,
+            "chunk_count": 1,
+            "delta": "/9j/2Q=="
           }
         }
       },
@@ -126974,6 +127379,9 @@
             "$ref": "#/components/schemas/LiveDelegationCreated"
           },
           {
+            "$ref": "#/components/schemas/LiveDelegationVideoDelta"
+          },
+          {
             "$ref": "#/components/schemas/LiveDecisionEvent"
           },
           {
@@ -127142,10 +127550,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "content_part_buffer_reference"
-            ],
-            "x-stainless-const": true
+            "const": "content_part_buffer_reference"
           },
           "buffer_id": {
             "type": "string",
@@ -127167,10 +127572,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "message"
-            ],
-            "x-stainless-const": true
+            "const": "message"
           },
           "role": {
             "type": "string",
@@ -127221,10 +127623,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "input_audio"
-            ],
-            "x-stainless-const": true
+            "const": "input_audio"
           },
           "format": {
             "$ref": "#/components/schemas/InputAudioFormat"
@@ -127243,10 +127642,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "content_part_buffer.create"
-            ],
-            "x-stainless-const": true
+            "const": "content_part_buffer.create"
           },
           "buffer_id": {
             "type": "string",
@@ -127279,10 +127675,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "content_part_buffer.append"
-            ],
-            "x-stainless-const": true
+            "const": "content_part_buffer.append"
           },
           "buffer_id": {
             "type": "string",
@@ -127318,10 +127711,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "content_part_buffer.delete"
-            ],
-            "x-stainless-const": true
+            "const": "content_part_buffer.delete"
           },
           "buffer_id": {
             "type": "string",
@@ -127465,10 +127855,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "content_part_buffer.created"
-            ],
-            "x-stainless-const": true
+            "const": "content_part_buffer.created"
           },
           "buffer_id": {
             "type": "string",
@@ -127502,10 +127889,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "content_part_buffer.appended"
-            ],
-            "x-stainless-const": true
+            "const": "content_part_buffer.appended"
           },
           "buffer_id": {
             "type": "string",
@@ -127535,10 +127919,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "content_part_buffer.deleted"
-            ],
-            "x-stainless-const": true
+            "const": "content_part_buffer.deleted"
           },
           "buffer_id": {
             "type": "string",
@@ -137572,10 +137953,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "message"
-            ],
-            "x-stainless-const": true
+            "const": "message"
           },
           "role": {
             "type": "string",
@@ -140414,10 +140792,7 @@
           "type": {
             "type": "string",
             "description": "The type of the message input. Always set to `message`.\n",
-            "enum": [
-              "message"
-            ],
-            "x-stainless-const": true
+            "const": "message"
           },
           "role": {
             "type": "string",
@@ -145743,10 +146118,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "message"
-            ],
-            "x-stainless-const": true
+            "const": "message"
           },
           "role": {
             "type": "string",
@@ -145808,10 +146180,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "content_part_buffer_reference"
-            ],
-            "x-stainless-const": true
+            "const": "content_part_buffer_reference"
           },
           "buffer_id": {
             "type": "string",
@@ -145860,10 +146229,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "content_part_buffer.deleted"
-            ],
-            "x-stainless-const": true
+            "const": "content_part_buffer.deleted"
           },
           "buffer_id": {
             "type": "string",
@@ -145888,10 +146254,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "content_part_buffer.appended"
-            ],
-            "x-stainless-const": true
+            "const": "content_part_buffer.appended"
           },
           "buffer_id": {
             "type": "string",
@@ -145921,10 +146284,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "content_part_buffer.created"
-            ],
-            "x-stainless-const": true
+            "const": "content_part_buffer.created"
           },
           "buffer_id": {
             "type": "string",
@@ -145958,10 +146318,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "input_audio"
-            ],
-            "x-stainless-const": true
+            "const": "input_audio"
           },
           "format": {
             "$ref": "#/components/schemas/BetaInputAudioFormat"
@@ -145980,10 +146337,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "content_part_buffer.delete"
-            ],
-            "x-stainless-const": true
+            "const": "content_part_buffer.delete"
           },
           "buffer_id": {
             "type": "string",
@@ -146012,10 +146366,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "content_part_buffer.append"
-            ],
-            "x-stainless-const": true
+            "const": "content_part_buffer.append"
           },
           "buffer_id": {
             "type": "string",
@@ -146051,10 +146402,7 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "content_part_buffer.create"
-            ],
-            "x-stainless-const": true
+            "const": "content_part_buffer.create"
           },
           "buffer_id": {
             "type": "string",
