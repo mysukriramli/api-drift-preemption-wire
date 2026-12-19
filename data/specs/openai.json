@@ -6046,6 +6046,13 @@
                     },
                     "output_format": "png"
                   }
+                },
+                "json_with_previous_request_id": {
+                  "summary": "Continue a stored edit by request ID",
+                  "value": {
+                    "previous_request_id": "req_example",
+                    "prompt": "Add a soft shadow."
+                  }
                 }
               }
             }
@@ -8345,7 +8352,7 @@
             "required": true,
             "schema": {
               "type": "integer",
-              "example": 1796256000
+              "example": 1797465600
             }
           },
           {
@@ -8355,7 +8362,7 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "example": 1796342400
+              "example": 1797552000
             }
           },
           {
@@ -8466,12 +8473,16 @@
                   "data": [
                     {
                       "object": "bucket",
-                      "start_time": 1796256000,
-                      "end_time": 1796342400,
+                      "start_time": 1797465600,
+                      "end_time": 1797552000,
                       "results": [
                         {
                           "object": "organization.costs.result",
                           "amount": {
+                            "value": 0.054,
+                            "currency": "usd"
+                          },
+                          "list_amount": {
                             "value": 0.06,
                             "currency": "usd"
                           },
@@ -8522,16 +8533,16 @@
             {
               "title": "Total costs",
               "request": {
-                "curl": "curl \"https://api.openai.com/v1/organization/costs?start_time=1796256000&end_time=1796342400\" \\\n-H \"Authorization: Bearer $OPENAI_ADMIN_KEY\" \\\n-H \"Content-Type: application/json\"\n"
+                "curl": "curl \"https://api.openai.com/v1/organization/costs?start_time=1797465600&end_time=1797552000\" \\\n-H \"Authorization: Bearer $OPENAI_ADMIN_KEY\" \\\n-H \"Content-Type: application/json\"\n"
               },
-              "response": "{\n    \"object\": \"page\",\n    \"data\": [\n        {\n            \"object\": \"bucket\",\n            \"start_time\": 1796256000,\n            \"end_time\": 1796342400,\n            \"results\": [\n                {\n                    \"object\": \"organization.costs.result\",\n                    \"amount\": {\n                        \"value\": 0.06,\n                        \"currency\": \"usd\"\n                    },\n                    \"line_item\": null,\n                    \"model\": null,\n                    \"token_type\": null,\n                    \"completion_window\": null,\n                    \"project_id\": null,\n                    \"api_key_id\": null,\n                    \"quantity\": null,\n                    \"quantity_unit\": null\n                }\n            ]\n        }\n    ],\n    \"has_more\": false,\n    \"next_page\": null\n}\n"
+              "response": "{\n    \"object\": \"page\",\n    \"data\": [\n        {\n            \"object\": \"bucket\",\n            \"start_time\": 1797465600,\n            \"end_time\": 1797552000,\n            \"results\": [\n                {\n                    \"object\": \"organization.costs.result\",\n                    \"amount\": {\n                        \"value\": 0.054,\n                        \"currency\": \"usd\"\n                    },\n                    \"list_amount\": {\n                        \"value\": 0.06,\n                        \"currency\": \"usd\"\n                    },\n                    \"line_item\": null,\n                    \"model\": null,\n                    \"token_type\": null,\n                    \"completion_window\": null,\n                    \"project_id\": null,\n                    \"api_key_id\": null,\n                    \"quantity\": null,\n                    \"quantity_unit\": null\n                }\n            ]\n        }\n    ],\n    \"has_more\": false,\n    \"next_page\": null\n}\n"
             },
             {
               "title": "Costs by line item and completion window",
               "request": {
-                "curl": "curl \"https://api.openai.com/v1/organization/costs?start_time=1796256000&end_time=1796342400&group_by=line_item&group_by=completion_window\" \\\n  -H \"Authorization: Bearer $OPENAI_ADMIN_KEY\" \\\n  -H \"Content-Type: application/json\"\n"
+                "curl": "curl \"https://api.openai.com/v1/organization/costs?start_time=1797465600&end_time=1797552000&group_by=line_item&group_by=completion_window\" \\\n  -H \"Authorization: Bearer $OPENAI_ADMIN_KEY\" \\\n  -H \"Content-Type: application/json\"\n"
               },
-              "response": "{\n    \"object\": \"page\",\n    \"data\": [\n        {\n            \"object\": \"bucket\",\n            \"start_time\": 1796256000,\n            \"end_time\": 1796342400,\n            \"results\": [\n                {\n                    \"object\": \"organization.costs.result\",\n                    \"amount\": {\n                        \"value\": 0.06,\n                        \"currency\": \"usd\"\n                    },\n                    \"line_item\": \"gpt-6.3-astra, input_tokens\",\n                    \"model\": \"gpt-6.3-astra\",\n                    \"token_type\": \"input\",\n                    \"completion_window\": \"2h\",\n                    \"project_id\": null,\n                    \"api_key_id\": null,\n                    \"quantity\": 10000,\n                    \"quantity_unit\": \"tokens\"\n                }\n            ]\n        }\n    ],\n    \"has_more\": false,\n    \"next_page\": null\n}\n"
+              "response": "{\n    \"object\": \"page\",\n    \"data\": [\n        {\n            \"object\": \"bucket\",\n            \"start_time\": 1797465600,\n            \"end_time\": 1797552000,\n            \"results\": [\n                {\n                    \"object\": \"organization.costs.result\",\n                    \"amount\": {\n                        \"value\": 0.054,\n                        \"currency\": \"usd\"\n                    },\n                    \"list_amount\": {\n                        \"value\": 0.06,\n                        \"currency\": \"usd\"\n                    },\n                    \"line_item\": \"gpt-6.3-astra, input_tokens\",\n                    \"model\": \"gpt-6.3-astra\",\n                    \"token_type\": \"input\",\n                    \"completion_window\": \"2h\",\n                    \"project_id\": null,\n                    \"api_key_id\": null,\n                    \"quantity\": 10000,\n                    \"quantity_unit\": \"tokens\"\n                }\n            ]\n        }\n    ],\n    \"has_more\": false,\n    \"next_page\": null\n}\n"
             }
           ]
         }
@@ -48870,6 +48881,9 @@
             "type": "string",
             "example": "A cute baby sea otter wearing a beret"
           },
+          "encrypted_edit_state": {
+            "$ref": "#/components/schemas/encrypted_edit_state"
+          },
           "mask": {
             "description": "An additional image whose fully transparent areas (e.g. where alpha is zero) indicate where `image` should be edited. If there are multiple images provided, the mask will be applied on the first image. Must be a valid PNG file, less than 4MB, and have the same dimensions as `image`.",
             "type": "string",
@@ -52286,7 +52300,7 @@
       },
       "EditImageBodyJsonParam": {
         "type": "object",
-        "description": "JSON request body for image edits.\n\nUse `images` (array of `ImageRefParam`) instead of multipart `image` uploads.\nYou can reference images via external URLs, data URLs, or uploaded file IDs.\nJSON edits support GPT image models.\n",
+        "description": "JSON request body for image edits.\n\nSend a `prompt` with `images` or use `previous_request_id` to continue a stored edit.\nJSON edits support GPT image models.\n",
         "properties": {
           "frame_count": {
             "$ref": "#/components/schemas/frame_count"
@@ -52345,17 +52359,25 @@
               }
             ],
             "x-oaiTypeLabel": "string",
-            "default": "gpt-image-2.6-sunburst",
-            "description": "Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.\nThe default is `gpt-image-2.6-sunburst`.\n"
+            "description": "Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail.\nThe default for a new edit is `gpt-image-2.6-sunburst`.\nWith `previous_request_id`, the default is the model from the stored edit.\n"
           },
           "images": {
             "type": "array",
             "minItems": 1,
             "maxItems": 16,
-            "description": "Input image references to edit.\nFor GPT image models, you can provide up to 16 images.\n",
+            "description": "The images to edit. This field is required unless you continue a stored edit with `previous_request_id`.\nFor a standard edit, you can provide up to 16 images as URLs, base64 data URLs, or file IDs.\n",
             "items": {
               "$ref": "#/components/schemas/ImageRefParam"
             }
+          },
+          "previous_request_id": {
+            "$ref": "#/components/schemas/previous_request_id"
+          },
+          "store": {
+            "$ref": "#/components/schemas/ImageEditStore"
+          },
+          "encrypted_edit_state": {
+            "$ref": "#/components/schemas/encrypted_edit_state"
           },
           "mask": {
             "$ref": "#/components/schemas/ImageRefParam"
@@ -52550,9 +52572,18 @@
           }
         },
         "required": [
-          "images",
           "prompt"
-        ]
+        ],
+        "if": {
+          "required": [
+            "previous_request_id"
+          ]
+        },
+        "else": {
+          "required": [
+            "images"
+          ]
+        }
       },
       "Embedding": {
         "type": "object",
@@ -55890,6 +55921,9 @@
           "b64_json": {
             "type": "string",
             "description": "The base64-encoded JSON of the generated image. Returned by default for GPT image models, or when `response_format` is set to `b64_json` for models that support that parameter."
+          },
+          "encrypted_edit_state": {
+            "$ref": "#/components/schemas/properties-encrypted_edit_state"
           },
           "url": {
             "type": "string",
@@ -90761,6 +90795,11 @@
         ],
         "description": "Computation spent planning the image, independently of rendering quality. Uses the image model's configured default when omitted. For SVG output, controls the reference image, independently of the SVG author's reasoning."
       },
+      "encrypted_edit_state": {
+        "type": "string",
+        "maxLength": 33555456,
+        "description": "To help preserve details, send the latest image and its edit state unchanged. Put that image first."
+      },
       "markup": {
         "type": "string",
         "format": "binary",
@@ -90783,9 +90822,23 @@
           "svg"
         ]
       },
+      "previous_request_id": {
+        "type": "string",
+        "maxLength": 128,
+        "minLength": 1,
+        "description": "To continue a stored edit in the same project, use the value of its `x-request-id` response header. Send a new `prompt` in a JSON request. Omit `images` to reuse the stored images.\nYour organization must have access to stored edits. If Zero Data Retention (ZDR) applies to your organization or project, the API ignores `previous_request_id` and requires `images`."
+      },
+      "ImageEditStore": {
+        "type": "boolean",
+        "description": "Set `store` to `true` to save this JSON edit for use with `previous_request_id`.\n\nWhen stored edits are enabled, the API saves eligible first edits on `gpt-image-2.6-sunburst` and edits with `previous_request_id` by default. Set `store` to `false` to skip saving this edit. Request IDs in a sequence expire 30 days after the first saved edit.\n\nIf Zero Data Retention (ZDR) applies to your organization or project, the API ignores `store` and does not save the edit."
+      },
       "model": {
         "type": "string",
         "description": "The model used to generate the image. The API may return a dated snapshot in place of the requested alias or the endpoint\u2019s default model ID."
+      },
+      "properties-encrypted_edit_state": {
+        "type": "string",
+        "description": "Eligible generations and edits can return encrypted edit state. To continue editing, send the image and its edit state unchanged to `POST /v1/images/edits`."
       },
       "ImageGenOutputTokensDetails": {
         "properties": {
@@ -93810,7 +93863,7 @@
             "anyOf": [
               {
                 "$ref": "#/components/schemas/OrganizationCostAmountModel",
-                "description": "Cost at the list prices in effect when the usage occurred, before discounts and incentives. Includes signed adjustments. Null when the full list cost is unavailable."
+                "description": "Cost at the list prices in effect when the usage occurred, before discounts and incentives. Includes signed adjustments. Null for buckets before December 17, 2026 (UTC)."
               },
               {
                 "type": "null"
