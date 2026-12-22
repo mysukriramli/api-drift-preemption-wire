@@ -2,20 +2,20 @@
   "metadata": {
     "service_id": "openai",
     "service_name": "OpenAI API",
-    "generated_at_utc": "2026-12-21T15:46:27.332516+00:00",
+    "generated_at_utc": "2026-12-22T00:47:56.432693+00:00",
     "schema_version": "1.0.0"
   },
   "drift_status": {
     "service_id": "openai",
     "service_name": "OpenAI API",
     "spec_url": "https://raw.githubusercontent.com/openai/openai-openapi/master/openapi.yaml",
-    "spec_hash_sha256": "0e5b9da90a494fb0496ad93122c6535a7a3d5dfe56766c198bd461ee102a0db6",
+    "spec_hash_sha256": "986c3eac936a34ea385545cf520e98da308ad28bb7ec9ef0d37027fd5eb9cf2a",
     "total_endpoints": 437,
     "breaking_changes": [],
     "sdk_ecosystem": "pypi",
     "sdk_package": "openai",
     "sdk_latest_version": "3.74.1",
-    "sdk_release_age_days": 2.7,
+    "sdk_release_age_days": 3.1,
     "drift_score": 0.0,
     "directive": "SAFE_TO_UPGRADE",
     "confidence": 0.9,
