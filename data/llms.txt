@@ -1,5 +1,5 @@
 # API Drift Preemption Wire
-> Last updated: 2026-12-25T06:26:14.023633+00:00 UTC | Upstream Contract Mutation Radar for AI Agents
+> Last updated: 2026-12-25T18:49:48.905227+00:00 UTC | Upstream Contract Mutation Radar for AI Agents
 > Ingest dedicated endpoints per service at data/services/{slug}/today.json
 
 ## Tracked Cloud Service Status
