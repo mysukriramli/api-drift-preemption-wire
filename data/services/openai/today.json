@@ -2,7 +2,7 @@
   "metadata": {
     "service_id": "openai",
     "service_name": "OpenAI API",
-    "generated_at_utc": "2027-01-01T20:02:44.290380+00:00",
+    "generated_at_utc": "2027-01-02T06:45:47.968103+00:00",
     "schema_version": "1.0.0"
   },
   "drift_status": {
@@ -15,7 +15,7 @@
     "sdk_ecosystem": "pypi",
     "sdk_package": "openai",
     "sdk_latest_version": "3.77.0",
-    "sdk_release_age_days": 2.0,
+    "sdk_release_age_days": 2.4,
     "drift_score": 0.0,
     "directive": "SAFE_TO_UPGRADE",
     "confidence": 0.9,
